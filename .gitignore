@@ -1,0 +1,15 @@
+# Media & Large Binaries (hindari batas 100MB GitHub)
+*.mp4
+*.mov
+*.avi
+*.mkv
+
+# Roblox Studio Temp / Lock Files
+*.rbxl.lock
+*.rbxlx.lock
+
+# OS & Editor Junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
