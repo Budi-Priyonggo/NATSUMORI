@@ -5,39 +5,39 @@
 ---
 
 ## 1. Core, Economy, Inventory & Shop (Lead-Owned)
-| Sistem | ServerScriptService | ReplicatedStorage | StarterGui / StarterPlayerScripts |
-|---|---|---|---|
-| **YenSystem** | `YenSystem.YenService`, `YenSystem.YenServer` | `YenSystem.BalanceChanged` | `StarterGui.YenGui` (`YenClient`) |
-| **HangoutInventory** | `HangoutInventoryServer`, `BagVisualService` | `HangoutSystem.*` (`UIBuilder`, `UIAssets`, `ItemAction`, `ActionResult`, `InventoryPreferences`, dll.) | `StarterGui.InventoryGui` (`HangoutClient`, `InventoryClient`) |
-| **PetSystem** | `PetService`, `PetsServer`, `PetFollower` | `PetSystem.*` (`PetDatabase`, `PetRNG`, `PetUI`, `PetsRequest`, `PetsUpdated`, `OpenPetShop`) | `StarterPlayerScripts.PetClient` |
-| **BERGAULShops** | `BERGAULMerchantServer` | `BERGAULShops.*` (`Catalogue`, `BagConfig`, `Request`, `Open`, `BagModels`) | `StarterGui.Shop`, `StarterPlayerScripts.BERGAULMerchantClient` |
-| **Leaderboard** | `PlayTimeLeaderboard` | — | — |
+| Sistem | PIC | Status | ServerScriptService | ReplicatedStorage | StarterGui / StarterPlayerScripts |
+|---|---|---|---|---|---|
+| **YenSystem** | Onggo (Lead) | Lead-Only | `YenSystem.YenService`, `YenSystem.YenServer` | `YenSystem.BalanceChanged` | `StarterGui.YenGui` (`YenClient`) |
+| **HangoutInventory** | Onggo (Lead) | Lead-Only | `HangoutInventoryServer`, `BagVisualService` | `HangoutSystem.*` (`UIBuilder`, `UIAssets`, `ItemAction`, `ActionResult`, `InventoryPreferences`, dll.) | `StarterGui.InventoryGui` (`HangoutClient`, `InventoryClient`) |
+| **PetSystem** | Onggo (Lead) | Lead-Only | `PetService`, `PetsServer`, `PetFollower` | `PetSystem.*` (`PetDatabase`, `PetRNG`, `PetUI`, `PetsRequest`, `PetsUpdated`, `OpenPetShop`) | `StarterPlayerScripts.PetClient` |
+| **BERGAULShops** | Onggo (Lead) | Active | `BERGAULMerchantServer` | `BERGAULShops.*` (`Catalogue`, `BagConfig`, `Request`, `Open`, `BagModels`) | `StarterGui.Shop`, `StarterPlayerScripts.BERGAULMerchantClient` |
+| **Leaderboard** | Onggo (Lead) | Active | `PlayTimeLeaderboard` | — | — |
 
 ---
 
 ## 2. Admin, Maintenance & World Infrastructure
-| Sistem | ServerScriptService | ReplicatedStorage | StarterPlayerScripts |
-|---|---|---|---|
-| **BERGAULAdmin** | `BERGAULAdmin.*` (`Permissions`, `AdminService`, `AdminServer`, `GlobalAnnouncements`) | `BERGAULAdmin.{Request, Notice}` | `BERGAULAdminClient` |
-| **BERGAULMaintenance** | `BERGAULMaintenance.*` (`Service`, `Server`, `ResetFishing`) | `BERGAULMaintenance.{Request, Control}` | `BERGAULMaintenanceClient` |
-| **Metaspace** | `Metaspace.ServerCode` | `Metaspace.*` (`SettingsModule`, `GraphicsQuality`, `overheadUI`, `overheadEvents`) | `Metaspace.PlayerScript`, `StarterCharacterScripts.Metaspace.CharacterScript` |
-| **DayNight & Audio** | `DayNightCycle`, `TugasDayNight.DayNightController` | — | `NATSUMORIMusicClient`, `ResponsiveGUI`, `SimpleWalkAnimation`, `AvatarContextMenu`, `SyncNotify` |
-| **TopbarPlus (Icon)** | — | `Icon.*` (Library TopbarPlus) | — |
+| Sistem | PIC | Status | ServerScriptService | ReplicatedStorage | StarterPlayerScripts |
+|---|---|---|---|---|---|
+| **BERGAULAdmin** | Onggo (Lead) | Lead-Only | `BERGAULAdmin.*` (`Permissions`, `AdminService`, `AdminServer`, `GlobalAnnouncements`) | `BERGAULAdmin.{Request, Notice}` | `BERGAULAdminClient` |
+| **BERGAULMaintenance** | Onggo (Lead) | Lead-Only | `BERGAULMaintenance.*` (`Service`, `Server`, `ResetFishing`) | `BERGAULMaintenance.{Request, Control}` | `BERGAULMaintenanceClient` |
+| **Metaspace** | TBD | Active | `Metaspace.ServerCode` | `Metaspace.*` (`SettingsModule`, `GraphicsQuality`, `overheadUI`, `overheadEvents`) | `Metaspace.PlayerScript`, `StarterCharacterScripts.Metaspace.CharacterScript` |
+| **DayNight & Audio** | TBD | Active | `DayNightCycle`, `TugasDayNight.DayNightController` | — | `NATSUMORIMusicClient`, `ResponsiveGUI`, `SimpleWalkAnimation`, `AvatarContextMenu`, `SyncNotify` |
+| **TopbarPlus (Icon)** | Library | Active | — | `Icon.*` (Library TopbarPlus) | — |
 
 ---
 
 ## 3. Minigames & Gameplay Systems
-| Sistem | ServerScriptService | ReplicatedStorage | UI / Client | Workspace / ServerStorage |
-|---|---|---|---|---|
-| **FishingSystem** | `FishingServer`, `FishingMotion`, `FishProfile`, `FishingInventoryService` | `FishingSystem.*` (`FishDatabase`, `RarityConfig`, `FishingRNG`, `FishingSettings`, `FishSizing`, `FishingCatch`, `FishModels`), `FishData` | `StarterGui.FishingUI.CatchRevealScript`, `StarterPlayerScripts.FishingMotionClient` | — |
-| **DailyRewardSystem** | `DailyRewardSystem.DailyRewardServer` | `DailyRewardSystem.*` (`DailyRewardConfig`, `DailyRewardUI`, `Remotes.*`) | `StarterPlayerScripts.DailyRewardClient` | `ServerStorage.DailyRewardItems.LenteraNatsumori` |
-| **MochiSystem (Jam & Shop)** | `MochiSystem.MochiInventoryService`, `MochiSystem.MochiJamAndShopServer` | `MochiSystem.*` (`MochiIngredientConfig`, `Remotes.*`, `Sounds.*`) | `StarterPlayerScripts.MochiJamAndShopClient` | `Workspace.JamMakingStation`, `Workspace.MochiIngredientShopStall` |
-| **MochiMaking** | `MochiMaking.{Inventory, Data, Main, Gathering, Stations}` | `MochiMaking.{Config, Remotes.*}` | `StarterPlayerScripts.{MochiClient, MochiMakingClient, MochiStationClient, MochiShopClient, MochiBagClient}` | `Workspace.MochiGarden`, `Workspace.Alat Mochi` |
-| **GilingTepung** | `GilingTepung.{GilingTepungConfig, GilingTepungInventory, GilingTepungServer}` | `GilingTepungEvents.{SessionEvent, TurnProgressEvent}` | `StarterGui.GilingTepungGui` (`GilingTepungClient`) | `Workspace.GilinganTepung`, `Workspace.Tanaman Gandum`, `ServerStorage.GilingTepungTools` |
-| **OrigamiSystem** | `OrigamiSystem.{OrigamiService, OrigamiValidator, OrigamiServer}` | `OrigamiModules.*`, `Remotes.Origami.*` | `StarterGui.OrigamiGui`, `StarterPlayerScripts.OrigamiClient` | — |
-| **TruthOrDareSystem** | `TruthOrDareSystem.TruthOrDareServer` | `TruthOrDareSystem.{TruthOrDareConfig, TruthOrDareUI, Remotes.*}` | `StarterGui.TruthOrDareGui`, `StarterPlayerScripts.TruthOrDareClient` | — |
-| **SambungKataSystem** | `SambungKataSystem.{SambungKataServer, KamusKata}` | `SambungKataEvents.*` | `StarterGui.SambungKataGui` (`SambungKataClient`) | `Workspace.SambungKataGazebo`, `Workspace.SambungKataSeats` |
-| **Emote & Dance** | `EmoteScript.EmoteDataStore` | `Emotes.*`, `Dance.*`, `Remotes.EmoteRemotes.*`, `Sync`, `SyncStatus` | `StarterGui.EmoteSystemGui`, `StarterPlayerScripts.EmoteTopBar` | — |
+| Sistem | PIC | Status | ServerScriptService | ReplicatedStorage | UI / Client | Workspace / ServerStorage |
+|---|---|---|---|---|---|---|
+| **FishingSystem** | TBD | Active | `FishingServer`, `FishingMotion`, `FishProfile`, `FishingInventoryService` | `FishingSystem.*` (`FishDatabase`, `RarityConfig`, `FishingRNG`, `FishingSettings`, `FishSizing`, `FishingCatch`, `FishModels`), `FishData` | `StarterGui.FishingUI.CatchRevealScript`, `StarterPlayerScripts.FishingMotionClient` | — |
+| **DailyRewardSystem** | Onggo (Lead) | Active | `DailyRewardSystem.DailyRewardServer` | `DailyRewardSystem.*` (`DailyRewardConfig`, `DailyRewardUI`, `Remotes.*`) | `StarterPlayerScripts.DailyRewardClient` | `ServerStorage.DailyRewardItems.LenteraNatsumori` |
+| **MochiSystem** *(Jam & Shop)* | TBD | Active | `MochiSystem.MochiInventoryService`, `MochiSystem.MochiJamAndShopServer` | `MochiSystem.*` (`MochiIngredientConfig`, `Remotes.*`, `Sounds.*`) | `StarterPlayerScripts.MochiJamAndShopClient` | `Workspace.JamMakingStation`, `Workspace.MochiIngredientShopStall` |
+| **MochiMaking** *(Garden & Alat)* | TBD | Active | `MochiMaking.{Inventory, Data, Main, Gathering, Stations}` | `MochiMaking.{Config, Remotes.*}` | `StarterPlayerScripts.{MochiClient, MochiMakingClient, MochiStationClient, MochiShopClient, MochiBagClient}` | `Workspace.MochiGarden`, `Workspace.Alat Mochi` |
+| **GilingTepung** *(Gandum)* | TBD | Active | `GilingTepung.{GilingTepungConfig, GilingTepungInventory, GilingTepungServer}` | `GilingTepungEvents.{SessionEvent, TurnProgressEvent}` | `StarterGui.GilingTepungGui` (`GilingTepungClient`) | `Workspace.GilinganTepung`, `Workspace.Tanaman Gandum`, `ServerStorage.GilingTepungTools` |
+| **OrigamiSystem** | TBD | Active | `OrigamiSystem.{OrigamiService, OrigamiValidator, OrigamiServer}` | `OrigamiModules.*`, `Remotes.Origami.*` | `StarterGui.OrigamiGui`, `StarterPlayerScripts.OrigamiClient` | — |
+| **TruthOrDareSystem** | TBD | Active | `TruthOrDareSystem.TruthOrDareServer` | `TruthOrDareSystem.{TruthOrDareConfig, TruthOrDareUI, Remotes.*}` | `StarterGui.TruthOrDareGui`, `StarterPlayerScripts.TruthOrDareClient` | — |
+| **SambungKataSystem** | TBD | Active | `SambungKataSystem.{SambungKataServer, KamusKata}` | `SambungKataEvents.*` | `StarterGui.SambungKataGui` (`SambungKataClient`) | `Workspace.SambungKataGazebo`, `Workspace.SambungKataSeats` |
+| **Emote & Dance** | TBD | Active | `EmoteScript.EmoteDataStore` | `Emotes.*`, `Dance.*`, `Remotes.EmoteRemotes.*`, `Sync`, `SyncStatus` | `StarterGui.EmoteSystemGui`, `StarterPlayerScripts.EmoteTopBar` | — |
 
 ---
 
