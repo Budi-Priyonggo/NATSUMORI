@@ -6,11 +6,12 @@ Dokumen ini adalah **Single Source of Truth** untuk seluruh AI Agent (Claude, Ge
 
 ## 0. MANDATORY BOOT SEQUENCE (WAJIB SEBELUM CODING)
 Setiap sesi baru atau sebelum mengubah fitur apa pun, AI **WAJIB** melakukan urutan berikut:
-1. **Baca Konteks Sistem:** Baca `docs/PROJECT_MAP.md` (untuk tahu path exact tanpa boros token), `docs/core-contracts.md`, `docs/TEAM_AND_TASKS.md`, `docs/DESIGN_CONTEXT.md`, dan file `docs/systems/<TargetSistem>.md` yang relevan. *(Jika file `docs/systems/<TargetSistem>.md` belum ada, AI wajib membuatnya dari `docs/systems/_TEMPLATE.md` setelah membaca target di Studio.)*
-2. **Verifikasi Live Studio via MCP (Hemat Token):**
+1. **Auto-Sync Git (Pull Terbaru):** Jalankan `git pull --rebase` di terminal agar seluruh konteks tim (`TEAM_AND_TASKS.md`, `DESIGN_CONTEXT.md`, `docs/systems/`) adalah versi terbaru. *(Jika ada error koneksi/konflik, laporkan ke user.)*
+2. **Baca Konteks Sistem:** Baca `docs/PROJECT_MAP.md` (untuk tahu path exact tanpa boros token), `docs/core-contracts.md`, `docs/TEAM_AND_TASKS.md`, `docs/DESIGN_CONTEXT.md`, dan file `docs/systems/<TargetSistem>.md` yang relevan. *(Jika file `docs/systems/<TargetSistem>.md` belum ada, AI wajib membuatnya dari `docs/systems/_TEMPLATE.md` setelah membaca target di Studio.)*
+3. **Verifikasi Live Studio via MCP (Hemat Token):**
    - Panggil `list_roblox_studios` untuk memastikan terhubung ke place **NATSUMORI**.
    - Langsung panggil `inspect_instance` / `script_read` pada **target spesifik** dari `PROJECT_MAP.md`. **DILARANG** scan full-tree `Workspace` atau membaca folder `*Backup*` di `ServerStorage`.
-3. **Fail-Fast:** Jika MCP terputus, Studio belum terbuka, atau target tidak ditemukan, **berhenti dan laporkan ke user**. Jangan menebak isi script.
+4. **Fail-Fast:** Jika MCP terputus, Studio belum terbuka, atau target tidak ditemukan, **berhenti dan laporkan ke user**. Jangan menebak isi script.
 
 ---
 
@@ -82,4 +83,4 @@ Setiap sesi baru atau sebelum mengubah fitur apa pun, AI **WAJIB** melakukan uru
 Setiap kali selesai menambah fitur, mengubah struktur folder, atau menambah/mengubah `RemoteEvent` / API Module via MCP, AI **WAJIB** meng-update file `docs/systems/<Sistem>.md` terkait (dan `docs/TEAM_AND_TASKS.md` jika status task berubah) sebelum mengakhiri respons:
 1. Update bagian **Struktur Workspace**, **Dependencies & Integrasi**, atau **API Contracts** jika ada script/remote/fungsi baru.
 2. Tambahkan 1 baris ringkas di tabel **Changelog** paling atas (`Tanggal | Tipe (FEAT/FIX/SEC/UI) | Target | Deskripsi`).
-3. Ingatkan user untuk melakukan `git pull --rebase` lalu `git add`, `git commit`, dan `git push` agar anggota tim lain mendapat konteks terbaru.
+3. **Auto-Push ke GitHub:** AI **WAJIB** langsung menjalankan `git add docs/ README.md AGENTS.md` (atau file docs yang diubah), `git pull --rebase`, `git commit -m "docs: update <NamaSistem>"`, dan `git push` via terminal secara otomatis agar seluruh anggota tim langsung mendapat konteks terbaru. *(Jika terjadi konflik merge atau gagal auth GitHub, segera laporkan ke user.)*

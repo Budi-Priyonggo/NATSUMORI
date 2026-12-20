@@ -29,4 +29,4 @@
 
 ## 3. Aturan Koordinasi Team Create
 1. Sebelum mengedit script atau UI suatu sistem, pastikan sistem tersebut bukan milik programmer lain (kecuali sudah koordinasi).
-2. Setelah selesai mengerjakan task, **WAJIB** update status di file ini (atau `docs/systems/<Sistem>.md`) lalu `git pull --rebase` dan `git push`.
+2. Setelah selesai mengerjakan task, AI **WAJIB** otomatis meng-update status di file ini (dan `docs/systems/<Sistem>.md`) lalu menjalankan `git pull --rebase`, `git commit`, dan `git push`.

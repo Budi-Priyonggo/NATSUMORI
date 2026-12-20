@@ -40,13 +40,7 @@ Jika AI berhasil menyebut `NATSUMORI [SUARA🎙️]`, artinya setup kamu **100% 
 
 ---
 
-## Rutinitas Harian (Wajib)
-1. **Sebelum mulai coding:** Jalankan `git pull --rebase` agar AI kamu tahu fitur terbaru, pembagian task (`docs/TEAM_AND_TASKS.md`), dan arahan desain terbaru (`docs/DESIGN_CONTEXT.md`).
+## Rutinitas Harian (Otomatis oleh AI)
+1. **Sebelum mulai coding:** AI otomatis menjalankan `git pull --rebase` saat boot sehingga kamu langsung mendapat fitur terbaru, pembagian task (`docs/TEAM_AND_TASKS.md`), dan arahan desain terbaru (`docs/DESIGN_CONTEXT.md`).
 2. **Saat prompt:** Sebutkan sistem yang kamu pegang (contoh: *"Kerjakan fitur X di OrigamiSystem"*).
-3. **Setelah selesai:** Pastikan AI meng-update `docs/systems/<Sistem>.md` (dan `docs/TEAM_AND_TASKS.md` jika task selesai), lalu jalankan:
-   ```powershell
-   git pull --rebase
-   git add docs/
-   git commit -m "docs: update <NamaSistem>"
-   git push
-   ```
+3. **Setelah selesai:** AI otomatis meng-update `docs/systems/<Sistem>.md` (dan `docs/TEAM_AND_TASKS.md` jika task selesai), lalu otomatis melakukan `git pull --rebase`, `git add`, `git commit`, dan `git push`. *(Kamu hanya perlu turun tangan jika Git belum login atau terjadi konflik.)*
