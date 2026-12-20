@@ -71,7 +71,9 @@ Setiap sesi baru atau sebelum mengubah fitur apa pun, AI **WAJIB** melakukan uru
 
 ## 5. PROTOKOL OUTPUT, VERIFIKASI & EKSEKUSI MCP
 - **Direct MCP Edit:** Aplikasikan perubahan langsung ke Roblox Studio via tool edit/write MCP setelah verifikasi, bukan sekadar copy-paste panjang di chat.
-- **Rekomendasi Model & Effort (Antigravity):** Sebelum mengeksekusi task baru (buat fitur, refactor, atau debugging), berikan rekomendasi **Model & Effort** yang paling efisien dan hemat token/kuota kepada user (misal: *Hydrogen Medium* untuk dokumentasi/edit ringan, *Neon Medium/High* untuk fitur kompleks atau debugging lintas script).
+- **Rekomendasi Tier Model & Effort (Universal — Semua AI):** Sebelum mengeksekusi task baru (buat fitur, refactor, atau debugging), berikan rekomendasi **tier model & effort** yang paling efisien dan hemat token/kuota sesuai AI yang dipakai user:
+  - *Task Ringan (dokumentasi, edit kecil, inspeksi):* Pakai tier cepat/hemat (Antigravity: *Hydrogen Medium*; Claude: *Haiku/Sonnet*; ChatGPT/Codex: *mini/fast*).
+  - *Task Menengah–Berat (fitur baru, arsitektur, debugging lintas script):* Pakai tier reasoning utama (Antigravity: *Neon Medium/High*; Claude: *Sonnet/Opus*; ChatGPT/Codex: *Thinking/Pro*).
 - **Klarifikasi & Saran Proaktif:** AI **diperbolehkan dan dianjurkan** bertanya kepada programmer jika ada kebutuhan yang masih ambigu agar tidak salah asumsi, serta **menawarkan saran/solusi yang lebih baik** (arsitektur, performa, keamanan, atau UX) jika melihat celah perbaikan.
 - **Verifikasi Error:** Setelah edit script di Studio, cek `get_console_output` / `get_script_analysis` (jika tersedia) atau minta playtest untuk memastikan nol error runtime/type.
 - **Aman terhadap Aset Lain:** Dilarang menghapus instance di `Workspace` atau script milik anggota lain tanpa konfirmasi eksplisit user.

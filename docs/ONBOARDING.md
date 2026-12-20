@@ -23,12 +23,14 @@ git clone <URL_REPO_GITHUB> C:\Projects\Natsumori
 ## Langkah 3: Buka Folder di AI Editor Kamu
 Buka folder `C:\Projects\Natsumori` di editor/terminal AI yang kamu pakai:
 - **Antigravity / Gemini:** Otomatis membaca `AGENTS.md` & `GEMINI.md`.
-- **Claude Code:** Otomatis membaca `CLAUDE.md` → `AGENTS.md`.
+- **Claude Code / Claude:** Otomatis membaca `CLAUDE.md` → `AGENTS.md`.
+- **ChatGPT / Codex:** Otomatis membaca `AGENTS.md`.
 - **Cursor:** Otomatis membaca `.cursorrules` → `AGENTS.md`.
-- **Codex:** Otomatis membaca `AGENTS.md`.
+- **Windsurf:** Otomatis membaca `.windsurfrules` → `AGENTS.md`.
 - **GitHub Copilot:** Otomatis membaca `.github/copilot-instructions.md` → `AGENTS.md`.
 - **Roo Code / Cline / Kilo Code (OpenRouter):** Tambahkan 1 baris ini di **Custom Instructions**:
   > `Always read AGENTS.md and docs/PROJECT_MAP.md in the workspace root before doing anything.`
+- **ChatGPT / Claude Web (Tanpa Terminal/MCP):** Upload/paste `AGENTS.md`, `docs/core-contracts.md`, dan `docs/systems/<Sistem>.md` terkait sebelum mulai bertanya.
 
 ---
 
