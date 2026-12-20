@@ -1,0 +1,69 @@
+# SYSTEM: CoreEconomyAndInventory (YenSystem, HangoutInventory, BERGAULShops, Leaderboard)
+
+**Owner / PIC:** Onggo (Lead Programmer)  
+**Status:** Active (Lead-Only)
+
+---
+
+## 1. Struktur Workspace
+```text
+ServerScriptService
+├── YenSystem (Folder)
+│   ├── YenService (ModuleScript)
+│   └── YenServer (Script)
+├── HangoutInventoryServer (Script)
+├── BagVisualService (ModuleScript)
+├── BERGAULMerchantServer (Script)
+└── PlayTimeLeaderboard (Script)
+
+ReplicatedStorage
+├── YenSystem (Folder)
+│   └── BalanceChanged (RemoteEvent)
+├── HangoutSystem (Folder) -- UIBuilder, UIAssets, ItemAction, ActionResult, InventoryPreferences, dll.
+├── HangoutInventory (Folder)
+│   └── Client (ModuleScript)
+└── BERGAULShops (Folder)
+    ├── Catalogue (ModuleScript)
+    ├── BagConfig (ModuleScript)
+    ├── Request (RemoteFunction)
+    ├── Open (RemoteEvent)
+    └── BagModels (Folder)
+
+StarterGui / StarterPlayerScripts
+├── StarterGui.YenGui (DisplayOrder: 21, YenClient)
+├── StarterGui.InventoryGui (DisplayOrder: 20, HangoutClient, InventoryClient, HangoutUI.ModalHost)
+├── StarterGui.Shop (DisplayOrder: 0)
+└── StarterPlayerScripts.BERGAULMerchantClient (LocalScript)
+
+Workspace
+├── Semua Asset.BERGAULMerchants (NPC Merchant dengan ProximityPrompt & Attribute ShopKind)
+└── Semua Asset.Asset.Asset Kecil.Leaderboard.leaderboard321 -> Meshes/untitled_Cube.0562 (SurfaceGui "PlaytimeBoard")
+```
+
+---
+
+## 2. Dependencies & Integrasi
+- **Core Services:** `YenService`, `FishingInventoryService` (dipakai `HangoutInventoryServer` & `BERGAULMerchantServer`), `BERGAULMaintenance.ResetFishing`.
+- **DataStore:**
+  - `YenService`: `"BERGAUL_Yen_v1"` (key `"Player_" .. UserId`, bypass di Studio dengan saldo awal `100_000_000`).
+  - `PlayTimeLeaderboard`: `OrderedDataStore` `"GlobalPlayTime_v1"` (bisa di-override lewat attribute `PlayTimeStoreOverride`).
+- **Maintenance Flags (`ReplicatedStorage.BERGAULMaintenance`):** `InventoryActionsEnabled`, `ShopEnabled`.
+
+---
+
+## 3. API Contracts (Remotes / Module Functions)
+- **YenService & HangoutInventoryServer:** Lihat detail lengkap di [core-contracts.md](../core-contracts.md).
+- **`BERGAULShops.Open` (`Server -> Client`):** `(shopKind: string, token: string, npcPosition: Vector3)`
+- **`BERGAULShops.Request` (`RemoteFunction`, `Client -> Server`):** `(action: "State" | "Buy" | "Sell" | "Equip" | "Close", token: string, payload: any)`
+
+---
+
+## 4. Known Issues / TODO
+- Perubahan internal pada sistem ini hanya boleh dilakukan oleh Lead Programmer (Onggo).
+
+---
+
+## 5. Changelog
+| Tanggal | Tipe | Target | Deskripsi Singkat |
+|---|---|---|---|
+| 2026-12-21 | FEAT | `CoreEconomyAndInventory.md` | Pemetaan awal struktur, dependencies, dan kontrak API dari Roblox Studio via MCP. |

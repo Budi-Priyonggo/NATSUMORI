@@ -1,0 +1,62 @@
+# SYSTEM: FishingSystem
+
+**Owner / PIC:** TBD  
+**Status:** Active
+
+---
+
+## 1. Struktur Workspace
+```text
+ServerScriptService
+├── FishingServer (Script)
+├── FishingMotion (ModuleScript)
+├── FishProfile (ModuleScript)
+└── FishingInventoryService (ModuleScript)
+
+ReplicatedStorage
+├── FishData (ModuleScript)
+└── FishingSystem (Folder)
+    ├── FishDatabase (ModuleScript)
+    ├── RarityConfig (ModuleScript)
+    ├── FishingRNG (ModuleScript)
+    ├── FishingSettings (ModuleScript)
+    ├── FishSizing (ModuleScript)
+    ├── FishingCatch (RemoteEvent)
+    └── FishModels (Folder)
+
+StarterGui / StarterPlayerScripts
+├── StarterGui.FishingUI (Folder) -> CatchRevealScript
+└── StarterPlayerScripts.FishingMotionClient (LocalScript)
+```
+
+---
+
+## 2. Dependencies & Integrasi
+- **Core Services:**
+  - `FishingInventoryService` terhubung dengan `HangoutInventoryServer` (Preferensi, Favorite, Hotbar, Discard) dan `BERGAULMerchantServer` (`TradeState` jual ikan).
+  - `FishingServer` mengecek `ReplicatedStorage.BERGAULMaintenance:GetAttribute("FishingEnabled")`.
+  - `BERGAULMaintenance.ResetFishing` (`BindableFunction`) memanggil cleanup state memancing di `FishingServer`.
+- **DataStore:** `"BERGAUL_FishingInventory_v1"` (suffix `"_Studio"` di Studio).
+- **Attributes:** `FishInventoryBusy` (pada `Player`), `FishingWaiting` (pada `Character`), `FishId` (pada `Tool`).
+
+---
+
+## 3. API Contracts (Remotes / Module Functions)
+| Remote / Fungsi | Arah | Payload / Parameter |
+|---|---|---|
+| `FishingSystem.FishingCatch` | Client <-> Server | `action: "Cast" \| "Cancel" \| ...`, `target: Vector3?` |
+| `FishingInventoryService.Count(player)` | Module | Mengembalikan jumlah ikan di inventory |
+| `FishingInventoryService.Capacity(player)` | Module | Mengembalikan kapasitas tas ikan saat ini |
+| `FishingInventoryService.Ready(player)` | Module | `boolean` kesiapan DataStore |
+
+---
+
+## 4. Known Issues / TODO
+- Pastikan seluruh transaksi jual ikan tetap melalui `BERGAULMerchantServer` agar sinkron dengan `YenService`.
+
+---
+
+## 5. Changelog
+| Tanggal | Tipe | Target | Deskripsi Singkat |
+|---|---|---|---|
+| 2026-12-21 | FEAT | `FishingSystem.md` | Pemetaan awal struktur, DataStore, dependencies, dan kontrak FishingSystem dari Studio via MCP. |

@@ -70,10 +70,11 @@ Semua penambahan/pengurangan Yen dari shop, minigame, atau reward **wajib** mema
 | **FishingSystem** | `FishingInventoryService` | `"BERGAUL_FishingInventory_v1"` | `"_Studio"` |
 | **BERGAULAdmin** | `AdminService` | `"BERGAUL_Admin_v1"` | `"_Studio"` |
 | **MochiSystem (Jam)** | `MochiInventoryService` | `"Natsumori_MochiInventory_v1"` | `"_Studio"` |
-| **MochiMaking** | `MochiMaking.Data` | *(via `MochiMaking.Config.DataStoreName`)* | *(via `Config`)* |
+| **MochiMaking** | `MochiMaking.Data` | `"Natsumori_MochiMaking_v2"` | `"_Studio"` |
 | **OrigamiSystem** | `OrigamiService` | `"Natsumori_OrigamiProfile_v1"` | — |
 | **DailyRewardSystem** | `DailyRewardServer` | *(via `DailyRewardConfig.DataStoreName`)* | `"_Studio"` |
 | **Emote & Dance** | `EmoteDataStore` | `"PlayerFavoriteEmotes_v1"` | — |
+| **Leaderboard** | `PlayTimeLeaderboard` | `"GlobalPlayTime_v1"` (`OrderedDataStore`) | *(Override via `PlayTimeStoreOverride`)* |
 
 ---
 
