@@ -1,7 +1,7 @@
 # SYSTEM: MochiProductionChain (Rantai Produksi Tepung, Selai, Red Bean & Mochi)
 
 **Lead Programmer:** Onggo  
-**Tim Terlibat:** Rafi (Minigame 1), Onggo (Minigame 2 & 3), Lasah (Minigame 4), Nessa (UI/UX 1–3), Rakhis (UI/UX 4)  
+**Tim Terlibat:** Rafi (Minigame 1 - Tepung), Onggo (Minigame 2 - Selai Buah, Harga Item, Integrasi Core/DataStore/Recipe Book), Akmal (Minigame 3 - Red Bean), Lasah (Minigame 4 - Mochi), Dimas (Harvest Tanaman), Nessa (UI/UX 1–3), Rakhis (UI/UX 4)  
 **Status:** Specification & Prototype Ready (Integrasi ke Studio)  
 **Referensi UI Figma:** [Map-Hangout — Mini Game Mochi (`node-id=457-2`)](https://www.figma.com/design/tr79t8yoOuu0bi6Ns1fWEd/Map-Hangout?node-id=457-2)
 
@@ -80,7 +80,7 @@ StarterPlayer.StarterPlayerScripts
 - **Kebutuhan Aset 3D:** Mangkuk buah (4 rasa), talenan, pisau lurus, mangkuk kosong, kompor & panci (kenop & api terpisah), teko air, sendok, toples gula, toples kosong, toples selai jadi (di rak).
 
 ### Minigame 3 — Pembuatan Red Bean / Anko (Gedung 2)
-- **PIC:** Onggo (Programmer), Nessa (UI/UX)
+- **PIC:** Akmal (Programmer), Nessa (UI/UX)
 - **Workspace Trigger:** `Workspace.MejaRedBean` (`ProximityPrompt` `"Buat anko"`)
 - **Bahan:** `4 redbean`
 - **Alur (8 Langkah):** Tuang air (teko) → Masukkan red bean → Nyalakan kompor (kenop) → Aduk → Tunggu mendidih (otomatis 5 detik, pindah ke mangkuk) → Pindahkan ke alat tumbuk → Tumbuk berirama 6x (meleset = `"Ups"`, tidak gagal) → Tuang pasta anko ke toples.
@@ -123,4 +123,5 @@ Dari paket `mochi_recipebook` (saat ini berformat NUI HTML/FiveM sebagai referen
 ## 6. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-21 | DOCS | `MochiProductionChain.md`, `TEAM_AND_TASKS.md` | Update PIC: Akmal pegang Minigame 3 (Red Bean), Dimas pegang Harvest Tanaman, dan Onggo pegang Selai Buah + Harga Item + sisa integrasi. |
 | 2026-12-21 | FEAT | `MochiProductionChain.md` | Dokumentasi lengkap spesifikasi 4 minigame (3 gedung), arsitektur `NatsumoriKit`/`NatsumoriServer`, aset 3D, referensi Figma `457-2`, dan daftar integrasi Studio. |
