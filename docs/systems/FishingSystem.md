@@ -59,7 +59,7 @@ StarterGui / StarterPlayerScripts
 ## 5. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
-| 2026-12-21 | FEAT | `NatsumoriKit`, `FishingServer`, `CatchRevealScript` | Terapkan Opsi B: `NatsumoriKit.notifikasiTier(teks, rarity)` global (teks tetap Putih-Krem, border/ketebalan/lebar/durasi/pop skala sesuai rarity) + pengumuman server `"ServerCatchAnnounce"` untuk `Mythic` & `Secret`. |
+| 2026-12-21 | FEAT | `NatsumoriKit`, `FishingServer`, `CatchRevealScript` | Terapkan Opsi B + upgrade visual: `NatsumoriKit.notifikasiTier(teks, rarity)` dengan tinted background gelap, border/ketebalan/lebar/durasi/pop sesuai tier, dan tag `[Rarity]` berwarna via `RichText` (escaped aman; teks isi tetap Putih-Krem) + pengumuman server `"ServerCatchAnnounce"` untuk `Mythic` & `Secret`. |
 | 2026-12-21 | UI | `StarterGui.FishingUI.CatchRevealScript` | Ganti popup gelap `FishingCatchReveal` dengan toast global `NatsumoriKit.notifikasi` (warna teks standar Putih-Krem agar konsisten). |
 | 2026-12-21 | FIX | `ReplicatedStorage.FishData` | Perbaiki syntax error L47 akibat duplikasi concat (`return FishDatalocal FishData = {}`); tabel versi baru (93 baris) dipertahankan dan terverifikasi `compile=true`. |
 | 2026-12-21 | FEAT | `FishingSystem.md` | Pemetaan awal struktur, DataStore, dependencies, dan kontrak FishingSystem dari Studio via MCP. |
