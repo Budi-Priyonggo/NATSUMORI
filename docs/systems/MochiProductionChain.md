@@ -127,6 +127,7 @@ Dari paket `mochi_recipebook` (saat ini berformat NUI HTML/FiveM sebagai referen
 ## 6. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-21 | UI | `StarterPlayerScripts.MochiRecipeBookClient` | Tambah `UITextSizeConstraint` (`MinTextSize`/`MaxTextSize`) + `UIPadding` di seluruh label & tombol buku resep agar ukuran font proporsional dan rapi di HP maupun PC. |
 | 2026-12-21 | UI | `StarterPlayerScripts.MochiRecipeBookClient` | Porting 1:1 desain `mochi_recipebook` HTML/CSS ke Roblox Luau: bingkai buku `#1F2431`, tali kulit kiri & gesper emas kanan, 2 halaman krem `#F6ECDF`, 3 tab (`Biasa`/`Rare`/`Epic`), grid 4x3 (12 slot + ikon gembok), pager `< 1 / 2 >`, & 2 Mochi di nampan kayu + kartu bahan live. |
 | 2026-12-21 | UI | `StarterPlayerScripts.MochiRecipeBookClient` | Ganti tampilan tombol `Resep` di `ExtraMenu` dengan ikon buku terbuka Biru-Navy (`40x40` di `24,15`) + label `Resep` (`Gotham`, `TextSize 16` di `2,57`) agar identik dengan `Reward` & `Quest`. |
 | 2026-12-21 | FIX | `StarterPlayerScripts.MochiRecipeBookClient` | Dengarkan `InventoryGui.ChildAdded` (`HangoutUI`) agar tombol `RESEP` tetap terpasang setelah `HangoutClient` menghancurkan dan membangun ulang `HangoutUI` saat startup. |
