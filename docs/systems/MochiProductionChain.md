@@ -71,7 +71,7 @@ StarterPlayer.StarterPlayerScripts
 
 ### Minigame 2 — Pembuatan Selai (Gedung 2 / `House1`)
 - **PIC:** Onggo (Programmer), Nessa (UI/UX)
-- **Workspace Trigger:** `Workspace.MejaSelai` di dalam `House1` (`339, 31.5, 21`, `ProximityPrompt` `"Buat selai"`). Prompt stasiun lama `Workspace.JamMakingStation.PromptAnchor.JamPrompt` sudah dinonaktifkan (`Enabled = false`).
+- **Workspace Trigger:** `Workspace.MejaSelai` di halaman depan barat `House1` (`300, 26, 21`, menghadap jalur desa; `House1` adalah mesh tertutup sehingga tidak bisa dimasuki). Prompt stasiun lama `Workspace.JamMakingStation.PromptAnchor.JamPrompt` sudah dinonaktifkan (`Enabled = false`).
 - **Bahan:** `4 buah_[rasa]_Biasa` atau `_Rare` (`stroberi`, `mangga`, `kiwi`, `coklat`). Buah `Epic` tidak bisa dipilih; buah yang jumlahnya kurang tampil abu-abu & bergembok.
 - **Alur (2 Fase, 14 Langkah):**
   - **Fase 2A (Persiapan Buah):** Pilih buah → Talenan muncul → Klik buah ke talenan → Tarik pisau atas ke bawah jadi 3 potong (ulang 4x) → Siapkan mangkuk → Tuang dari talenan ke mangkuk → Sajikan mangkuk buah potong.
@@ -127,6 +127,7 @@ Dari paket `mochi_recipebook` (saat ini berformat NUI HTML/FiveM sebagai referen
 ## 6. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-21 | FIX | `Workspace.MejaSelai`, `SelaiServer` | Pindahkan `MejaSelai` ke halaman depan barat `House1` (`300, 26, 21`, `Y=26`, bebas halangan) karena shell mesh `House1` tertutup (`CanCollide = true`). |
 | 2026-12-21 | UI/FEAT | `Workspace.MejaSelai`, `NatsumoriKit`, `SelaiServer`, `SelaiClient` | Pindahkan `Workspace.MejaSelai` ke dalam gedung `House1` (`339, 31.5, 21`), nonaktifkan `JamMakingStation.PromptAnchor.JamPrompt` lama, dan lengkapi HUD `NatsumoriKit` dengan badge `Tas` kiri atas + toggle `Musik` kiri bawah sesuai `Pembuatan Selai.html`. |
 | 2026-12-21 | FEAT | `ServerScriptService.SelaiServer`, `StarterPlayerScripts.SelaiClient` | Pasang Minigame 2 (Pembuatan Selai Buah, 2 fase 14 langkah) ke Studio via MCP (`--!strict`, validasi server + rollback atomik, hapus emoji UI, fix leak `RenderStepped` step 6, guard `K.alive`, support Gamepad PS/Xbox, & hook `Kit.pasangAset`). |
 | 2026-12-21 | FEAT | `ServerScriptService.NatsumoriServer`, `ReplicatedStorage.NatsumoriKit` | Pasang pondasi `NatsumoriServer` (`--!strict`, DataStore `Natsumori_ProductionInv_v1` RTBF, autosave, `BindToClose`, rate-limit, router `ProcessReceipt`) dan `NatsumoriKit` (`--!strict`, DisplayOrder 55, TopbarInset, Gamepad PS/Xbox, `Kit.cariAset`/`Kit.pasangAset`, fix cleanup `camBase`) langsung ke Studio via MCP. |
