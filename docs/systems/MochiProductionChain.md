@@ -116,7 +116,7 @@ Dari paket `mochi_recipebook` (saat ini berformat NUI HTML/FiveM sebagai referen
 ## 5. Catatan Integrasi & Status Studio
 1. **Pondasi Core (`NatsumoriKit` & `NatsumoriServer`) — SUDAH TERPASANG DI STUDIO:**
    - **DataStore Persisten:** Memakai `Natsumori_ProductionInv_v1` (suffix `"_Studio"` di Studio), key RTBF `"User_" .. UserId` + `UserIds`, retry `UpdateAsync`, autosave 120 detik, `PlayerRemoving`, dan `BindToClose`. Fallback aman otomatis jika API Services Studio belum menyala.
-   - **Sinkronisasi Tas:** Semua perubahan via `NS.tambah` / `NS.ambil` / `NS.setJumlah` otomatis menyinkronkan folder `Player.Inventaris` (`IntValue`), sehingga seluruh script tim (`Rafi`, `Akmal`, `Lasah`, `Dimas`, `Onggo`) langsung bisa pakai API `NatsumoriServer` (cek `core-contracts.md`).
+   - **Sinkronisasi Tas & `InventoryGui.Backpack` Berkategori:** Semua perubahan via `NS.tambah` / `NS.ambil` / `NS.setJumlah` otomatis menyinkronkan folder `Player.Inventaris` (`IntValue`) dan **langsung tampil live di `InventoryGui.Backpack`** pada tab kategori **`Semua`**, **`Bahan`** (`beras_ketan`, `redbean`, `buah_*`), dan **`Olahan`** (`tepung_*`, `selai_*`, `anko`, `mochi_*`) — terpisah rapi dari tab **`Mancing`** (`Tool`). Seluruh tim (`Rafi`, `Akmal`, `Lasah`, `Dimas`, `Onggo`) cukup memanggil API `NatsumoriServer` tanpa membuat `Tool` atau DataStore sendiri.
    - **Router `ProcessReceipt` Tunggal:** Sudah aktif untuk `"Lewati R$7"` (dengan anti-duplikat `PurchaseId` & bypass `waktuMin` saat skip berbayar dipakai) plus `NS.daftarProduk(productId, handler)` untuk produk masa depan.
    - **Aset 3D vs Placeholder:** `NatsumoriKit` menyediakan `Kit.cariAset(nama)` dan `Kit.pasangAset(parent, nama, cf, fallbackFn)` (mencari `aset_[nama]` di `ReplicatedStorage.NatsumoriAssets` / `ReplicatedStorage`).
    - **Catatan Rilis:** Matikan `NatsumoriServer.CONFIG.MODE_TES = false` dan isi `PRODUK_LEWATI` dengan Developer Product ID 7 Robux sebelum publish publik.
@@ -127,6 +127,7 @@ Dari paket `mochi_recipebook` (saat ini berformat NUI HTML/FiveM sebagai referen
 ## 6. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-21 | FEAT | `StarterGui.InventoryGui.HangoutClient`, `core-contracts.md` | Tambah 4 Tab Kategori di `Backpack` (`Semua`, `Mancing`, `Bahan`, `Olahan`) yang membaca `Tool` + `Player.Inventaris` secara live lengkap dengan panel detail & harga jual `MochiPriceConfig`. |
 | 2026-12-21 | FEAT | `ReplicatedStorage.NatsumoriAssets` | Buat folder wadah aset 3D tim (`Gedung1_Tepung`, `Gedung2_Selai_RedBean`, `Gedung3_Mochi`, `Tanaman`) agar model `aset_[nama]` langsung terbaca otomatis oleh `NatsumoriKit.cariAset`. |
 | 2026-12-21 | UI | `StarterPlayerScripts.MochiRecipeBookClient` | Perlambat durasi animasi buka buku (`0.35s` sampul tertutup → jeda `0.5s` → `0.65s` buka halaman `Quint.Out`) agar tidak terasa terburu-buru. |
 | 2026-12-21 | UI | `StarterPlayerScripts.MochiRecipeBookClient` | Perhalus animasi buka/tutup buku dengan easing `Quint`/`Sine`, sembunyikan langsung halaman kiri & bingkai saat menutup agar tidak terlihat terbuka, dan nonaktifkan tutup saat klik backdrop luar (hanya tutup lewat tombol `X`, `Esc`, atau `ButtonB`). |

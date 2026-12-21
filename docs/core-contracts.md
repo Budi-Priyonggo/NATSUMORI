@@ -59,7 +59,10 @@ Semua penambahan/pengurangan Yen dari shop, minigame, atau reward **wajib** mema
 - **Modal Host & Hide HUD Utama:** Menu/modal standar dianjurkan menempel pada `StarterGui.InventoryGui.HangoutUI.ModalHost`. Namun untuk **minigame atau modal full-screen terpisah** (Shop, Recipe Book, Minigame), **wajib** menyembunyikan `InventoryGui` & `YenGui` dengan memanggil `NatsumoriKit.setHudUtama(false)` saat dibuka dan `NatsumoriKit.setHudUtama(true)` saat ditutup (sudah otomatis di `NatsumoriKit.mulai()`).
 - **Tool Attributes (`HangoutInventoryServer`):**
   - `UIItemId` (auto-GUID jika kosong), `DisplayName` (nama tampil di UI), `ItemType` (kategori item), `ProtectedItem` (`true` mencegah Discard), `Equippable` (`false` mencegah Equip).
-- **HangoutClient (`StarterGui.InventoryGui.HangoutClient`):** Memakai `kind(tool)` untuk memilih ikon sprite dari `UIAssets.Atlas`. Koordinasikan dengan Lead jika menambah `Tool` baru dengan ikon khusus.
+- **HangoutClient (`StarterGui.InventoryGui.HangoutClient`):**
+  - Memakai **4 Tab Kategori** di `Backpack`: **`Semua`** | **`Mancing`** *(Tool: FishingRod, ikan, lentera)* | **`Bahan`** *(`Player.Inventaris`: `beras_ketan`, `redbean`, `buah_*`)* | **`Olahan`** *(`Player.Inventaris`: `tepung_*`, `selai_*`, `anko`, `mochi_*`)*.
+  - Semua item yang ditambah/dikurangi lewat `NatsumoriServer` otomatis tampil live di `InventoryGui.Backpack` (dengan badge warna, jumlah `xQty`, & info harga jual dari `MochiPriceConfig`). **Anggota tim dilarang membuat `Tool` untuk bahan panen/olahan** — cukup pakai `NatsumoriServer.tambah/ambil`.
+  - Memakai `kind(tool)` untuk ikon `Tool` dari `UIAssets.Atlas`. Koordinasikan dengan Lead jika menambah `Tool` baru dengan ikon khusus.
 - **Cinematic Promo UI:** `NATSUMORICinematicClient` & `NatsumoriCinematicPromo` sengaja di-disable (`Enabled = false`). Jangan diaktifkan tanpa arahan Lead.
 
 ### D. `NatsumoriServer` (`ServerScriptService.NatsumoriServer`)
