@@ -23,7 +23,8 @@
 | Target Sistem | PIC | Task / Deskripsi Singkat | Prioritas | Status |
 |---|---|---|---|---|
 | Core & Integrasi (`NatsumoriKit` + `NatsumoriServer` + DataStore) | Onggo | Pasang `NatsumoriKit`, `NatsumoriServer`, DataStore `Natsumori_ProductionInv_v1`, & router `ProcessReceipt` | High | Done |
-| Ekonomi & Recipe Book | Onggo | Harga Item, Shop Jual-Beli Mochi (`YenService`), & porting Recipe Book ke Luau | High | In Progress |
+| Ekonomi (`MochiPriceConfig` + Shop) | Onggo | Pasang harga item grinding-friendly (beli bahan Biasa saja + jual hasil/Mochi via `YenService`) di `MochiIngredientShopStall` | High | Done (Ready Playtest) |
+| Recipe Book Mochi | Onggo | Porting UI Recipe Book (10 resep) ke Roblox Luau | High | In Progress |
 | Minigame 1 (Tepung) | Rafi / Nessa | Integrasi `PenggilinganServer`/`Client` (`NatsumoriKit`) & aset `AlatPenggiling` di Gedung 1 | High | In Progress |
 | Minigame 2 (Selai Buah) | Onggo / Nessa | Pasang `SelaiServer`/`SelaiClient` (`NatsumoriKit`, placeholder `MejaSelai` siap playtest) | High | Done (Ready Playtest) |
 | Minigame 3 (Red Bean) | Akmal / Nessa | Integrasi `RedBeanServer`/`Client` (`NatsumoriKit`) & aset `MejaRedBean` di Gedung 2 | High | In Progress |
