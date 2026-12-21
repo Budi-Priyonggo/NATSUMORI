@@ -25,7 +25,7 @@
 | Core & Integrasi (`NatsumoriKit` + `NatsumoriServer` + DataStore) | Onggo | Pasang `NatsumoriKit`, `NatsumoriServer`, DataStore `Natsumori_ProductionInv_v1`, & router `ProcessReceipt` | High | Done |
 | Ekonomi & Recipe Book | Onggo | Harga Item, Shop Jual-Beli Mochi (`YenService`), & porting Recipe Book ke Luau | High | In Progress |
 | Minigame 1 (Tepung) | Rafi / Nessa | Integrasi `PenggilinganServer`/`Client` (`NatsumoriKit`) & aset `AlatPenggiling` di Gedung 1 | High | In Progress |
-| Minigame 2 (Selai Buah) | Onggo / Nessa | Integrasi `SelaiServer`/`Client` (`NatsumoriKit`) & aset `MejaSelai` di Gedung 2 | High | In Progress |
+| Minigame 2 (Selai Buah) | Onggo / Nessa | Pasang `SelaiServer`/`SelaiClient` (`NatsumoriKit`, placeholder `MejaSelai` siap playtest) | High | Done (Ready Playtest) |
 | Minigame 3 (Red Bean) | Akmal / Nessa | Integrasi `RedBeanServer`/`Client` (`NatsumoriKit`) & aset `MejaRedBean` di Gedung 2 | High | In Progress |
 | Minigame 4 (Mochi) | Lasah / Rakhis | Porting prototipe 4 fase Mochi ke `NatsumoriKit`/`NatsumoriServer` di Gedung 3 | High | In Progress |
 | Harvest Tanaman | Dimas | System panen tanaman (`beras_ketan`, buah 4 rasa Biasa/Rare/Epic, `redbean`) | High | In Progress |

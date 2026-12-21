@@ -35,12 +35,12 @@ ReplicatedStorage
 ServerScriptService
 ├── NatsumoriServer (ModuleScript)   -- [INSTALLED] DataStore persisten ("Natsumori_ProductionInv_v1" + "_Studio", RTBF key "User_{UserId}"), sync Player.Inventaris, anti-exploit, router ProcessReceipt ("Lewati R$7")
 ├── PenggilinganServer (Script)      -- Minigame 1 (OBJEK: Workspace.AlatPenggiling) [Rafi]
-├── SelaiServer (Script)             -- Minigame 2 (OBJEK: Workspace.MejaSelai) [Onggo]
+├── SelaiServer (Script)             -- [INSTALLED] Minigame 2 (OBJEK: Workspace.MejaSelai) [Onggo]
 └── RedBeanServer (Script)           -- Minigame 3 (OBJEK: Workspace.MejaRedBean) [Akmal]
 
 StarterPlayer.StarterPlayerScripts
 ├── PenggilinganClient (LocalScript) -- Minigame 1 [Rafi]
-├── SelaiClient (LocalScript)        -- Minigame 2 [Onggo]
+├── SelaiClient (LocalScript)        -- [INSTALLED] Minigame 2 [Onggo]
 └── RedBeanClient (LocalScript)      -- Minigame 3 [Akmal]
 ```
 
@@ -127,6 +127,7 @@ Dari paket `mochi_recipebook` (saat ini berformat NUI HTML/FiveM sebagai referen
 ## 6. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-21 | FEAT | `ServerScriptService.SelaiServer`, `StarterPlayerScripts.SelaiClient` | Pasang Minigame 2 (Pembuatan Selai Buah, 2 fase 14 langkah) ke Studio via MCP (`--!strict`, validasi server + rollback atomik, hapus emoji UI, fix leak `RenderStepped` step 6, guard `K.alive`, support Gamepad PS/Xbox, & hook `Kit.pasangAset`). |
 | 2026-12-21 | FEAT | `ServerScriptService.NatsumoriServer`, `ReplicatedStorage.NatsumoriKit` | Pasang pondasi `NatsumoriServer` (`--!strict`, DataStore `Natsumori_ProductionInv_v1` RTBF, autosave, `BindToClose`, rate-limit, router `ProcessReceipt`) dan `NatsumoriKit` (`--!strict`, DisplayOrder 55, TopbarInset, Gamepad PS/Xbox, `Kit.cariAset`/`Kit.pasangAset`, fix cleanup `camBase`) langsung ke Studio via MCP. |
 | 2026-12-21 | DOCS | `MochiProductionChain.md`, `TEAM_AND_TASKS.md` | Update PIC: Akmal pegang Minigame 3 (Red Bean), Dimas pegang Harvest Tanaman, dan Onggo pegang Selai Buah + Harga Item + sisa integrasi. |
 | 2026-12-21 | FEAT | `MochiProductionChain.md` | Dokumentasi lengkap spesifikasi 4 minigame (3 gedung), arsitektur `NatsumoriKit`/`NatsumoriServer`, aset 3D, referensi Figma `457-2`, dan daftar integrasi Studio. |
