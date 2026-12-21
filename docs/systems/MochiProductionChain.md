@@ -127,6 +127,7 @@ Dari paket `mochi_recipebook` (saat ini berformat NUI HTML/FiveM sebagai referen
 ## 6. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-21 | UI | `StarterPlayerScripts.MochiRecipeBookClient` | Ganti tampilan tombol `Resep` di `ExtraMenu` dengan ikon buku terbuka Biru-Navy (`40x40` di `24,15`) + label `Resep` (`Gotham`, `TextSize 16` di `2,57`) agar identik dengan `Reward` & `Quest`. |
 | 2026-12-21 | FIX | `StarterPlayerScripts.MochiRecipeBookClient` | Dengarkan `InventoryGui.ChildAdded` (`HangoutUI`) agar tombol `RESEP` tetap terpasang setelah `HangoutClient` menghancurkan dan membangun ulang `HangoutUI` saat startup. |
 | 2026-12-21 | FIX | `StarterPlayerScripts.MochiRecipeBookClient` | Gunakan `WaitForChild` berjenjang di `task.spawn(attachResepButton)` agar tombol `RESEP` di `ExtraMenu` selalu terpasang walau `InventoryGui` telat direplikasi di HP. |
 | 2026-12-21 | UI | `MochiRecipeBookClient`, `NatsumoriShopClient`, `AGENTS.md` | Samakan tema seluruh UI menu/toko/buku resep/tombol HUD ke standar resmi `InventoryGui` (Putih-Krem `244,238,220` + Aksen Biru-Navy `38,52,71`, `GothamBold`), pindahkan tombol `Resep` sejajar ke `ExtraMenu` kanan atas agar aman di HP (tidak menimpa `YenGui`), & wajibkan standar ini ke seluruh tim. |
