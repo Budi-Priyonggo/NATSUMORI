@@ -17,7 +17,14 @@
   - `DisplayOrder` harus mengikuti Registry di [core-contracts.md](core-contracts.md).
 - **Tema Standar:** Dark matte (`40, 40, 40`) + aksen Emas (`255, 215, 0`) dengan font `GothamSemibold`.
 - **Tema Khusus:** Sistem bertema cozy/kuliner seperti `MochiSystem` menggunakan palet *Japanese Cozy Pastel* (terdokumentasi di `MochiIngredientConfig`).
-- *(Catatan tambahan dari Tim UI / Desain akan ditambahkan di bagian ini oleh Lead.)*
+- **Standar Visual & UX Minigame Kuliner (Figma `Mini Game Mochi` — `node-id=457-2`):**
+  - **Referensi Figma:** [Map-Hangout (`node-id=457-2`)](https://www.figma.com/design/tr79t8yoOuu0bi6Ns1fWEd/Map-Hangout?node-id=457-2)
+  - **Tipografi & Palet Warna Figma:** Font **`FredokaOne`** (putih, garis tepi hitam); palet warna `#805039`, `#E9C7A8`, `#593522`, `#B51F2B`, `#D98289`, `#D98D00`.
+  - **Layout HUD Seragam:**
+    - Tengah atas: judul langkah + 1 kalimat instruksi + progress bar kuning berlatar hitam.
+    - Kanan atas: tombol merah `"Keluar"` & tombol oranye `"Lewati R$7"`.
+    - Tengah bawah: tombol hijau `"Tahan untuk ..."` (khusus langkah aduk/giling).
+  - **Aturan Interaksi & Kamera:** Kamera top-down sedikit miring; hanya **1 objek aktif per langkah** (sorotan kuning + panah kuning melengkung); wajib mendukung PC (klik/tarik/putar), Mobile (tap/drag/tahan tombol hijau), dan Console. Detail alur lihat [MochiProductionChain.md](systems/MochiProductionChain.md).
 
 ---
 
