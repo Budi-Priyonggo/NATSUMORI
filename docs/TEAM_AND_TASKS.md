@@ -22,7 +22,8 @@
 ## 2. Active Tasks Board
 | Target Sistem | PIC | Task / Deskripsi Singkat | Prioritas | Status |
 |---|---|---|---|---|
-| Core & Integrasi | Onggo | Finalisasi DataStore persisten (`NatsumoriServer`), `ProcessReceipt` ("Lewati R$7"), Harga Item & Shop Mochi, Recipe Book | High | In Progress |
+| Core & Integrasi (`NatsumoriKit` + `NatsumoriServer` + DataStore) | Onggo | Pasang `NatsumoriKit`, `NatsumoriServer`, DataStore `Natsumori_ProductionInv_v1`, & router `ProcessReceipt` | High | Done |
+| Ekonomi & Recipe Book | Onggo | Harga Item, Shop Jual-Beli Mochi (`YenService`), & porting Recipe Book ke Luau | High | In Progress |
 | Minigame 1 (Tepung) | Rafi / Nessa | Integrasi `PenggilinganServer`/`Client` (`NatsumoriKit`) & aset `AlatPenggiling` di Gedung 1 | High | In Progress |
 | Minigame 2 (Selai Buah) | Onggo / Nessa | Integrasi `SelaiServer`/`Client` (`NatsumoriKit`) & aset `MejaSelai` di Gedung 2 | High | In Progress |
 | Minigame 3 (Red Bean) | Akmal / Nessa | Integrasi `RedBeanServer`/`Client` (`NatsumoriKit`) & aset `MejaRedBean` di Gedung 2 | High | In Progress |

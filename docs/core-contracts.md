@@ -11,9 +11,11 @@ ServerScriptService
 │   ├── YenService (ModuleScript)      -- Manajemen mata uang Yen (server-authoritative)
 │   └── YenServer (Script)
 ├── PetService (ModuleScript)          -- Sistem Pet (telur, hatch, equip, XP)
+├── NatsumoriServer (ModuleScript)     -- Pondasi server rantai produksi Mochi, DataStore tas, & router ProcessReceipt
 └── HangoutInventoryServer (Script)    -- Server inventory hangout (Equip, Discard, Favorite, Hotbar)
 
 ReplicatedStorage
+├── NatsumoriKit (ModuleScript)        -- Shared UI/HUD, kamera, animasi, input multi-platform, & helper aset 3D minigame
 ├── HangoutSystem (Folder)             -- ItemAction, ActionResult, UIBuilder, UIAssets, InventoryPreferences
 └── HangoutInventory (Folder)
     └── Client (ModuleScript)
@@ -60,6 +62,19 @@ Semua penambahan/pengurangan Yen dari shop, minigame, atau reward **wajib** mema
 - **HangoutClient (`StarterGui.InventoryGui.HangoutClient`):** Memakai `kind(tool)` untuk memilih ikon sprite dari `UIAssets.Atlas`. Koordinasikan dengan Lead jika menambah `Tool` baru dengan ikon khusus.
 - **Cinematic Promo UI:** `NATSUMORICinematicClient` & `NatsumoriCinematicPromo` sengaja di-disable (`Enabled = false`). Jangan diaktifkan tanpa arahan Lead.
 
+### D. `NatsumoriServer` (`ServerScriptService.NatsumoriServer`)
+Modul server bersama untuk seluruh rantai produksi (**Penggilingan, Selai, Red Bean, Mochi, Harvest**):
+- `NatsumoriServer.siap(plr: Player): boolean` — `true` jika DataStore inventaris player sudah selesai dimuat.
+- `NatsumoriServer.tas(plr: Player): Folder` — Mengembalikan folder `Player.Inventaris` (`IntValue` tersinkron).
+- `NatsumoriServer.jumlah(plr: Player, item: string): number` — Cek jumlah item saat ini.
+- `NatsumoriServer.ambilSemua(plr: Player): { [string]: number }` — Snapshot seluruh item dengan jumlah `> 0`.
+- `NatsumoriServer.tambah(plr: Player, item: string, n: number): boolean` — Tambah/kurangi item tervalidasi (integer, clamp `0..1_000_000`, menandai dirty untuk DataStore).
+- `NatsumoriServer.ambil(plr: Player, item: string, n: number): boolean` — Ambil `n > 0` item jika saldo cukup.
+- `NatsumoriServer.setJumlah(plr: Player, item: string, n: number): boolean` — Set jumlah exact (`>= 0`).
+- `NatsumoriServer.simpan(plr: Player): boolean` — Paksa simpan ke DataStore (`UpdateAsync` + `UserIds` RTBF).
+- `NatsumoriServer.daftar(cfg: MinigameConfig): Folder` — Daftarkan minigame (`Mulai`, `MintaMulai`, `Selesai`, `LewatiBerhasil`, `Pesan`, `ProximityPrompt`, anti-exploit jarak & rate-limit).
+- `NatsumoriServer.daftarProduk(productId: number, handler: (plr: Player, info: table) -> boolean)` — Daftarkan Developer Product tambahan ke router tunggal `MarketplaceService.ProcessReceipt`.
+
 ---
 
 ## 3. DataStore Registry (Cegah Bentrok Nama & Key)
@@ -71,6 +86,7 @@ Semua penambahan/pengurangan Yen dari shop, minigame, atau reward **wajib** mema
 | **BERGAULAdmin** | `AdminService` | `"BERGAUL_Admin_v1"` | `"_Studio"` |
 | **MochiSystem (Jam)** | `MochiInventoryService` | `"Natsumori_MochiInventory_v1"` | `"_Studio"` |
 | **MochiMaking** | `MochiMaking.Data` | `"Natsumori_MochiMaking_v2"` | `"_Studio"` |
+| **MochiProductionChain** | `NatsumoriServer` | `"Natsumori_ProductionInv_v1"` *(RTBF Key: `User_{UserId}`)* | `"_Studio"` |
 | **OrigamiSystem** | `OrigamiService` | `"Natsumori_OrigamiProfile_v1"` | — |
 | **DailyRewardSystem** | `DailyRewardServer` | *(via `DailyRewardConfig.DataStoreName`)* | `"_Studio"` |
 | **Emote & Dance** | `EmoteDataStore` | `"PlayerFavoriteEmotes_v1"` | — |
@@ -89,4 +105,5 @@ Semua penambahan/pengurangan Yen dari shop, minigame, atau reward **wajib** mema
 | `GilingTepungGui` | `25` | `IgnoreGuiInset = true` |
 | `SambungKataGui` | `40` | — |
 | `OrigamiGui` | `50` | `IgnoreGuiInset = true` |
+| `NatsumoriUI` | `55` | `IgnoreGuiInset = true` (dibuat otomatis oleh `ReplicatedStorage.NatsumoriKit`) |
 | *(Modal Tambahan)* | `>= 30` | Jika membuat `ScreenGui` terpisah di luar `ModalHost`, pakai `DisplayOrder >= 30` agar di atas `InventoryGui` |

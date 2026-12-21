@@ -2,7 +2,7 @@
 
 **Lead Programmer:** Onggo  
 **Tim Terlibat:** Rafi (Minigame 1 - Tepung), Onggo (Minigame 2 - Selai Buah, Harga Item, Integrasi Core/DataStore/Recipe Book), Akmal (Minigame 3 - Red Bean), Lasah (Minigame 4 - Mochi), Dimas (Harvest Tanaman), Nessa (UI/UX 1–3), Rakhis (UI/UX 4)  
-**Status:** Specification & Prototype Ready (Integrasi ke Studio)  
+**Status:** Core Kit Installed in Studio (`NatsumoriKit` + `NatsumoriServer` + DataStore aktif)  
 **Referensi UI Figma:** [Map-Hangout — Mini Game Mochi (`node-id=457-2`)](https://www.figma.com/design/tr79t8yoOuu0bi6Ns1fWEd/Map-Hangout?node-id=457-2)
 
 ---
@@ -28,20 +28,20 @@ Minigame 1, 2, dan 3 menggunakan arsitektur kit bersama agar konsisten dan hemat
 
 ```text
 ReplicatedStorage
-├── NatsumoriKit (ModuleScript)      -- Helper UI, suara (Kit.SUARA), animasi, kamera top-down miring, panah kuning
+├── NatsumoriKit (ModuleScript)      -- [INSTALLED] HUD Figma (DisplayOrder 55), multi-platform (PC/Mobile/Gamepad), helper aset 3D (cariAset/pasangAset), suara, animasi, kamera
 └── Natsumori (Folder, auto-created)
-    └── [NamaGame] (Folder)          -- RemoteEvent per minigame (termasuk LewatiBerhasil)
+    └── [NamaGame] (Folder)          -- RemoteEvent per minigame (Mulai, MintaMulai, Selesai, LewatiBerhasil, Pesan)
 
 ServerScriptService
-├── NatsumoriServer (ModuleScript)   -- Tas/Inventaris (IntValue sementara atau bridge ke DataStore), sesi, anti-curang (JARAK_MAKS = 25), ProcessReceipt ("Lewati R$7")
-├── PenggilinganServer (Script)      -- Minigame 1 (OBJEK: Workspace.AlatPenggiling)
-├── SelaiServer (Script)             -- Minigame 2 (OBJEK: Workspace.MejaSelai)
-└── RedBeanServer (Script)           -- Minigame 3 (OBJEK: Workspace.MejaRedBean)
+├── NatsumoriServer (ModuleScript)   -- [INSTALLED] DataStore persisten ("Natsumori_ProductionInv_v1" + "_Studio", RTBF key "User_{UserId}"), sync Player.Inventaris, anti-exploit, router ProcessReceipt ("Lewati R$7")
+├── PenggilinganServer (Script)      -- Minigame 1 (OBJEK: Workspace.AlatPenggiling) [Rafi]
+├── SelaiServer (Script)             -- Minigame 2 (OBJEK: Workspace.MejaSelai) [Onggo]
+└── RedBeanServer (Script)           -- Minigame 3 (OBJEK: Workspace.MejaRedBean) [Akmal]
 
 StarterPlayer.StarterPlayerScripts
-├── PenggilinganClient (LocalScript) -- Minigame 1
-├── SelaiClient (LocalScript)        -- Minigame 2
-└── RedBeanClient (LocalScript)      -- Minigame 3
+├── PenggilinganClient (LocalScript) -- Minigame 1 [Rafi]
+├── SelaiClient (LocalScript)        -- Minigame 2 [Onggo]
+└── RedBeanClient (LocalScript)      -- Minigame 3 [Akmal]
 ```
 
 ### Standar "Prompt Umum" Semua Minigame
@@ -113,15 +113,20 @@ Dari paket `mochi_recipebook` (saat ini berformat NUI HTML/FiveM sebagai referen
 
 ---
 
-## 5. Catatan Integrasi & Hal yang Perlu Diselaraskan di Studio
-1. **Sinkronisasi dengan Sistem Eksisting:** Di Studio saat ini sudah ada `GilingTepung`, `MochiSystem` (Jam Making), dan `MochiMaking` (Garden & Alat Mochi). Perlu konfirmasi Lead apakah 4 minigame `NatsumoriKit` ini **menggantikan** sistem lama tersebut atau **berjalan berdampingan** sambil migrasi.
-2. **Inventory & DataStore:** `NatsumoriServer` saat ini menyimpan item sementara di folder `Player.Inventaris` (`IntValue`) dengan `MODE_TES = true`. Sebelum rilis, wajib dihubungkan ke DataStore persisten (misal `MochiInventoryService` / `MochiMaking.Inventory`) dan `MODE_TES` dimatikan (`false`).
-3. **`MarketplaceService.ProcessReceipt`:** `NatsumoriServer` memakai `ProcessReceipt` untuk `"Lewati R$7"`. Roblox hanya mengizinkan **satu** handler `ProcessReceipt` aktif per server — jika game sudah punya handler lain, wajib digabungkan ke satu router `ProcessReceipt`.
+## 5. Catatan Integrasi & Status Studio
+1. **Pondasi Core (`NatsumoriKit` & `NatsumoriServer`) — SUDAH TERPASANG DI STUDIO:**
+   - **DataStore Persisten:** Memakai `Natsumori_ProductionInv_v1` (suffix `"_Studio"` di Studio), key RTBF `"User_" .. UserId` + `UserIds`, retry `UpdateAsync`, autosave 120 detik, `PlayerRemoving`, dan `BindToClose`. Fallback aman otomatis jika API Services Studio belum menyala.
+   - **Sinkronisasi Tas:** Semua perubahan via `NS.tambah` / `NS.ambil` / `NS.setJumlah` otomatis menyinkronkan folder `Player.Inventaris` (`IntValue`), sehingga seluruh script tim (`Rafi`, `Akmal`, `Lasah`, `Dimas`, `Onggo`) langsung bisa pakai API `NatsumoriServer` (cek `core-contracts.md`).
+   - **Router `ProcessReceipt` Tunggal:** Sudah aktif untuk `"Lewati R$7"` (dengan anti-duplikat `PurchaseId` & bypass `waktuMin` saat skip berbayar dipakai) plus `NS.daftarProduk(productId, handler)` untuk produk masa depan.
+   - **Aset 3D vs Placeholder:** `NatsumoriKit` menyediakan `Kit.cariAset(nama)` dan `Kit.pasangAset(parent, nama, cf, fallbackFn)` (mencari `aset_[nama]` di `ReplicatedStorage.NatsumoriAssets` / `ReplicatedStorage`).
+   - **Catatan Rilis:** Matikan `NatsumoriServer.CONFIG.MODE_TES = false` dan isi `PRODUK_LEWATI` dengan Developer Product ID 7 Robux sebelum publish publik.
+2. **Sinkronisasi dengan Sistem Eksisting:** Di Studio saat ini masih ada `GilingTepung`, `MochiSystem` (Jam Making), dan `MochiMaking` (Garden & Alat Mochi). Akan dirapikan/dinonaktifkan setelah keempat minigame baru terpasang dan teruji.
 
 ---
 
 ## 6. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-21 | FEAT | `ServerScriptService.NatsumoriServer`, `ReplicatedStorage.NatsumoriKit` | Pasang pondasi `NatsumoriServer` (`--!strict`, DataStore `Natsumori_ProductionInv_v1` RTBF, autosave, `BindToClose`, rate-limit, router `ProcessReceipt`) dan `NatsumoriKit` (`--!strict`, DisplayOrder 55, TopbarInset, Gamepad PS/Xbox, `Kit.cariAset`/`Kit.pasangAset`, fix cleanup `camBase`) langsung ke Studio via MCP. |
 | 2026-12-21 | DOCS | `MochiProductionChain.md`, `TEAM_AND_TASKS.md` | Update PIC: Akmal pegang Minigame 3 (Red Bean), Dimas pegang Harvest Tanaman, dan Onggo pegang Selai Buah + Harga Item + sisa integrasi. |
 | 2026-12-21 | FEAT | `MochiProductionChain.md` | Dokumentasi lengkap spesifikasi 4 minigame (3 gedung), arsitektur `NatsumoriKit`/`NatsumoriServer`, aset 3D, referensi Figma `457-2`, dan daftar integrasi Studio. |
