@@ -41,11 +41,12 @@ StarterGui / StarterPlayerScripts
 ---
 
 ## 4. Known Issues / TODO
-- Terdapat remote `LoadFavorites` / `SaveFavorites` di `ReplicatedStorage.Remotes` root (duplikat lama) selain di `ReplicatedStorage.Remotes.EmoteRemotes`. `EmoteDataStore` memakai `Remotes.EmoteRemotes`.
+- Terdapat remote `LoadFavorites` / `SaveFavorites` di `ReplicatedStorage.Remotes` root (duplikat lama, tidak dipakai). `EmoteDataStore` & `EmoteSystemClient` memakai `ReplicatedStorage.Remotes.EmoteRemotes`.
 
 ---
 
 ## 5. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-21 | SEC | `EmoteDataStore` | Hardening `--!strict`: in-memory cache, debounce save 10s, rate-limit (toggle 0.25s / load 0.5s), validasi tipe/panjang/batas 100 favorit, `task.wait`, `PlayerRemoving` flush & cleanup, `BindToClose`, dan RTBF metadata `{ userId }` (key tetap `Player_<UserId>`). |
 | 2026-12-21 | FEAT | `EmoteAndDance.md` | Pemetaan awal struktur, DataStore, remotes, dan catatan duplikat remote via MCP. |

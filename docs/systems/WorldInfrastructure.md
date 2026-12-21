@@ -53,12 +53,15 @@ StarterCharacterScripts
 
 ## 4. Known Issues / TODO
 - **Konflik Lighting (`Resolved`):** `ServerScriptService.DayNightCycle` sudah terverifikasi `Enabled = false`; hanya `ServerScriptService.TugasDayNight.DayNightController` yang aktif mengatur `Lighting` secara tunggal.
-- **Promo Scripts:** `NATSUMORICinematicClient` & `NatsumoriCinematicPromo` sengaja di-disable (`Enabled = false`) agar tidak menutupi UI utama.
+- **Promo Scripts:** `NATSUMORICinematicClient` & `NatsumoriCinematicPromo` sengaja di-disable (`Enabled = false`) agar tidak menutupi UI utama. `NatsumoriGameplayStudioServer` sudah dijaga `if not Run:IsStudio() then return end`.
+- **Bonus Audit:** Terdapat 12x script duplikat di `Workspace.Semua Asset.Asset.Asset Kecil.Dermaga.Papan Dermaga.Boat Dock.Part.Mesh.Configuration.AccessoryDescription.Script` (kemungkinan bawaan free-model; perlu dicek terpisah).
+- **Pre-Release Reminder:** `NatsumoriServer.CONFIG.MODE_TES = true` dan `PRODUK_LEWATI = 0` wajib diset sebelum rilis publik.
 
 ---
 
 ## 5. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-21 | PERF | `Workspace` | Audit performa: anchor `+768` part statis (`Tanaman Gandum`, `Coral Reef`, `Ramen shop`, `VillageHouse2`, `Toko Kecil`, `Batu Lain`, `Alat Mochi`; sisa 164 kebanyakan NPC), matikan `Shadows` pada `56` lampu dekorasi (sisa 0), dan disable 3x `Bunga.Plant.Script` (loop CFrame server + `Hello world!`). |
 | 2026-12-21 | DOCS | `WorldInfrastructure.md` | Verifikasi Studio: `DayNightCycle` sudah `Enabled = false`, hanya `TugasDayNight.DayNightController` yang aktif (tidak ada konflik Lighting). |
 | 2026-12-21 | FEAT | `WorldInfrastructure.md` | Pemetaan awal Metaspace, DayNight, Audio, TopbarPlus, dan Promo scripts dari Roblox Studio via MCP. |
