@@ -127,6 +127,7 @@ Dari paket `mochi_recipebook` (saat ini berformat NUI HTML/FiveM sebagai referen
 ## 6. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-21 | FIX | `StarterPlayerScripts.MochiRecipeBookClient` | Pindahkan deklarasi helper `make`/`addCorner`/`addStroke` ke atas `buildCornerRibbons` untuk memperbaiki error runtime `attempt to call a nil value` saat membuka buku resep. |
 | 2026-12-21 | UI | `StarterPlayerScripts.MochiRecipeBookClient` | Tambah animasi buka/tutup sampul buku (`MOCHI HOUSE / Recipe Book`), bintang rarity persis (`☆ Biasa`, `★★ Rare`, `★★★ Epic`), pita sudut miring 2 lapis, & ilustrasi bahan vektor (mangkuk tepung, toples selai/anko, stroberi, mangga, kiwi, cokelat) dengan garis pemisah vertikal. |
 | 2026-12-21 | UI | `StarterPlayerScripts.MochiRecipeBookClient` | Tambah `UITextSizeConstraint` (`MinTextSize`/`MaxTextSize`) + `UIPadding` di seluruh label & tombol buku resep agar ukuran font proporsional dan rapi di HP maupun PC. |
 | 2026-12-21 | UI | `StarterPlayerScripts.MochiRecipeBookClient` | Porting 1:1 desain `mochi_recipebook` HTML/CSS ke Roblox Luau: bingkai buku `#1F2431`, tali kulit kiri & gesper emas kanan, 2 halaman krem `#F6ECDF`, 3 tab (`Biasa`/`Rare`/`Epic`), grid 4x3 (12 slot + ikon gembok), pager `< 1 / 2 >`, & 2 Mochi di nampan kayu + kartu bahan live. |
