@@ -15,7 +15,7 @@
 - **UI Utama (`InventoryGui`):**
   - Menggunakan `StarterGui.InventoryGui.HangoutUI.ModalHost` sebagai wadah modal utama agar menu baru tidak bertabrakan dengan sidebar HUD (`Fishdex`, `Backpack`, `Friends`, `Shop`, `Settings`).
   - `DisplayOrder` harus mengikuti Registry di [core-contracts.md](core-contracts.md).
-- **Tema Standar:** Dark matte (`40, 40, 40`) + aksen Emas (`255, 215, 0`) dengan font `GothamSemibold`.
+- **Tema Standar Menu, Toko, Modal & Tombol HUD (Semua Tim):** Putih-Krem (`244, 238, 220` / `255, 251, 242`) + Aksen Biru-Navy (`38, 52, 71` / `26, 36, 50`) & Biru Cerah (`48, 118, 210`) dengan font `GothamBold` / `GothamSemibold`, menyamakan `StarterGui.InventoryGui` (`Reward`, `Quest`, `ModalHost`) dan `DailyReward`. Tombol HUD ditempatkan sejajar di `ExtraMenu` kanan atas agar tidak menimpa `YenGui` di layar HP.
 - **Tema Khusus:** Sistem bertema cozy/kuliner seperti `MochiSystem` menggunakan palet *Japanese Cozy Pastel* (terdokumentasi di `MochiIngredientConfig`).
 - **Standar Visual & UX Minigame Kuliner (Figma `Mini Game Mochi` — `node-id=457-2`):**
   - **Referensi Figma:** [Map-Hangout (`node-id=457-2`)](https://www.figma.com/design/tr79t8yoOuu0bi6Ns1fWEd/Map-Hangout?node-id=457-2)
