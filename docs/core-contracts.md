@@ -56,7 +56,7 @@ Semua penambahan/pengurangan Yen dari shop, minigame, atau reward **wajib** mema
 - `PetService.Refresh(player: Player)` — Memaksa sinkronisasi state ke client & `PetFollower`.
 
 ### C. `HangoutInventoryServer` & `InventoryGui`
-- **Modal Host:** Menu/modal baru dianjurkan menempel pada `StarterGui.InventoryGui.HangoutUI.ModalHost` agar tidak bentrok dengan sidebar HUD (`Fishdex/Backpack/Friends/Shop/Settings`).
+- **Modal Host & Hide HUD Utama:** Menu/modal standar dianjurkan menempel pada `StarterGui.InventoryGui.HangoutUI.ModalHost`. Namun untuk **minigame atau modal full-screen terpisah** (Shop, Recipe Book, Minigame), **wajib** menyembunyikan `InventoryGui` & `YenGui` dengan memanggil `NatsumoriKit.setHudUtama(false)` saat dibuka dan `NatsumoriKit.setHudUtama(true)` saat ditutup (sudah otomatis di `NatsumoriKit.mulai()`).
 - **Tool Attributes (`HangoutInventoryServer`):**
   - `UIItemId` (auto-GUID jika kosong), `DisplayName` (nama tampil di UI), `ItemType` (kategori item), `ProtectedItem` (`true` mencegah Discard), `Equippable` (`false` mencegah Equip).
 - **HangoutClient (`StarterGui.InventoryGui.HangoutClient`):** Memakai `kind(tool)` untuk memilih ikon sprite dari `UIAssets.Atlas`. Koordinasikan dengan Lead jika menambah `Tool` baru dengan ikon khusus.

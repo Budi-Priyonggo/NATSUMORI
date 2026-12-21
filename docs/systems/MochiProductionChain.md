@@ -127,6 +127,7 @@ Dari paket `mochi_recipebook` (saat ini berformat NUI HTML/FiveM sebagai referen
 ## 6. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-21 | UI/FEAT | `NatsumoriKit`, `NatsumoriShopClient`, `AGENTS.md` | Tambah `NatsumoriKit.setHudUtama(visible)` (auto-hide `InventoryGui` & `YenGui` di semua minigame & toko untuk seluruh tim) + rapikan `UIPadding` & `UITextSizeConstraint` tombol di `NatsumoriShopClient`. |
 | 2026-12-21 | FEAT | `MochiPriceConfig`, `MochiShopServer`, `NatsumoriShopClient` | Upgrade `Workspace.MochiIngredientShopStall` ke `NatsumoriServer` + `YenService`: toko **hanya menjual bahan Biasa** (grinding-friendly: beras ketan, red bean, buah 4 rasa Biasa) & menerima **jual** semua hasil panen/olahan/Mochi; UI palet Figma `FredokaOne`, `DisplayOrder 45`, nol emoji, support Gamepad PS/Xbox. |
 | 2026-12-21 | UI | `StarterPlayerScripts.SelaiClient` | Naikkan POV kamera lebih top-down (`dari = (0, 13.2, 7.8)`, `ke = (0, 0.4, -0.2)`, `fov = 52`, sudut ~58°) agar fokus ke permukaan meja sesuai referensi. |
 | 2026-12-21 | FIX | `Workspace.Semua Asset.Asset.Building.House1` | Ubah `CollisionFidelity` MeshPart (`WoodenBeams`, `LowerWall`, `Foundation`, `Walls/*`) dari `Box` ke `PreciseConvexDecomposition` agar interior `House1` (`Foundation @ Y=28.27`) bisa dimasuki karakter player. |
