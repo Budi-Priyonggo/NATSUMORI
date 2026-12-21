@@ -127,6 +127,7 @@ Dari paket `mochi_recipebook` (saat ini berformat NUI HTML/FiveM sebagai referen
 ## 6. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-21 | UI/FIX | `HangoutClient`, `NatsumoriShopClient` | Perbaiki posisi `CategoryBar` vs `InventoryPanel.Items` (`620x403` @ `14,54`) agar tidak menabrak baris 1 slot Backpack; seragamkan seluruh font `NatsumoriShopClient` ke `GothamBold`/`GothamSemibold` + `UITextSizeConstraint` di header, Yen, tab, baris item, tombol, dan status footer. |
 | 2026-12-21 | FEAT | `StarterGui.InventoryGui.HangoutClient`, `core-contracts.md` | Tambah 4 Tab Kategori di `Backpack` (`Semua`, `Mancing`, `Bahan`, `Olahan`) yang membaca `Tool` + `Player.Inventaris` secara live lengkap dengan panel detail & harga jual `MochiPriceConfig`. |
 | 2026-12-21 | FEAT | `ReplicatedStorage.NatsumoriAssets` | Buat folder wadah aset 3D tim (`Gedung1_Tepung`, `Gedung2_Selai_RedBean`, `Gedung3_Mochi`, `Tanaman`) agar model `aset_[nama]` langsung terbaca otomatis oleh `NatsumoriKit.cariAset`. |
 | 2026-12-21 | UI | `StarterPlayerScripts.MochiRecipeBookClient` | Perlambat durasi animasi buka buku (`0.35s` sampul tertutup → jeda `0.5s` → `0.65s` buka halaman `Quint.Out`) agar tidak terasa terburu-buru. |
