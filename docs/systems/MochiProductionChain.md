@@ -127,6 +127,7 @@ Dari paket `mochi_recipebook` (saat ini berformat NUI HTML/FiveM sebagai referen
 ## 6. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-21 | FIX | `MochiRecipeConfig`, `MochiRecipeBookClient` | Buka seluruh **10/10 resep** (`defaultUnlocked = true` pada Rare & Epic agar bisa langsung dilihat di tab masing-masing) & perbaiki animasi buku tertutup penuh (`setBookShellVisible(false)` menyembunyikan bingkai/tali/spine saat sampul masih tertutup). |
 | 2026-12-21 | FIX | `StarterPlayerScripts.MochiRecipeBookClient` | Pindahkan deklarasi helper `make`/`addCorner`/`addStroke` ke atas `buildCornerRibbons` untuk memperbaiki error runtime `attempt to call a nil value` saat membuka buku resep. |
 | 2026-12-21 | UI | `StarterPlayerScripts.MochiRecipeBookClient` | Tambah animasi buka/tutup sampul buku (`MOCHI HOUSE / Recipe Book`), bintang rarity persis (`☆ Biasa`, `★★ Rare`, `★★★ Epic`), pita sudut miring 2 lapis, & ilustrasi bahan vektor (mangkuk tepung, toples selai/anko, stroberi, mangga, kiwi, cokelat) dengan garis pemisah vertikal. |
 | 2026-12-21 | UI | `StarterPlayerScripts.MochiRecipeBookClient` | Tambah `UITextSizeConstraint` (`MinTextSize`/`MaxTextSize`) + `UIPadding` di seluruh label & tombol buku resep agar ukuran font proporsional dan rapi di HP maupun PC. |
