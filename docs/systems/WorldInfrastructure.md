@@ -10,9 +10,9 @@
 ServerScriptService
 ├── Metaspace (Folder)
 │   └── ServerCode (Script)
-├── DayNightCycle (Script)
+├── DayNightCycle (Script)                 -- Disabled (Enabled = false, digantikan TugasDayNight)
 ├── TugasDayNight (Folder)
-│   └── DayNightController (Script)
+│   └── DayNightController (Script)        -- Active (TweenService Siang/Sore/Malam, 35 menit/hari)
 ├── NatsumoriPromoStudioLoader (Script)
 └── NatsumoriGameplayStudioServer (Script)
 
@@ -52,7 +52,7 @@ StarterCharacterScripts
 ---
 
 ## 4. Known Issues / TODO
-- **Konflik Lighting:** `ServerScriptService.DayNightCycle` dan `ServerScriptService.TugasDayNight.DayNightController` keduanya aktif mengubah `Lighting.Brightness` dan `Lighting.ExposureCompensation` secara bersamaan. Perlu konsolidasi (nonaktifkan salah satu) jika pencahayaan berkedip.
+- **Konflik Lighting (`Resolved`):** `ServerScriptService.DayNightCycle` sudah terverifikasi `Enabled = false`; hanya `ServerScriptService.TugasDayNight.DayNightController` yang aktif mengatur `Lighting` secara tunggal.
 - **Promo Scripts:** `NATSUMORICinematicClient` & `NatsumoriCinematicPromo` sengaja di-disable (`Enabled = false`) agar tidak menutupi UI utama.
 
 ---
@@ -60,4 +60,5 @@ StarterCharacterScripts
 ## 5. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-21 | DOCS | `WorldInfrastructure.md` | Verifikasi Studio: `DayNightCycle` sudah `Enabled = false`, hanya `TugasDayNight.DayNightController` yang aktif (tidak ada konflik Lighting). |
 | 2026-12-21 | FEAT | `WorldInfrastructure.md` | Pemetaan awal Metaspace, DayNight, Audio, TopbarPlus, dan Promo scripts dari Roblox Studio via MCP. |
