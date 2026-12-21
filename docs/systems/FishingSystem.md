@@ -59,5 +59,6 @@ StarterGui / StarterPlayerScripts
 ## 5. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-21 | UI | `StarterGui.FishingUI.CatchRevealScript` | Ganti popup gelap `FishingCatchReveal` dengan toast global `NatsumoriKit.notifikasi` (`--!strict`, warna rarity dengan proteksi kontras teks di pill navy). |
 | 2026-12-21 | FIX | `ReplicatedStorage.FishData` | Perbaiki syntax error L47 akibat duplikasi concat (`return FishDatalocal FishData = {}`); tabel versi baru (93 baris) dipertahankan dan terverifikasi `compile=true`. |
 | 2026-12-21 | FEAT | `FishingSystem.md` | Pemetaan awal struktur, DataStore, dependencies, dan kontrak FishingSystem dari Studio via MCP. |
