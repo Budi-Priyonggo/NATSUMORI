@@ -7,11 +7,12 @@ Dokumen ini adalah **Single Source of Truth** untuk seluruh AI Agent (Claude, Ge
 ## 0. MANDATORY BOOT SEQUENCE (WAJIB SEBELUM CODING)
 Setiap sesi baru atau sebelum mengubah fitur apa pun, AI **WAJIB** melakukan urutan berikut:
 1. **Auto-Sync Git (Pull Terbaru):** Jalankan `git pull --rebase` di terminal agar seluruh konteks tim (`TEAM_AND_TASKS.md`, `DESIGN_CONTEXT.md`, `docs/systems/`) adalah versi terbaru. *(Jika ada error koneksi/konflik, laporkan ke user.)*
-2. **Baca Konteks Sistem:** Baca `docs/PROJECT_MAP.md` (untuk tahu path exact tanpa boros token), `docs/core-contracts.md`, `docs/TEAM_AND_TASKS.md`, `docs/DESIGN_CONTEXT.md`, dan file `docs/systems/<TargetSistem>.md` yang relevan. *(Jika file `docs/systems/<TargetSistem>.md` belum ada, AI wajib membuatnya dari `docs/systems/_TEMPLATE.md` setelah membaca target di Studio.)*
-3. **Verifikasi Live Studio via MCP (Hemat Token):**
+2. **Identifikasi Anggota Tim:** Jika user belum menyebutkan namanya di percakapan ini, AI **WAJIB bertanya terlebih dahulu** siapa nama programmer yang sedang memakai sesi ini (**Onggo / Lasah / Rafi / Akmal / Dimas**) agar AI langsung tahu sistem apa yang menjadi tanggung jawabnya di `docs/TEAM_AND_TASKS.md` dan tidak menyentuh sistem anggota lain.
+3. **Baca Konteks Sistem:** Baca `docs/PROJECT_MAP.md` (untuk tahu path exact tanpa boros token), `docs/core-contracts.md`, `docs/TEAM_AND_TASKS.md`, `docs/DESIGN_CONTEXT.md`, dan file `docs/systems/<TargetSistem>.md` yang relevan. *(Jika file `docs/systems/<TargetSistem>.md` belum ada, AI wajib membuatnya dari `docs/systems/_TEMPLATE.md` setelah membaca target di Studio.)*
+4. **Verifikasi Live Studio via MCP (Hemat Token):**
    - Panggil `list_roblox_studios` untuk memastikan terhubung ke place **NATSUMORI**.
    - Langsung panggil `inspect_instance` / `script_read` pada **target spesifik** dari `PROJECT_MAP.md`. **DILARANG** scan full-tree `Workspace` atau membaca folder `*Backup*` di `ServerStorage`.
-4. **Fail-Fast:** Jika MCP terputus, Studio belum terbuka, atau target tidak ditemukan, **berhenti dan laporkan ke user**. Jangan menebak isi script.
+5. **Fail-Fast:** Jika MCP terputus, Studio belum terbuka, atau target tidak ditemukan, **berhenti dan laporkan ke user**. Jangan menebak isi script.
 
 ---
 
@@ -65,7 +66,7 @@ Setiap sesi baru atau sebelum mengubah fitur apa pun, AI **WAJIB** melakukan uru
     - **Console (PS/Xbox):** Tombol Gamepad (`ButtonA`/`ButtonX`/`ButtonR2`, dll.)
   - Prompt/petunjuk tombol di UI harus menyesuaikan device terakhir pemain (`UserInputService:GetLastInputType()`).
 - **Larangan:** Dilarang memakai emoji atau karakter simbol aneh pada teks UI in-game.
-- **Template:** Untuk modal/UI standar, clone struktur dan properti dari UI eksisting (`ReplicatedStorage.DailyRewardSystem.DailyRewardUI` atau `StarterGui.InventoryGui`).
+- **Template & Konsistensi UI GitHub:** Untuk modal/UI standar, clone struktur dan properti dari UI eksisting (`ReplicatedStorage.DailyRewardSystem.DailyRewardUI` atau `StarterGui.InventoryGui`). Untuk sistem/minigame yang sudah didokumentasikan di GitHub (`docs/DESIGN_CONTEXT.md` dan `docs/systems/MochiProductionChain.md`, termasuk referensi Figma `node-id=457-2` dan `NatsumoriKit`), AI **wajib mengikuti desain UI & alur sistem tersebut persis sama** tanpa mengubah gaya secara sepihak.
 
 ---
 
