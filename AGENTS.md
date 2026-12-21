@@ -66,7 +66,8 @@ Setiap sesi baru atau sebelum mengubah fitur apa pun, AI **WAJIB** melakukan uru
     - **Console (PS/Xbox):** Tombol Gamepad (`ButtonA`/`ButtonX`/`ButtonR2`, dll.)
   - Prompt/petunjuk tombol di UI harus menyesuaikan device terakhir pemain (`UserInputService:GetLastInputType()`).
 - **Larangan:** Dilarang memakai emoji atau karakter simbol aneh pada teks UI in-game.
-- **Template & Konsistensi UI GitHub:** Untuk modal/UI standar, clone struktur dan properti dari UI eksisting (`ReplicatedStorage.DailyRewardSystem.DailyRewardUI` atau `StarterGui.InventoryGui`). Untuk sistem/minigame yang sudah didokumentasikan di GitHub (`docs/DESIGN_CONTEXT.md` dan `docs/systems/MochiProductionChain.md`, termasuk referensi Figma `node-id=457-2` dan `NatsumoriKit`), AI **wajib mengikuti desain UI & alur sistem tersebut persis sama** tanpa mengubah gaya secara sepihak.
+- **Template & Konsistensi UI GitHub:** Untuk modal/UI standar, clone struktur dan properti dari UI eksisting (`ReplicatedStorage.DailyRewardSystem.DailyRewardUI` atau `StarterGui.InventoryGui`). Untuk sistem/minigame yang sudah didokumentasikan di GitHub (`docs/DESIGN_CONTEXT.md` dan `docs/systems/MochiProductionChain.md`, termasuk referensi Figma `node-id=457-2` dan `NatsumoriKit`), AI **wajib mengikuti desain UI & alur sistem tersebut persis sama** tanpa mengubah gaya secara sepihak (HUD/UI minigame dibangun **100% full coding**).
+- **Aset 3D vs Placeholder (Minigame/Stasiun):** Sebelum membuat objek meja/alat/bahan 3D, AI **wajib cek dulu di Roblox Studio via MCP** apakah model 3D dari tim 3D (`aset_[nama]`) sudah di-upload. **Jika sudah ada**, gunakan model 3D tersebut (`:Clone()`). **Jika belum ada**, buat `Part` placeholder sementara agar gameplay tetap bisa dites tanpa menunggu tim 3D.
 
 ---
 
