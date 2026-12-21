@@ -127,6 +127,7 @@ Dari paket `mochi_recipebook` (saat ini berformat NUI HTML/FiveM sebagai referen
 ## 6. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-21 | FIX | `ReplicatedStorage.NatsumoriKit` | Perbaiki infinite yield `WaitForChild("PlayerModule")` yang membuat UI tidak terbuka saat menekan `E`; ganti ke `FindFirstChild` dengan fallback lock `Humanoid` (`WalkSpeed`/`JumpPower`/`AutoRotate`) yang di-restore saat cleanup. |
 | 2026-12-21 | FIX | `Workspace.MejaSelai`, `SelaiServer` | Pindahkan `MejaSelai` ke halaman depan barat `House1` (`300, 26, 21`, `Y=26`, bebas halangan) karena shell mesh `House1` tertutup (`CanCollide = true`). |
 | 2026-12-21 | UI/FEAT | `Workspace.MejaSelai`, `NatsumoriKit`, `SelaiServer`, `SelaiClient` | Pindahkan `Workspace.MejaSelai` ke dalam gedung `House1` (`339, 31.5, 21`), nonaktifkan `JamMakingStation.PromptAnchor.JamPrompt` lama, dan lengkapi HUD `NatsumoriKit` dengan badge `Tas` kiri atas + toggle `Musik` kiri bawah sesuai `Pembuatan Selai.html`. |
 | 2026-12-21 | FEAT | `ServerScriptService.SelaiServer`, `StarterPlayerScripts.SelaiClient` | Pasang Minigame 2 (Pembuatan Selai Buah, 2 fase 14 langkah) ke Studio via MCP (`--!strict`, validasi server + rollback atomik, hapus emoji UI, fix leak `RenderStepped` step 6, guard `K.alive`, support Gamepad PS/Xbox, & hook `Kit.pasangAset`). |
