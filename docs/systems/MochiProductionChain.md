@@ -127,6 +127,7 @@ Dari paket `mochi_recipebook` (saat ini berformat NUI HTML/FiveM sebagai referen
 ## 6. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-21 | FIX | `StarterPlayerScripts.MochiRecipeBookClient` | Gunakan `WaitForChild` berjenjang di `task.spawn(attachResepButton)` agar tombol `RESEP` di `ExtraMenu` selalu terpasang walau `InventoryGui` telat direplikasi di HP. |
 | 2026-12-21 | UI | `MochiRecipeBookClient`, `NatsumoriShopClient`, `AGENTS.md` | Samakan tema seluruh UI menu/toko/buku resep/tombol HUD ke standar resmi `InventoryGui` (Putih-Krem `244,238,220` + Aksen Biru-Navy `38,52,71`, `GothamBold`), pindahkan tombol `Resep` sejajar ke `ExtraMenu` kanan atas agar aman di HP (tidak menimpa `YenGui`), & wajibkan standar ini ke seluruh tim. |
 | 2026-12-21 | FEAT | `MochiRecipeConfig`, `MochiRecipeBookClient` | Porting Buku Resep Mochi (10 resep: 5 Biasa terhubung `Player.Inventaris` + 5 ekspansi Rare/Epic) ke Roblox Luau full-coding (palet Figma `457-2`, `DisplayOrder 46`, preview mochi 2D, tombol `Resep [K]`, nol emoji, Gamepad PS/Xbox, & auto-hide HUD `NatsumoriKit.setHudUtama`). |
 | 2026-12-21 | UI/FEAT | `NatsumoriKit`, `NatsumoriShopClient`, `AGENTS.md` | Tambah `NatsumoriKit.setHudUtama(visible)` (auto-hide `InventoryGui` & `YenGui` di semua minigame & toko untuk seluruh tim) + rapikan `UIPadding` & `UITextSizeConstraint` tombol di `NatsumoriShopClient`. |
