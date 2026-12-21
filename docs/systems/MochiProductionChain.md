@@ -127,6 +127,7 @@ Dari paket `mochi_recipebook` (saat ini berformat NUI HTML/FiveM sebagai referen
 ## 6. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-21 | UI | `StarterPlayerScripts.MochiRecipeBookClient` | Perlambat durasi animasi buka buku (`0.35s` sampul tertutup → jeda `0.5s` → `0.65s` buka halaman `Quint.Out`) agar tidak terasa terburu-buru. |
 | 2026-12-21 | UI | `StarterPlayerScripts.MochiRecipeBookClient` | Perhalus animasi buka/tutup buku dengan easing `Quint`/`Sine`, sembunyikan langsung halaman kiri & bingkai saat menutup agar tidak terlihat terbuka, dan nonaktifkan tutup saat klik backdrop luar (hanya tutup lewat tombol `X`, `Esc`, atau `ButtonB`). |
 | 2026-12-21 | FIX | `MochiRecipeConfig`, `MochiRecipeBookClient` | Buka seluruh **10/10 resep** (`defaultUnlocked = true` pada Rare & Epic agar bisa langsung dilihat di tab masing-masing) & perbaiki animasi buku tertutup penuh (`setBookShellVisible(false)` menyembunyikan bingkai/tali/spine saat sampul masih tertutup). |
 | 2026-12-21 | FIX | `StarterPlayerScripts.MochiRecipeBookClient` | Pindahkan deklarasi helper `make`/`addCorner`/`addStroke` ke atas `buildCornerRibbons` untuk memperbaiki error runtime `attempt to call a nil value` saat membuka buku resep. |
