@@ -127,6 +127,7 @@ Dari paket `mochi_recipebook` (saat ini berformat NUI HTML/FiveM sebagai referen
 ## 6. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-21 | FEAT | `MochiRecipeConfig`, `MochiRecipeBookClient` | Porting Buku Resep Mochi (10 resep: 5 Biasa terhubung `Player.Inventaris` + 5 ekspansi Rare/Epic) ke Roblox Luau full-coding (palet Figma `457-2`, `DisplayOrder 46`, preview mochi 2D, tombol `Resep [K]`, nol emoji, Gamepad PS/Xbox, & auto-hide HUD `NatsumoriKit.setHudUtama`). |
 | 2026-12-21 | UI/FEAT | `NatsumoriKit`, `NatsumoriShopClient`, `AGENTS.md` | Tambah `NatsumoriKit.setHudUtama(visible)` (auto-hide `InventoryGui` & `YenGui` di semua minigame & toko untuk seluruh tim) + rapikan `UIPadding` & `UITextSizeConstraint` tombol di `NatsumoriShopClient`. |
 | 2026-12-21 | FEAT | `MochiPriceConfig`, `MochiShopServer`, `NatsumoriShopClient` | Upgrade `Workspace.MochiIngredientShopStall` ke `NatsumoriServer` + `YenService`: toko **hanya menjual bahan Biasa** (grinding-friendly: beras ketan, red bean, buah 4 rasa Biasa) & menerima **jual** semua hasil panen/olahan/Mochi; UI palet Figma `FredokaOne`, `DisplayOrder 45`, nol emoji, support Gamepad PS/Xbox. |
 | 2026-12-21 | UI | `StarterPlayerScripts.SelaiClient` | Naikkan POV kamera lebih top-down (`dari = (0, 13.2, 7.8)`, `ke = (0, 0.4, -0.2)`, `fov = 52`, sudut ~58°) agar fokus ke permukaan meja sesuai referensi. |

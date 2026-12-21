@@ -105,6 +105,7 @@ Modul server bersama untuk seluruh rantai produksi (**Penggilingan, Selai, Red B
 | `GilingTepungGui` | `25` | `IgnoreGuiInset = true` |
 | `SambungKataGui` | `40` | — |
 | `MochiShopGui` | `45` | `IgnoreGuiInset = true` (dibuat oleh `StarterPlayerScripts.NatsumoriShopClient`) |
+| `MochiRecipeBookGui` | `46` | `IgnoreGuiInset = true` (dibuat oleh `StarterPlayerScripts.MochiRecipeBookClient`, tombol `Resep [K]`) |
 | `OrigamiGui` | `50` | `IgnoreGuiInset = true` |
 | `NatsumoriUI` | `55` | `IgnoreGuiInset = true` (dibuat otomatis oleh `ReplicatedStorage.NatsumoriKit`) |
 | *(Modal Tambahan)* | `>= 30` | Jika membuat `ScreenGui` terpisah di luar `ModalHost`, pakai `DisplayOrder >= 30` agar di atas `InventoryGui` |
