@@ -127,6 +127,7 @@ Dari paket `mochi_recipebook` (saat ini berformat NUI HTML/FiveM sebagai referen
 ## 6. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-21 | UI/FEAT | `NatsumoriShopClient`, `HangoutClient` | Sederhanakan `NatsumoriShopClient` jadi **1 halaman gabungan** (tanpa 2 tab): bagian `BELI BAHAN DASAR (BIASA)` & `JUAL HASIL & MOCHI DI TAS` dengan stepper `[-] qty [+]`, `Beli xN`, `Jual`, dan `All` (konsisten `GothamBold` + `UITextSizeConstraint`). Tambah **auto-toast** di `HangoutClient` setiap item `Player.Inventaris` bertambah. |
 | 2026-12-21 | UI/FIX | `HangoutClient`, `NatsumoriShopClient` | Perbaiki posisi `CategoryBar` vs `InventoryPanel.Items` (`620x403` @ `14,54`) agar tidak menabrak baris 1 slot Backpack; seragamkan seluruh font `NatsumoriShopClient` ke `GothamBold`/`GothamSemibold` + `UITextSizeConstraint` di header, Yen, tab, baris item, tombol, dan status footer. |
 | 2026-12-21 | FEAT | `StarterGui.InventoryGui.HangoutClient`, `core-contracts.md` | Tambah 4 Tab Kategori di `Backpack` (`Semua`, `Mancing`, `Bahan`, `Olahan`) yang membaca `Tool` + `Player.Inventaris` secara live lengkap dengan panel detail & harga jual `MochiPriceConfig`. |
 | 2026-12-21 | FEAT | `ReplicatedStorage.NatsumoriAssets` | Buat folder wadah aset 3D tim (`Gedung1_Tepung`, `Gedung2_Selai_RedBean`, `Gedung3_Mochi`, `Tanaman`) agar model `aset_[nama]` langsung terbaca otomatis oleh `NatsumoriKit.cariAset`. |
