@@ -61,7 +61,7 @@ Semua penambahan/pengurangan Yen dari shop, minigame, atau reward **wajib** mema
   - `UIItemId` (auto-GUID jika kosong), `DisplayName` (nama tampil di UI), `ItemType` (kategori item), `ProtectedItem` (`true` mencegah Discard), `Equippable` (`false` mencegah Equip).
 - **HangoutClient (`StarterGui.InventoryGui.HangoutClient`):**
   - Memakai **4 Tab Kategori** di `Backpack`: **`Semua`** | **`Mancing`** *(Tool: FishingRod, ikan, lentera)* | **`Bahan`** *(`Player.Inventaris`: `beras_ketan`, `redbean`, `buah_*`)* | **`Olahan`** *(`Player.Inventaris`: `tepung_*`, `selai_*`, `anko`, `mochi_*`)*.
-  - Semua item yang ditambah/dikurangi lewat `NatsumoriServer` otomatis tampil live di `InventoryGui.Backpack` (dengan badge warna, jumlah `xQty`, info harga jual `MochiPriceConfig`, serta **auto-toast** `+Qty Nama masuk ke Backpack` saat item bertambah tanpa memenuhi hotbar 1–5). **Anggota tim dilarang membuat `Tool` untuk bahan panen/olahan** — cukup pakai `NatsumoriServer.tambah/ambil`.
+  - Semua item yang ditambah/dikurangi lewat `NatsumoriServer` otomatis tampil live di `InventoryGui.Backpack` (dengan badge warna, jumlah `xQty`, info harga jual `MochiPriceConfig`, serta **auto-toast global** via `NatsumoriKit.notifikasi` di `DisplayOrder 60` sehingga tetap terlihat saat toko/modal terbuka). **Anggota tim dilarang membuat `Tool` untuk bahan panen/olahan** (kecuali bonus opsional **Mochi jadi** pegang/makan oleh Lasah) — cukup pakai `NatsumoriServer.tambah/ambil`.
   - Memakai `kind(tool)` untuk ikon `Tool` dari `UIAssets.Atlas`. Koordinasikan dengan Lead jika menambah `Tool` baru dengan ikon khusus.
 - **Cinematic Promo UI:** `NATSUMORICinematicClient` & `NatsumoriCinematicPromo` sengaja di-disable (`Enabled = false`). Jangan diaktifkan tanpa arahan Lead.
 
@@ -111,4 +111,5 @@ Modul server bersama untuk seluruh rantai produksi (**Penggilingan, Selai, Red B
 | `MochiRecipeBookGui` | `46` | `IgnoreGuiInset = true` (dibuat oleh `StarterPlayerScripts.MochiRecipeBookClient`, tombol `Resep [K]`) |
 | `OrigamiGui` | `50` | `IgnoreGuiInset = true` |
 | `NatsumoriUI` | `55` | `IgnoreGuiInset = true` (dibuat otomatis oleh `ReplicatedStorage.NatsumoriKit`) |
+| `NatsumoriToastGui` | `60` | `IgnoreGuiInset = true` (toast global `NatsumoriKit.notifikasi`, selalu terlihat di atas modal & HUD) |
 | *(Modal Tambahan)* | `>= 30` | Jika membuat `ScreenGui` terpisah di luar `ModalHost`, pakai `DisplayOrder >= 30` agar di atas `InventoryGui` |

@@ -97,6 +97,7 @@ StarterPlayer.StarterPlayerScripts
   - **C. Tumbuk:** Pindah ke lesung → Tumbuk berirama 8x (meleset tidak gagal).
   - **D. Isi:** Adonan di talenan → Gilas rolling pin kiri-kanan 3x → Isi selai/anko → Taruh buah (Epic berkilau emas) → Bentuk mochi bulat.
 - **Hasil:** Buah Biasa = **Mochi**, Rare = **Mochi Spesial**, Epic = **Mochi Premium** (bingkai emas). Tepung halus menambah label **"Lembut"**.
+- **Bonus Task (Lasah):** Setelah 4 fase utama selesai, tambahkan opsi **Mochi jadi bisa dipegang di tangan karakter / dimakan** (animasi makan kecil + buff/emote), sedangkan bahan mentah (`beras_ketan`, buah, tepung, selai, anko) tetap disimpan rapi di kategori `Backpack` (`Player.Inventaris`).
 - **Kebutuhan Aset 3D:** Mangkuk adonan, mangkuk tepung, air teko bening, sendok, alat kukusan & kompor tungku (tutup terpisah), alat tumbuk (lesung & palu kayu), talenan & roll pin mochi.
 - **Status Teknis:** Saat ini baru tersedia prototipe standalone (`mochiminigame_lua.md`); perlu diadaptasi ke pola `NatsumoriKit` + `NatsumoriServer` (atau diintegrasikan dengan `MochiMaking`).
 
@@ -127,6 +128,7 @@ Dari paket `mochi_recipebook` (saat ini berformat NUI HTML/FiveM sebagai referen
 ## 6. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-21 | FEAT/UI | `NatsumoriKit`, `HangoutClient`, `NatsumoriShopClient`, `TEAM_AND_TASKS.md` | Tambah `NatsumoriKit.notifikasi(teks)` (`NatsumoriToastGui`, `DisplayOrder 60`) agar auto-toast `+Qty` tetap terlihat di atas modal/toko saat `InventoryGui` disembunyikan; kembalikan `NatsumoriShopClient` ke 2 tab (`Beli Bahan` & `Jual Hasil`) lengkap dengan stepper `[-] qty [+]`; catat task bonus Mochi pegang/makan untuk Lasah. |
 | 2026-12-21 | UI/FEAT | `NatsumoriShopClient`, `HangoutClient` | Sederhanakan `NatsumoriShopClient` jadi **1 halaman gabungan** (tanpa 2 tab): bagian `BELI BAHAN DASAR (BIASA)` & `JUAL HASIL & MOCHI DI TAS` dengan stepper `[-] qty [+]`, `Beli xN`, `Jual`, dan `All` (konsisten `GothamBold` + `UITextSizeConstraint`). Tambah **auto-toast** di `HangoutClient` setiap item `Player.Inventaris` bertambah. |
 | 2026-12-21 | UI/FIX | `HangoutClient`, `NatsumoriShopClient` | Perbaiki posisi `CategoryBar` vs `InventoryPanel.Items` (`620x403` @ `14,54`) agar tidak menabrak baris 1 slot Backpack; seragamkan seluruh font `NatsumoriShopClient` ke `GothamBold`/`GothamSemibold` + `UITextSizeConstraint` di header, Yen, tab, baris item, tombol, dan status footer. |
 | 2026-12-21 | FEAT | `StarterGui.InventoryGui.HangoutClient`, `core-contracts.md` | Tambah 4 Tab Kategori di `Backpack` (`Semua`, `Mancing`, `Bahan`, `Olahan`) yang membaca `Tool` + `Player.Inventaris` secara live lengkap dengan panel detail & harga jual `MochiPriceConfig`. |
