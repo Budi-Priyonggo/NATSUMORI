@@ -1,7 +1,7 @@
 # SYSTEM: MochiProductionChain (Rantai Produksi Tepung, Selai, Red Bean & Mochi)
 
 **Lead Programmer:** Onggo  
-**Tim Terlibat:** Rafi (Minigame 1 - Tepung), Onggo (Minigame 2 - Selai Buah, Harga Item, Integrasi Core/DataStore/Recipe Book), Akmal (Minigame 3 - Red Bean), Lasah (Minigame 4 - Mochi), Dimas (Harvest Tanaman), Nessa (UI/UX 1–3), Rakhis (UI/UX 4)  
+**Tim Terlibat:** Rafi (Minigame 1 - Tepung), Onggo (Minigame 2 - Selai Buah, Harga Item, Integrasi Core/DataStore/Recipe Book), Akmal (Minigame 3 - Red Bean), Lasah (Minigame 4 - Mochi), Dimas (Harvest Tanaman)  
 **Status:** Core Kit Installed in Studio (`NatsumoriKit` + `NatsumoriServer` + DataStore aktif)  
 **Referensi UI Figma:** [Map-Hangout — Mini Game Mochi (`node-id=457-2`)](https://www.figma.com/design/tr79t8yoOuu0bi6Ns1fWEd/Map-Hangout?node-id=457-2)
 
@@ -62,7 +62,7 @@ StarterPlayer.StarterPlayerScripts
 ## 3. Detail 4 Minigame & Item ID
 
 ### Minigame 1 — Penggilingan Beras Ketan (Gedung 1)
-- **PIC:** Rafi (Programmer), Nessa (UI/UX)
+- **PIC:** Rafi (Programmer)
 - **Workspace Trigger:** `Workspace.AlatPenggiling` (`ProximityPrompt` `"Giling"`)
 - **Bahan:** `1 beras_ketan`
 - **Alur (6 Langkah):** Klik mangkuk beras → Tuang ke lubang penggiling → Karung muncul otomatis → Putar batu atas / tahan tombol hijau → Pilih `"Ambil tepung kasar"` (giling 1x) atau `"Giling lagi"` (tuang tepung kasar & putar lagi jadi halus) → Klik karung untuk simpan ke tas.
@@ -70,7 +70,7 @@ StarterPlayer.StarterPlayerScripts
 - **Kebutuhan Aset 3D:** Alat penggiling tepung tradisional (batu atas terpisah), mangkuk beras, karung kosong (bisa mengembung), mangkuk kosong.
 
 ### Minigame 2 — Pembuatan Selai (Gedung 2 / `House1`)
-- **PIC:** Onggo (Programmer), Nessa (UI/UX)
+- **PIC:** Onggo (Programmer)
 - **Workspace Trigger:** `Workspace.MejaSelai` di halaman depan barat `House1` (`300, 26, 21`, menghadap jalur desa; `House1` adalah mesh tertutup sehingga tidak bisa dimasuki). Prompt stasiun lama `Workspace.JamMakingStation.PromptAnchor.JamPrompt` sudah dinonaktifkan (`Enabled = false`).
 - **Bahan:** `4 buah_[rasa]_Biasa` atau `_Rare` (`stroberi`, `mangga`, `kiwi`, `coklat`). Buah `Epic` tidak bisa dipilih; buah yang jumlahnya kurang tampil abu-abu & bergembok.
 - **Alur (2 Fase, 14 Langkah):**
@@ -80,7 +80,7 @@ StarterPlayer.StarterPlayerScripts
 - **Kebutuhan Aset 3D:** Mangkuk buah (4 rasa), talenan, pisau lurus, mangkuk kosong, kompor & panci (kenop & api terpisah), teko air, sendok, toples gula, toples kosong, toples selai jadi (di rak).
 
 ### Minigame 3 — Pembuatan Red Bean / Anko (Gedung 2)
-- **PIC:** Akmal (Programmer), Nessa (UI/UX)
+- **PIC:** Akmal (Programmer)
 - **Workspace Trigger:** `Workspace.MejaRedBean` (`ProximityPrompt` `"Buat anko"`)
 - **Bahan:** `4 redbean`
 - **Alur (8 Langkah):** Tuang air (teko) → Masukkan red bean → Nyalakan kompor (kenop) → Aduk → Tunggu mendidih (otomatis 5 detik, pindah ke mangkuk) → Pindahkan ke alat tumbuk → Tumbuk berirama 6x (meleset = `"Ups"`, tidak gagal) → Tuang pasta anko ke toples.
@@ -88,7 +88,7 @@ StarterPlayer.StarterPlayerScripts
 - **Kebutuhan Aset 3D:** Kompor & panci, mangkuk red bean, teko air, sendok, alat tumbuk red bean (penumbuk terpisah), toples red bean kosong.
 
 ### Minigame 4 — Pembuatan Mochi (Gedung 3)
-- **PIC:** Lasah (Programmer), Rakhis (UI/UX)
+- **PIC:** Lasah (Programmer)
 - **Workspace Trigger:** `ProximityPrompt` `"Buat mochi"`
 - **Bahan:** `1 tepung` (`tepung_kasar` / `tepung_halus`) + `1 toples selai atau anko` + `1 buah` (`Biasa`, `Rare`, atau `Epic`)
 - **Alur (4 Fase, 14 Langkah):**
@@ -128,6 +128,7 @@ Dari paket `mochi_recipebook` (saat ini berformat NUI HTML/FiveM sebagai referen
 ## 6. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-24 | DOCS | `TEAM_AND_TASKS.md`, `MochiProductionChain.md` | Hapus Nessa & Rakhis dari daftar programmer dan PIC task programming. |
 | 2026-12-21 | FEAT/UI | `NatsumoriKit`, `HangoutClient`, `NatsumoriShopClient`, `TEAM_AND_TASKS.md` | Tambah `NatsumoriKit.notifikasi(teks)` (`NatsumoriToastGui`, `DisplayOrder 60`) agar auto-toast `+Qty` tetap terlihat di atas modal/toko saat `InventoryGui` disembunyikan; kembalikan `NatsumoriShopClient` ke 2 tab (`Beli Bahan` & `Jual Hasil`) lengkap dengan stepper `[-] qty [+]`; catat task bonus Mochi pegang/makan untuk Lasah. |
 | 2026-12-21 | UI/FEAT | `NatsumoriShopClient`, `HangoutClient` | Sederhanakan `NatsumoriShopClient` jadi **1 halaman gabungan** (tanpa 2 tab): bagian `BELI BAHAN DASAR (BIASA)` & `JUAL HASIL & MOCHI DI TAS` dengan stepper `[-] qty [+]`, `Beli xN`, `Jual`, dan `All` (konsisten `GothamBold` + `UITextSizeConstraint`). Tambah **auto-toast** di `HangoutClient` setiap item `Player.Inventaris` bertambah. |
 | 2026-12-21 | UI/FIX | `HangoutClient`, `NatsumoriShopClient` | Perbaiki posisi `CategoryBar` vs `InventoryPanel.Items` (`620x403` @ `14,54`) agar tidak menabrak baris 1 slot Backpack; seragamkan seluruh font `NatsumoriShopClient` ke `GothamBold`/`GothamSemibold` + `UITextSizeConstraint` di header, Yen, tab, baris item, tombol, dan status footer. |
