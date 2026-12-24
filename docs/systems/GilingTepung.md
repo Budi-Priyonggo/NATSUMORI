@@ -20,8 +20,8 @@ ReplicatedStorage
 
 StarterGui & StarterPlayerScripts
 ├── StarterGui.PenggilinganGui (ScreenGui, DisplayOrder: 25, IgnoreGuiInset: true)
-│   ├── PenggilinganClient (LocalScript)        -- --!strict, NatsumoriKit HUD/toast global, PC/Mobile Touch/Gamepad
-│   └── Root (Frame)
+│   ├── PenggilinganClient (LocalScript)        -- --!strict, HUD tema kayu hangat HTML (`FredokaOne`), NatsumoriKit HUD/toast global, PC/Space/Mobile Touch/Gamepad
+│   └── Root (Frame)                            -- BagBadge, TopHud (ttl/sub/ProgressTrack/stp), SideActions (Keluar/Lewati), HoldButton, StepsStrip (6 langkah), StartOverlay, EndOverlay
 └── StarterPlayerScripts.JapaneseHouseDoorClient (LocalScript) -- --!strict, membuka celah visual pintu depan Japanese House saat runtime via EditableMesh (non-destruktif)
 
 Workspace
@@ -51,7 +51,7 @@ Workspace
 ## 3. API Contracts (Remotes)
 | Remote | Arah | Keterangan |
 |---|---|---|
-| `PenggilinganEvents.SessionEvent` | Client <-> Server | Mulai/selesai sesi giling tepung berantai 3 tahap (`Opened`, `StageStarted`, `PourConfirmed`, `GrindCompleted`, `StageCompleted`, `Error`, `Closed`) |
+| `PenggilinganEvents.SessionEvent` | Client <-> Server | Mulai/selesai sesi giling tepung 6 langkah (`Opened`, `StageStarted`, `RefineStarted`, `PourConfirmed`, `GrindCompleted`, `StageCompleted`, `ContinueRefine`, `Error`, `Closed`) |
 | `PenggilinganEvents.TurnProgressEvent` | Client -> Server | Update progres putaran batu giling (rate-limit `0.04s`, validasi finite/`NaN`, clamp delta sudut `clientAngle`) |
 
 ---
@@ -65,6 +65,9 @@ Workspace
 ## 5. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-24 | FEAT | `AlatPenggiling.InteractiveVisuals.{StorageJar, JarStand, SpoutEmitterPart}`, `PenggilinganClient` | Posisikan `StorageJar` di atas rak kayu `JarStand` tepat di bawah ujung corong `StoneMill_LV_BaseTray` (`Z = 158.12`, mulut `Y = 30.96`), arahkan `SpoutFlourEmitter` + `SpoutMistEmitter` + `Beam` aliran tepung melengkung langsung masuk ke mulut toples (krem berbutir untuk `tepung_kasar`, putih halus + kabut debu untuk `tepung_halus`), tambah getaran halus toples saat `grind` aktif, dan sesuaikan `CameraPoint` agar toples terlihat utuh di atas `HoldButton`. |
+| 2026-12-24 | FEAT | `PenggilinganGui`, `PenggilinganClient`, `PenggilinganServer`, `CameraPoint` | Rombak penuh alur gameplay 6 langkah ala `Penggilingan Beras Ketan.html`: (1) Highlight & klik mangkuk beras (pantulan), (2) Panah lengkung kuning & klik lubang (`pourOver` angkat-geser-miring-tuang), (3) Animasi wadah turun ke meja, (4) Putar melingkar (`input.Position` untuk Touch) atau tahan tombol hijau/`Space`/Gamepad sambil mengisi wadah, (5) `ChoiceBar` (`Ambil` vs `Giling lagi` via `ContinueRefine` server-authoritative), (6) Klik wadah untuk tutup kayu + confetti + camera shake + commit `NatsumoriServer`; plus kalibrasi ulang POV `CameraPoint` move-proof. |
+| 2026-12-24 | UI | `StarterGui.PenggilinganGui`, `PenggilinganClient` | Restyle penuh `PenggilinganGui` mengadopsi palet kayu hangat & layout `Penggilingan Beras Ketan.html` (`FredokaOne`, stroke `#1c1c1c`, `BagBadge` sinkron `NatsumoriServer`, `TopHud` + progress bar kuning + `Langkah X / 6`, `SideActions` `Keluar`/`Lewati`, `HoldButton` hijau ber-fill bar + support Space/Touch/Gamepad, `StepsStrip` 6 langkah `idle`/`now`/`done`, `StartOverlay` & `EndOverlay` krem `#fff6e2`). |
 | 2026-12-24 | FIX | `Japanese House.WalkableSetup.FrontStairsRamp`, `StarterPlayerScripts.JapaneseHouseDoorClient` | Perbaiki arah kemiringan `FrontStairsRamp` (hapus rotasi 180° agar pemain bisa langsung naik tangga tanpa lompat) dan tambahkan `JapaneseHouseDoorClient` (`--!strict`) untuk membuka bukaan pintu depan secara visual via `EditableMesh` (non-destruktif, pertahankan `SurfaceAppearance`). |
 | 2026-12-24 | FEAT | `Workspace.Semua Asset.Asset.Building.Japanese House` | Modifikasi aset `Japanese House` agar bisa dimasuki: aktifkan `DoubleSided = true` & `CanCollide = false` (non-destruktif, tetap `Anchored = true`) pada 7 `MeshPart`, tambahkan folder `WalkableSetup` berisi lantai kayu `WoodPlanks` (engawa + interior bebas z-fighting), ramp tangga halus `FrontStairsRamp`, collider dinding dengan celah pintu depan 9 stud, dan bersihkan rumput Terrain di footprint rumah. |
 | 2026-12-24 | FEAT | `ReplicatedStorage.MochiPriceConfig` | Daftarkan `tepung_sedang` (`"Tepung Ketan Sedang"`, `80` Yen, kategori `"Olahan"`) agar seluruh 3 tahap output `Penggilingan` bisa dijual di Shop & tampil harganya di `InventoryGui`. |
