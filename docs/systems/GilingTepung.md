@@ -26,6 +26,7 @@ StarterGui
 Workspace
 ├── Workspace.AlatPenggiling (Stasiun penggilingan, attribute MillRole: UpperStone / HoleFill / IsRotating, ProximityPrompt: PenggilinganPrompt)
 │   └── InteractiveVisuals.StorageJar (termasuk JarLid placeholder kayu)
+├── Workspace.Semua Asset.Asset.Building.Japanese House (Gedung 1 — sudah dilengkapi WalkableSetup: lantai kayu engawa & interior, ramp tangga halus, collider dinding dengan bukaan pintu depan 9 stud, DoubleSided = true)
 └── Workspace.Tanaman Gandum
 ```
 
@@ -63,6 +64,7 @@ Workspace
 ## 5. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-24 | FEAT | `Workspace.Semua Asset.Asset.Building.Japanese House` | Modifikasi aset `Japanese House` agar bisa dimasuki: aktifkan `DoubleSided = true` & `CanCollide = false` (non-destruktif, tetap `Anchored = true`) pada 7 `MeshPart`, tambahkan folder `WalkableSetup` berisi lantai kayu `WoodPlanks` (engawa + interior bebas z-fighting), ramp tangga halus `FrontStairsRamp`, collider dinding dengan celah pintu depan 9 stud, dan bersihkan rumput Terrain di footprint rumah. |
 | 2026-12-24 | FEAT | `ReplicatedStorage.MochiPriceConfig` | Daftarkan `tepung_sedang` (`"Tepung Ketan Sedang"`, `80` Yen, kategori `"Olahan"`) agar seluruh 3 tahap output `Penggilingan` bisa dijual di Shop & tampil harganya di `InventoryGui`. |
 | 2026-12-24 | FEAT | `PenggilinganConfig`, `PenggilinganInventory`, `PenggilinganServer`, `PenggilinganClient` | Integrasi penuh ke `NatsumoriServer` (`beras_ketan` -> `tepung_kasar` -> `tepung_sedang` -> `tepung_halus`, hapus Tool fisik & `FishingInventoryService`), integrasi `NatsumoriKit` (`setHudUtama`, `notifikasi`, `notifikasiTier`), perbaikan input `Touch` pakai `input.Position`, dan penambahan rate-limit + clamp sudut `clientAngle` di `turnProgressEvent`. |
 | 2026-12-24 | FEAT | `Penggilingan` (Studio) & `GilingTepung.md` | Rename struktur `GilingTepung` -> `Penggilingan` (`Workspace.AlatPenggiling`, `PenggilinganEvents`, `PenggilinganGui`, `PenggilinganTools`, `PenggilinganPrompt`), tambah `--!strict` di 4 script, dan tambah dukungan Gamepad PS/Xbox di `PenggilinganClient`. |
