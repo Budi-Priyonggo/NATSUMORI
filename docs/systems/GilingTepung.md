@@ -18,10 +18,11 @@ ReplicatedStorage
     ├── SessionEvent (RemoteEvent)
     └── TurnProgressEvent (RemoteEvent)
 
-StarterGui
-└── PenggilinganGui (ScreenGui, DisplayOrder: 25, IgnoreGuiInset: true)
-    ├── PenggilinganClient (LocalScript)        -- --!strict, NatsumoriKit HUD/toast global, PC/Mobile Touch/Gamepad
-    └── Root (Frame)
+StarterGui & StarterPlayerScripts
+├── StarterGui.PenggilinganGui (ScreenGui, DisplayOrder: 25, IgnoreGuiInset: true)
+│   ├── PenggilinganClient (LocalScript)        -- --!strict, NatsumoriKit HUD/toast global, PC/Mobile Touch/Gamepad
+│   └── Root (Frame)
+└── StarterPlayerScripts.JapaneseHouseDoorClient (LocalScript) -- --!strict, membuka celah visual pintu depan Japanese House saat runtime via EditableMesh (non-destruktif)
 
 Workspace
 ├── Workspace.AlatPenggiling (Stasiun penggilingan, attribute MillRole: UpperStone / HoleFill / IsRotating, ProximityPrompt: PenggilinganPrompt)
@@ -64,6 +65,7 @@ Workspace
 ## 5. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-24 | FIX | `Japanese House.WalkableSetup.FrontStairsRamp`, `StarterPlayerScripts.JapaneseHouseDoorClient` | Perbaiki arah kemiringan `FrontStairsRamp` (hapus rotasi 180° agar pemain bisa langsung naik tangga tanpa lompat) dan tambahkan `JapaneseHouseDoorClient` (`--!strict`) untuk membuka bukaan pintu depan secara visual via `EditableMesh` (non-destruktif, pertahankan `SurfaceAppearance`). |
 | 2026-12-24 | FEAT | `Workspace.Semua Asset.Asset.Building.Japanese House` | Modifikasi aset `Japanese House` agar bisa dimasuki: aktifkan `DoubleSided = true` & `CanCollide = false` (non-destruktif, tetap `Anchored = true`) pada 7 `MeshPart`, tambahkan folder `WalkableSetup` berisi lantai kayu `WoodPlanks` (engawa + interior bebas z-fighting), ramp tangga halus `FrontStairsRamp`, collider dinding dengan celah pintu depan 9 stud, dan bersihkan rumput Terrain di footprint rumah. |
 | 2026-12-24 | FEAT | `ReplicatedStorage.MochiPriceConfig` | Daftarkan `tepung_sedang` (`"Tepung Ketan Sedang"`, `80` Yen, kategori `"Olahan"`) agar seluruh 3 tahap output `Penggilingan` bisa dijual di Shop & tampil harganya di `InventoryGui`. |
 | 2026-12-24 | FEAT | `PenggilinganConfig`, `PenggilinganInventory`, `PenggilinganServer`, `PenggilinganClient` | Integrasi penuh ke `NatsumoriServer` (`beras_ketan` -> `tepung_kasar` -> `tepung_sedang` -> `tepung_halus`, hapus Tool fisik & `FishingInventoryService`), integrasi `NatsumoriKit` (`setHudUtama`, `notifikasi`, `notifikasiTier`), perbaikan input `Touch` pakai `input.Position`, dan penambahan rate-limit + clamp sudut `clientAngle` di `turnProgressEvent`. |
