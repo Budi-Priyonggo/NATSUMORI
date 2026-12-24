@@ -128,6 +128,7 @@ Dari paket `mochi_recipebook` (saat ini berformat NUI HTML/FiveM sebagai referen
 ## 6. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-24 | FEAT | `ReplicatedStorage.MochiPriceConfig` | Daftarkan `tepung_sedang` (`"Tepung Ketan Sedang"`, `80` Yen, kategori `"Olahan"`) untuk mendukung rantai 3 tahap Minigame 1 (`Penggilingan`). |
 | 2026-12-24 | UI/FIX | `StarterPlayerScripts.MochiRecipeBookClient` | Perbaiki urutan & timing animasi buka/tutup buku 2-tahap (0°→90°→180°): sampul depan terangkat ke tulang tengah sambil menyingkap halaman kanan dulu (sisi kiri tetap kosong), baru setelah sampul melewati spine halaman kiri (`AnchorPoint = 1,0` @ `0.498`) mekar mulus ke kiri; animasi tutup dibuat simetris melipat balik ke spine. |
 | 2026-12-24 | DOCS | `TEAM_AND_TASKS.md`, `MochiProductionChain.md` | Hapus Nessa & Rakhis dari daftar programmer dan PIC task programming. |
 | 2026-12-21 | FEAT/UI | `NatsumoriKit`, `HangoutClient`, `NatsumoriShopClient`, `TEAM_AND_TASKS.md` | Tambah `NatsumoriKit.notifikasi(teks)` (`NatsumoriToastGui`, `DisplayOrder 60`) agar auto-toast `+Qty` tetap terlihat di atas modal/toko saat `InventoryGui` disembunyikan; kembalikan `NatsumoriShopClient` ke 2 tab (`Beli Bahan` & `Jual Hasil`) lengkap dengan stepper `[-] qty [+]`; catat task bonus Mochi pegang/makan untuk Lasah. |
