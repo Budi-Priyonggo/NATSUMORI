@@ -34,14 +34,15 @@ ReplicatedStorage
 
 ServerScriptService
 ├── NatsumoriServer (ModuleScript)   -- [INSTALLED] DataStore persisten ("Natsumori_ProductionInv_v1" + "_Studio", RTBF key "User_{UserId}"), sync Player.Inventaris, anti-exploit, router ProcessReceipt ("Lewati R$7")
-├── PenggilinganServer (Script)      -- Minigame 1 (OBJEK: Workspace.AlatPenggiling) [Rafi]
+├── Penggilingan (Folder)            -- [INSTALLED] Minigame 1 (OBJEK: Workspace.AlatPenggiling) [Rafi]
 ├── SelaiServer (Script)             -- [INSTALLED] Minigame 2 (OBJEK: Workspace.MejaSelai) [Onggo]
-└── RedBeanServer (Script)           -- Minigame 3 (OBJEK: Workspace.MejaRedBean) [Akmal]
+├── RedBeanServer (Script)           -- Minigame 3 (OBJEK: Workspace.MejaRedBean) [Akmal]
+└── MochiServer (Script)             -- [INSTALLED] Minigame 4 (OBJEK: Rumah Mochi.MochiStation) [Onggo Backup / Lasah]
 
 StarterPlayer.StarterPlayerScripts
-├── PenggilinganClient (LocalScript) -- Minigame 1 [Rafi]
 ├── SelaiClient (LocalScript)        -- [INSTALLED] Minigame 2 [Onggo]
-└── RedBeanClient (LocalScript)      -- Minigame 3 [Akmal]
+├── RedBeanClient (LocalScript)      -- Minigame 3 [Akmal]
+└── MochiClient (LocalScript)        -- [INSTALLED] Minigame 4 (UI Kayu Hangat 4 Babak / 19 Tahap + Quality Indicator) [Onggo Backup / Lasah]
 ```
 
 ### Standar "Prompt Umum" Semua Minigame
@@ -87,19 +88,17 @@ StarterPlayer.StarterPlayerScripts
 - **Hasil:** `anko`
 - **Kebutuhan Aset 3D:** Kompor & panci, mangkuk red bean, teko air, sendok, alat tumbuk red bean (penumbuk terpisah), toples red bean kosong.
 
-### Minigame 4 — Pembuatan Mochi (Gedung 3)
-- **PIC:** Lasah (Programmer)
-- **Workspace Trigger:** `ProximityPrompt` `"Buat mochi"`
-- **Bahan:** `1 tepung` (`tepung_kasar` / `tepung_halus`) + `1 toples selai atau anko` + `1 buah` (`Biasa`, `Rare`, atau `Epic`)
-- **Alur (4 Fase, 14 Langkah):**
-  - **A. Adonan:** Mangkuk muncul → Tuang tepung → Tambah air → Aduk sampai licin.
-  - **B. Kukus:** Pindah ke kukusan → Klik tutup & nyalakan tungku → Kukus otomatis 5 detik (uap, tutup terbuka otomatis).
-  - **C. Tumbuk:** Pindah ke lesung → Tumbuk berirama 8x (meleset tidak gagal).
-  - **D. Isi:** Adonan di talenan → Gilas rolling pin kiri-kanan 3x → Isi selai/anko → Taruh buah (Epic berkilau emas) → Bentuk mochi bulat.
-- **Hasil:** Buah Biasa = **Mochi**, Rare = **Mochi Spesial**, Epic = **Mochi Premium** (bingkai emas). Tepung halus menambah label **"Lembut"**.
-- **Bonus Task (Lasah):** Setelah 4 fase utama selesai, tambahkan opsi **Mochi jadi bisa dipegang di tangan karakter / dimakan** (animasi makan kecil + buff/emote), sedangkan bahan mentah (`beras_ketan`, buah, tepung, selai, anko) tetap disimpan rapi di kategori `Backpack` (`Player.Inventaris`).
-- **Kebutuhan Aset 3D:** Mangkuk adonan, mangkuk tepung, air teko bening, sendok, alat kukusan & kompor tungku (tutup terpisah), alat tumbuk (lesung & palu kayu), talenan & roll pin mochi.
-- **Status Teknis:** Saat ini baru tersedia prototipe standalone (`mochiminigame_lua.md`); perlu diadaptasi ke pola `NatsumoriKit` + `NatsumoriServer` (atau diintegrasikan dengan `MochiMaking`).
+### Minigame 4 — Pembuatan Mochi (Gedung 3 — `Rumah Mochi`)
+- **PIC:** Lasah *(Backup eksekusi UI & integrasi Core: Onggo)*
+- **Workspace Trigger:** `Workspace.Semua Asset.Asset.Building.Rumah Mochi.MochiStation.MochiPrompt` (`"Buat Mochi"` / `"Dapur Mochi"`)
+- **Bahan:** `1 tepung` (`tepung_kasar` / `tepung_sedang` / `tepung_halus`) + (`1 selai_[rasa]` + `1 buah_[rasa]_[Biasa|Rare|Epic]` ATAU `1 anko` untuk `Mochi Kacang Merah`). Jika `MODE_TES = true` dan bahan di tas belum lengkap, otomatis membuka **Mode Latihan** (tanpa memberikan item gratis) agar UI tetap mudah diuji di Studio.
+- **Alur (4 Babak, 19 Tahap — UI Kayu Hangat `#F3DFC1`/`#8C5832`):**
+  - **A. Mixing (`Buat Adonan`):** Mangkuk utama → Tuang tepung → Tuang air teko kaca → Klik sendok kayu → Aduk sampai kalis (`0%..100%`) + Phase Banner `"Adonan Selesai!"`.
+  - **B. Steaming (`Kukus Adonan`):** Masukkan adonan ke kukusan bambu (`Seiro`) → Tutup anyaman bambu → Kukus dengan uap naik + klik tungku api / tombol `"Besarkan Bara Api"` untuk boost + Phase Banner `"Kukusan Selesai!"`.
+  - **C. Pounding (`Tumbuk Adonan`):** Masukkan adonan matang ke lesung → Tumbuk 8x pakai palu kayu (`Kine`) dengan efek elastic squash-and-stretch bounce + debu tepung + Phase Banner `"Adonan Kenyal Sempurna!"`.
+  - **D. Filling & Finishing (`Filling Mochi`):** Taruh adonan di talenan bertabur tepung → Klik rolling pin → Ratakan maju-mundur (`0%..100%`) → Isi selai/anko & buah utuh (kilau emas untuk `Epic`) → Lipat & bulatkan mochi (`0%..100%`) → Rona warna kulit Daifuku + **Modal Selesai & `Quality Indicator` Server-Authoritative** (Grade S/A/B, 5 bintang vektor, skor total + 3 metrik *Kekenyalan*, *Ketebalan Pipihan*, *Kerapian Lipatan*, & 3D showcase).
+- **Hasil (`NatsumoriServer`):** Buah Biasa = `mochi_[rasa]`, Rare = `mochi_[rasa]_spesial`, Epic = `mochi_[rasa]_premium`; `tepung_halus` menambah suffix `_lembut`. Terintegrasi penuh dengan `NatsumoriKit` (`setHudUtama(false/true)`, `notifikasiTier`, `Lewati R$7`, PC/Touch/Gamepad PS-Xbox).
+- **Bonus Task (Opsional Lanjutan):** `Mochi` jadi bisa dipegang di tangan karakter / dimakan (animasi makan kecil + buff/emote), sedangkan bahan mentah tetap disimpan di `Backpack` (`Player.Inventaris`).
 
 ---
 
@@ -128,6 +127,7 @@ Dari paket `mochi_recipebook` (saat ini berformat NUI HTML/FiveM sebagai referen
 ## 6. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-24 | FEAT/UI | `ServerScriptService.MochiServer`, `StarterPlayerScripts.MochiClient`, `NatsumoriServer` | Porting penuh UI & gameplay 4 babak (19 tahap: Mixing, Steaming, Pounding, Filling + Modal `Quality Indicator` server-authoritative, 5 bintang vektor, nol emoji, tanpa tombol skip debug) sesuai prototipe HTML, terhubung ke `Rumah Mochi.MochiStation.MochiPrompt`, `NatsumoriServer` (konsumsi bahan atomik + rollback + `Lewati R$7`), `NatsumoriKit` (`setHudUtama`, `notifikasiTier`), dan kontrol multi-platform (PC/Touch/Gamepad). |
 | 2026-12-24 | FEAT | `ReplicatedStorage.MochiPriceConfig` | Daftarkan `tepung_sedang` (`"Tepung Ketan Sedang"`, `80` Yen, kategori `"Olahan"`) untuk mendukung rantai 3 tahap Minigame 1 (`Penggilingan`). |
 | 2026-12-24 | UI/FIX | `StarterPlayerScripts.MochiRecipeBookClient` | Perbaiki urutan & timing animasi buka/tutup buku 2-tahap (0°→90°→180°): sampul depan terangkat ke tulang tengah sambil menyingkap halaman kanan dulu (sisi kiri tetap kosong), baru setelah sampul melewati spine halaman kiri (`AnchorPoint = 1,0` @ `0.498`) mekar mulus ke kiri; animasi tutup dibuat simetris melipat balik ke spine. |
 | 2026-12-24 | DOCS | `TEAM_AND_TASKS.md`, `MochiProductionChain.md` | Hapus Nessa & Rakhis dari daftar programmer dan PIC task programming. |

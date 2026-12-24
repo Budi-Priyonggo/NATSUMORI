@@ -111,5 +111,6 @@ Modul server bersama untuk seluruh rantai produksi (**Penggilingan, Selai, Red B
 | `MochiRecipeBookGui` | `46` | `IgnoreGuiInset = true` (dibuat oleh `StarterPlayerScripts.MochiRecipeBookClient`, tombol `Resep [K]`) |
 | `OrigamiGui` | `50` | `IgnoreGuiInset = true` |
 | `NatsumoriUI` | `55` | `IgnoreGuiInset = true` (dibuat otomatis oleh `ReplicatedStorage.NatsumoriKit`) |
+| `NatsumoriMochiGui` | `56` | `IgnoreGuiInset = true` (HUD kayu hangat 4 babak + `Quality Indicator` oleh `StarterPlayerScripts.MochiClient`) |
 | `NatsumoriToastGui` | `60` | `IgnoreGuiInset = true` (toast global `NatsumoriKit.notifikasi`, selalu terlihat di atas modal & HUD) |
 | *(Modal Tambahan)* | `>= 30` | Jika membuat `ScreenGui` terpisah di luar `ModalHost`, pakai `DisplayOrder >= 30` agar di atas `InventoryGui` |
