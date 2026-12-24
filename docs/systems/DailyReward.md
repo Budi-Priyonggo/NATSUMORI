@@ -46,6 +46,7 @@ ServerStorage
 ## 3. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-24 | SEC | `DailyRewardServer` | Ganti `SetAsync`/`GetAsync` dengan `UpdateAsync` + lock sesi (lease 180s, autosave 60s, release saat keluar/BindToClose). Gagal load/lock -> klaim dinonaktifkan agar data tidak tertimpa default. |
 | 2026-12-04 | FIX | `HangoutClient`, `LenteraNatsumori` | Deteksi `'lentera'` pada `kind(tool)` agar memakai sprite lentera dari `UIAssets.Atlas` + atribut `DisplayName`. |
 | 2026-12-04 | UI | `DailyRewardClient` | Mengalihkan UI ke modal `InventoryGui.HangoutUI.ModalHost.Reward`; hapus `DailyRewardGui` & ikon TopbarPlus duplikat. |
 | 2026-12-03 | UI | `DailyRewardUI` | Mobile hardening: `layoutCard()` memusatkan kartu di area aman `TopbarInset` & hotbar, compact mode (`vp.Y < 460`), 2 kolom (`vp.X < 520`), cleanup koneksi. |
