@@ -41,6 +41,7 @@ Workspace
 ## 3. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-24 | SEC | `MochiInventoryService` | `SetAsync`/`GetAsync` -> `UpdateAsync` + lock sesi (lease 180s, release saat keluar/BindToClose). Gagal load/lock -> inventaris sesi dinonaktifkan (tidak menimpa data dengan default). Studio tanpa API -> mode memori. |
 | 2026-12-11 | FIX | `MochiSystem` & `Sounds` | Perbaikan animasi jalan pasca-minigame (`KeyframeSequence` non-looping `Action2` lengan kanan + `:Stop(0)` & cleanup penuh di `exitFirstPersonPOV()`), serta update 6 SFX Creator Store. |
 | 2026-12-11 | FEAT | `MochiSystem`, `JamMakingStation` | Upgrade Jam Crafting: First-Person POV + viewmodel tangan, penentuan Rarity server-authoritative, UI 100% `Scale`, `MochiJamSounds`, partikel `FruitSplash`/`CookSteam`/`CookSparkle`. |
 | 2026-12-11 | FEAT | `MochiJamAndShopServer`, `MochiJamAndShopClient`, `JamMakingStation` | `StandPoint` & lock karakter, kamera samping (`enterSideCamera`), HUD ringkas, input Spasi/klik, animasi 3D pisau & sendok. |
