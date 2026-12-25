@@ -25,7 +25,7 @@
 | Recipe Book Mochi | Onggo | Porting UI Recipe Book (10 resep) ke Roblox Luau (`MochiRecipeConfig` + `MochiRecipeBookClient`) | High | Done (Ready Playtest) |
 | Minigame 1 (Tepung) | Rafi | Integrasi `PenggilinganServer`/`Client` ke `NatsumoriServer` & `NatsumoriKit` + restyle HUD `PenggilinganGui` (tema kayu hangat HTML) di `Workspace.AlatPenggiling` | High | Done (Ready Playtest) |
 | Minigame 2 (Selai Buah) | Onggo | Pasang `SelaiServer`/`SelaiClient` (`NatsumoriKit`, placeholder `MejaSelai` siap playtest) | High | Done (Ready Playtest) |
-| Minigame 3 (Red Bean) | Akmal | Integrasi `RedBeanServer`/`Client` (`NatsumoriKit`) & aset `MejaRedBean` di Gedung 2 | High | In Progress |
+| Minigame 3 (Red Bean) | Akmal | Integrasi `RedBeanServer`/`Client` (`NatsumoriKit`) & stasiun `MejaRedBean` 8 langkah di Gedung 2 (placeholder 3D siap, playtest lolos) | High | Done (Ready Playtest) |
 | Minigame 4 (Mochi) | Lasah *(Backup: Onggo)* | Porting UI & gameplay 4 babak (Mixing, Steaming, Pounding, Filling + `Quality Indicator`) ke `MochiServer`/`MochiClient` (`NatsumoriServer` + `NatsumoriKit`) di `Rumah Mochi` *(sisa opsional/bonus: Mochi jadi bisa dipegang/dimakan)* | High | Done (Ready Playtest) |
 | Harvest Tanaman | Dimas | System panen tanaman (`beras_ketan`, buah 4 rasa Biasa/Rare/Epic, `redbean`) | High | In Progress |
 

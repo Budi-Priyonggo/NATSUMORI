@@ -2,7 +2,7 @@
 
 **Lead Programmer:** Onggo  
 **Tim Terlibat:** Rafi (Minigame 1 - Tepung), Onggo (Minigame 2 - Selai Buah, Harga Item, Integrasi Core/DataStore/Recipe Book), Akmal (Minigame 3 - Red Bean), Lasah (Minigame 4 - Mochi), Dimas (Harvest Tanaman)  
-**Status:** Core Kit Installed in Studio (`NatsumoriKit` + `NatsumoriServer` + DataStore aktif)  
+**Status:** Core Kit Installed in Studio (`NatsumoriKit` + `NatsumoriServer` + DataStore aktif) · Minigame 3 Red Bean Installed (playtest lolos 2026-12-25)  
 **Referensi UI Figma:** [Map-Hangout — Mini Game Mochi (`node-id=457-2`)](https://www.figma.com/design/tr79t8yoOuu0bi6Ns1fWEd/Map-Hangout?node-id=457-2)
 
 ---
@@ -36,12 +36,12 @@ ServerScriptService
 ├── NatsumoriServer (ModuleScript)   -- [INSTALLED] DataStore persisten ("Natsumori_ProductionInv_v1" + "_Studio", RTBF key "User_{UserId}"), sync Player.Inventaris, anti-exploit, router ProcessReceipt ("Lewati R$7")
 ├── Penggilingan (Folder)            -- [INSTALLED] Minigame 1 (OBJEK: Workspace.AlatPenggiling) [Rafi]
 ├── SelaiServer (Script)             -- [INSTALLED] Minigame 2 (OBJEK: Workspace.MejaSelai) [Onggo]
-├── RedBeanServer (Script)           -- Minigame 3 (OBJEK: Workspace.MejaRedBean) [Akmal]
+├── RedBeanServer (Script)           -- [INSTALLED] Minigame 3 (OBJEK: Workspace.Ga Tau.MejaRedBean) [Akmal]
 └── MochiServer (Script)             -- [INSTALLED] Minigame 4 (OBJEK: Rumah Mochi.MochiStation) [Onggo Backup / Lasah]
 
 StarterPlayer.StarterPlayerScripts
 ├── SelaiClient (LocalScript)        -- [INSTALLED] Minigame 2 [Onggo]
-├── RedBeanClient (LocalScript)      -- Minigame 3 [Akmal]
+├── RedBeanClient (LocalScript)      -- [INSTALLED] Minigame 3 [Akmal]
 └── MochiClient (LocalScript)        -- [INSTALLED] Minigame 4 (UI Kayu Hangat 4 Babak / 19 Tahap + Quality Indicator) [Onggo Backup / Lasah]
 ```
 
@@ -82,11 +82,13 @@ StarterPlayer.StarterPlayerScripts
 
 ### Minigame 3 — Pembuatan Red Bean / Anko (Gedung 2)
 - **PIC:** Akmal (Programmer)
-- **Workspace Trigger:** `Workspace.MejaRedBean` (`ProximityPrompt` `"Buat anko"`)
-- **Bahan:** `4 redbean`
-- **Alur (8 Langkah):** Tuang air (teko) → Masukkan red bean → Nyalakan kompor (kenop) → Aduk → Tunggu mendidih (otomatis 5 detik, pindah ke mangkuk) → Pindahkan ke alat tumbuk → Tumbuk berirama 6x (meleset = `"Ups"`, tidak gagal) → Tuang pasta anko ke toples.
-- **Hasil:** `anko`
-- **Kebutuhan Aset 3D:** Kompor & panci, mangkuk red bean, teko air, sendok, alat tumbuk red bean (penumbuk terpisah), toples red bean kosong.
+- **Status:** `[INSTALLED]` — `RedBeanServer` (`ServerScriptService`, `--!strict`) + `RedBeanClient` (`StarterPlayer.StarterPlayerScripts`, `--!strict`) memakai `NatsumoriKit` + `NatsumoriServer.daftar`. Playtest penuh lolos (2026-12-25): 4 `redbean` → 1 `anko`, tersimpan di DataStore (`_Studio`).
+- **Workspace Trigger:** `Workspace.Ga Tau.MejaRedBean` (Model, pivot `366, 27.5, 43.75`, `PrimaryPart = Body`, papan `"Pembuatan Anko"`; `ProximityPrompt` `"Buat anko"` dibuat otomatis oleh `NatsumoriServer.daftar`). `RedBeanServer` mencari stasiun di `Workspace.Ga Tau` lebih dulu, lalu fallback ke `Workspace` root.
+- **Bahan:** `4 redbean` (validasi `NS.siap` + `NS.jumlah(plr, "redbean") >= 4` di `cekMulai`; pesan kurang `"Butuh 4 red bean (kamu punya N)."`).
+- **Alur (8 Langkah):** Tuang air (klik teko, animasi 1.4 dtk) → Masukkan red bean (klik mangkuk kacang) → Nyalakan kompor (klik kenop) → Aduk (putar / tahan tombol hijau `"Tahan untuk aduk"`, 4 putaran / 3.5 dtk) → Tunggu mendidih (otomatis 5 dtk, pindah ke mangkuk) → Pindahkan ke alat tumbuk (klik mangkuk rebus) → Tumbuk berirama 6x (`periode 0.95 dtk`, klik saat bola di zona kuning `p >= 0.68`; meleset = `"Ups"`, tidak gagal) → Tuang pasta anko ke toples (klik alat tumbuk, animasi 1.4 dtk).
+- **Hasil:** `anko` (1 per sesi; `selesai` atomik: `NS.ambil(plr, "redbean", 4)` → `NS.tambah(plr, "anko", 1)` → `NS.simpan(plr)`, rollback 4 `redbean` jika gagal).
+- **Placeholder 3D (client):** `bangun()` di `RedBeanClient` membangun ruangan + kompor/panci/teko/2 mangkuk/alat tumbuk/penumbuk/toples/sendok dari `NatsumoriKit` (belum ada `aset_*` khusus Red Bean di `NatsumoriAssets.Gedung2_Selai_RedBean`).
+- **Kebutuhan Aset 3D (menyusul):** Kompor & panci, mangkuk red bean, teko air, sendok, alat tumbuk red bean (penumbuk terpisah), toples red bean kosong.
 
 ### Minigame 4 — Pembuatan Mochi (Gedung 3 — `Rumah Mochi`)
 - **PIC:** Lasah *(Backup eksekusi UI & integrasi Core: Onggo)*
@@ -121,12 +123,14 @@ Dari paket `mochi_recipebook` (saat ini berformat NUI HTML/FiveM sebagai referen
    - **Aset 3D vs Placeholder:** `NatsumoriKit` menyediakan `Kit.cariAset(nama)` dan `Kit.pasangAset(parent, nama, cf, fallbackFn)` (mencari `aset_[nama]` di `ReplicatedStorage.NatsumoriAssets` / `ReplicatedStorage`).
    - **Catatan Rilis:** Matikan `NatsumoriServer.CONFIG.MODE_TES = false` dan isi `PRODUK_LEWATI` dengan Developer Product ID 7 Robux sebelum publish publik.
 2. **Sinkronisasi dengan Sistem Eksisting:** Di Studio saat ini masih ada `GilingTepung`, `MochiSystem` (Jam Making), dan `MochiMaking` (Garden & Alat Mochi). Akan dirapikan/dinonaktifkan setelah keempat minigame baru terpasang dan teruji.
+3. **Minigame 3 (Red Bean/Anko) — TERPASANG & LOLOS PLAYTEST (2026-12-25):** `Workspace.Ga Tau.MejaRedBean` (Model, papan `"Pembuatan Anko"`, prompt otomatis `"Buat anko"`), `RedBeanServer`, dan `RedBeanClient` (8 langkah). Playtest game-realm: 4 `redbean` → 1 `anko`, tersimpan di DataStore (`_Studio`). Placeholder 3D dibangun di client; aset `aset_*` khusus Red Bean belum tersedia. **Catatan (di luar cakupan Minigame 3):** `MochiShopServer` (L49) & `MochiJamAndShopServer` (L26) masih `WaitForChild` ke `Workspace.MochiIngredientShopStall`/`Workspace.JamMakingStation` padahal keduanya ada di `Workspace.Ga Tau`, sehingga toko bahan belum bisa dipakai untuk membeli `redbean` sampai diperbaiki PIC-nya.
 
 ---
 
 ## 6. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-25 | FEAT | `Workspace.Ga Tau.MejaRedBean`, `ServerScriptService.RedBeanServer`, `StarterPlayer.StarterPlayerScripts.RedBeanClient` | Pasang Minigame 3 Red Bean/Anko: stasiun `MejaRedBean` (papan "Pembuatan Anko", prompt otomatis "Buat anko" di Gedung 2) + `RedBeanServer` (cek `siap` + 4 `redbean`, hasil 1 `anko` atomik + rollback + simpan) + `RedBeanClient` (8 langkah `NatsumoriKit`, placeholder 3D, PC/Mobile/Gamepad), playtest penuh lolos & data tersimpan di DataStore. |
 | 2026-12-24 | FIX/UI | `StarterPlayerScripts.MochiClient` | Perbaikan hasil playtest visual 4 babak: orientasi `RollingPin` horizontal bebas tabrakan mangkuk, `Kukusan Bambu` (`Seiro`) & `Lesung` dibuat berongga (alas daun & adonan terlihat jelas), jarak 4 meja & sudut kamera bebas bocor antar-stasiun, jendela Shoji matte bebas bloom, `IgnoreGuiInset = false` + auto-hide TopbarPlus (`Emote`/`Pet`), proyeksi ring `WorldToScreenPoint` 1:1, dan fix `Top Stage Tracker` tanpa `GroupTransparency`. |
 | 2026-12-24 | FIX | `StarterPlayerScripts.MochiClient` | Mixing: bibir mangkuk tepung & cerat teko kini dikunci tepat di atas tengah mangkuk utama (wadah berputar mengelilingi bibirnya), partikel keluar dari bibir; sendok kayu dibalik (kepala turun ke adonan, gagang miring ke atas) + transisi halus dari meja ke mangkuk. |
 | 2026-12-24 | FEAT/UI | `ServerScriptService.MochiServer`, `StarterPlayerScripts.MochiClient`, `NatsumoriServer` | Porting penuh UI & gameplay 4 babak (19 tahap: Mixing, Steaming, Pounding, Filling + Modal `Quality Indicator` server-authoritative, 5 bintang vektor, nol emoji, tanpa tombol skip debug) sesuai prototipe HTML, terhubung ke `Rumah Mochi.MochiStation.MochiPrompt`, `NatsumoriServer` (konsumsi bahan atomik + rollback + `Lewati R$7`), `NatsumoriKit` (`setHudUtama`, `notifikasiTier`), dan kontrol multi-platform (PC/Touch/Gamepad). |
