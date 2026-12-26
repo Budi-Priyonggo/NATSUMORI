@@ -56,8 +56,8 @@ StarterPlayer.StarterPlayerScripts
 ### Admin Fly (Multi-Platform)
 - **Akses:** Role `Admin`, `Developer`, atau `Owner` (`Permissions.required.Fly = 1`). Otomatis mati saat respawn atau role diturunkan ke `Player`.
 - **Toggle:** Tombol `Terbang` di panel `BERGAULAdmin`, chat command `/fly`, atau hotkey `V` (PC).
-- **Kontrol:** PC (`WASD` relatif kamera, `Space` naik, `LeftControl`/`C` turun, `LeftShift` boost `1.8x`), HP/Tablet (joystick + overlay `FlyHud`: `Turun`, `Naik`, `Normal/Cepat/Turbo`, `Matiin`), Console (`Analog kiri`, `ButtonA` naik, `ButtonB` turun, `ButtonR2` boost).
-- **Fisika:** `LinearVelocity` + `AlignOrientation` + `Humanoid.PlatformStand = true` dengan cleanup otomatis saat dimatikan/respawn. Notifikasi memakai `NatsumoriKit.notifikasi(...)`.
+- **Kontrol:** PC (`WASD` relatif kamera, `Space` naik, `LeftControl`/`C` turun, `LeftShift` boost `1.8x`, `+`/`-` ubah kecepatan), HP/Tablet (joystick + overlay `FlyHud`: `Turun`, `Naik`, `-`, `45..450 st/s` tap preset, `+`, `Matiin`), Console (`Analog kiri`, `ButtonA` naik, `ButtonB` turun, `ButtonR2` boost).
+- **Fisika & HUD:** `LinearVelocity` + `AlignOrientation` + `Humanoid.PlatformStand = true` (range `25..450 st/s`, step `25`, boost `1.8x` cap `650`). Otomatis memanggil `NatsumoriKit.setHudUtama(false/true)` untuk menyembunyikan `InventoryGui` & `YenGui` selama terbang agar tidak bertabrakan dengan `FlyHud`. Notifikasi memakai `NatsumoriKit.notifikasi(...)`.
 
 ---
 
@@ -69,6 +69,7 @@ StarterPlayer.StarterPlayerScripts
 ## 5. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-26 | UI | `BERGAULAdminClient` | Upgrade `FlyHud` dengan tombol `-`/`+` (25–450 st/s, step 25, boost 1.8x cap 650, hotkey `+`/`-`) & auto-hide `InventoryGui`/`YenGui` via `NatsumoriKit.setHudUtama(false/true)` saat mode terbang aktif. |
 | 2026-12-26 | FIX | `BERGAULAdmin` | Tambah UserId `5446714454` (`LOUXIE16`) ke `Permissions.owners` & perbaiki fallback role Studio di `AdminService` (`roles[userId] = 'Developer'` saat DataStore gagal diakses). |
 | 2026-12-26 | FEAT | `BERGAULAdmin` | Tambah fitur Admin Fly server-authoritative (`Fly` action, attribute `AdminFlying`, `/fly`, `V`, tombol panel, & overlay multi-platform `FlyHud` dengan `LinearVelocity` + `AlignOrientation`). |
 | 2026-12-21 | FEAT | `AdminAndMaintenance.md` | Pemetaan awal struktur `BERGAULAdmin` & `BERGAULMaintenance` dari Roblox Studio via MCP. |
