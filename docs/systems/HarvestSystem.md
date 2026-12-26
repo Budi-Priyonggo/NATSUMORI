@@ -78,6 +78,7 @@ Workspace
 ## 6. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-26 | UI | `HarvestClient` | Seragamkan format toast `notifikasiTier` dengan menambahkan tag `[Rare]` / `[Epic]` (termasuk pada pengumuman `epic_announce`) agar warna `RichText` aktif selaras dengan `FishingSystem` & `MochiClient`. |
 | 2026-12-26 | PERF | `Workspace.StreamingTargetRadius` | Turunkan `StreamingTargetRadius` dari `1024` → `640` stud (~61% pengurangan luas area ter-load di HP/PC kentang; aman karena `StreamingEnabled = true` sudah aktif & `HarvestClient` memakai sinyal `CollectionService`). |
 | 2026-12-26 | PERF | `Workspace["Tanaman "]` + 2 `Workspace.Folder` | Optimasi `3.781` part kebun untuk HP/PC kentang: `CanTouch`/`CanQuery` off (`3.775`), `CastShadow` off (`2.724`, batang & tanah tetap), `CanCollide` off (`2.566`, batang & tanah tetap), `RenderFidelity = Performance` (`2.251` MeshPart), `CollisionFidelity = Box` (`2.056` MeshPart). |
 | 2026-12-26 | FIX | `HarvestConfig` | Seragamkan `maxDistance = 13` untuk seluruh pohon (`Mangga`, `Kiwi`, `Anggur`, `Coklat`) dan samakan respawn `buah_coklat` ke `210 dtk` (seimbang dengan `buah_mangga`). |
