@@ -62,6 +62,7 @@ StarterCharacterScripts
 ## 5. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-27 | UI | `TugasDayNight.DayNightController` | Naikkan lighting fase `Malam` ke *Cozy Moonlight* (`Ambient` 55/65/95, `OutdoorAmbient` 85/98/130, `Brightness` 1.0, `Exposure` -0.05), ikut tween `VisualGrade` (`Brightness`/`Contrast`), serta auto-boost 208 lampu map (`PointLight`/`SpotLight`/`SurfaceLight`) saat `Sore`/`Malam` dengan clamp aman (`MAX_BRIGHTNESS=3.5`, `MAX_RANGE=42`, mengabaikan `Tool`/karakter/`IgnoreDayNight=true`). |
 | 2026-12-21 | PERF | `Workspace` | Audit performa: anchor `+768` part statis (`Tanaman Gandum`, `Coral Reef`, `Ramen shop`, `VillageHouse2`, `Toko Kecil`, `Batu Lain`, `Alat Mochi`; sisa 164 kebanyakan NPC), matikan `Shadows` pada `56` lampu dekorasi (sisa 0), dan disable 3x `Bunga.Plant.Script` (loop CFrame server + `Hello world!`). |
 | 2026-12-21 | DOCS | `WorldInfrastructure.md` | Verifikasi Studio: `DayNightCycle` sudah `Enabled = false`, hanya `TugasDayNight.DayNightController` yang aktif (tidak ada konflik Lighting). |
 | 2026-12-21 | FEAT | `WorldInfrastructure.md` | Pemetaan awal Metaspace, DayNight, Audio, TopbarPlus, dan Promo scripts dari Roblox Studio via MCP. |
