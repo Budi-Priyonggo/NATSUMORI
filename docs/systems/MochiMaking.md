@@ -69,4 +69,5 @@ Workspace
 ## 5. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-27 | PERF | `StarterPlayerScripts.Mochi{Making,Station,Shop,Bag}Client` | Disable 4 LocalScript legacy (`Enabled = false`) untuk menghentikan 3 loop `Heartbeat` yatim karena server `MochiMaking` sudah di-disable. |
 | 2026-12-21 | FEAT | `MochiMaking.md` | Pemetaan awal struktur, DataStore, remotes, dan pemisahan dari MochiSystem via MCP. |

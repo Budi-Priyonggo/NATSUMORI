@@ -66,6 +66,7 @@ Workspace
 ## 5. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-27 | PERF | `HangoutSystem.{FishingUIAssets, UIAssets}` | Hapus dead module `FishingUIAssets` (`-1,46 MB` join payload; total client source `3,64→2,17 MB`) dan optimasi `decode()` base64 di `UIAssets` memakai `buffer.fromstring` + `bit32` (terverifikasi identik byte-per-byte). |
 | 2026-12-27 | FIX | `InventoryGui.{HangoutClient, InventoryClient}` | Blok hotkey buka inventory (`B`/`E`) saat `player:GetAttribute('AdminFlying') == true` agar tidak terbuka diam-diam ketika terbang dan mendadak muncul saat keluar mode terbang (`V`). |
 | 2026-12-27 | UI/FIX | `HangoutSystem.UIAssets`, `InventoryGui.HangoutClient` | Tambah `stripWhiteBg()` (flood-fill transparan dari tepi luar) untuk `EditableImage` `Fish`, `Shrimp`, & `Box` agar bebas kotak putih (highlight/mata di dalam ikan tetap utuh), dan perbaiki `detail.TypePill.Type` (`TextScaled`, `UITextSizeConstraint 10..19`) agar label `Uncommon • Ikan` tidak terpotong. |
 | 2026-12-26 | FIX | `YenService` | Tambah cabang `RunService:IsStudio()` di `ApplyTransaction()` (update saldo + receipts di memori) agar konsisten dengan `load()`/`save()` dan tidak kick pemain saat transaksi di Studio. |
