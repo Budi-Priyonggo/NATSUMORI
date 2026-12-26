@@ -51,4 +51,5 @@ StarterPlayer.StarterPlayerScripts
 ## 5. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-27 | FIX | `ServerScriptService.PetFollower` | Perbaiki race condition `[Pet] karakter belum siap`: tambahkan antrean `pending` + retry otomatis via `CharacterAdded` & polling ringan saat karakter/root/humanoid belum siap, plus cleanup koneksi saat `PlayerRemoving`. |
 | 2026-12-21 | FEAT | `PetSystem.md` | Pemetaan awal struktur, DataStore, Attributes, dan kontrak API dari Roblox Studio via MCP. |

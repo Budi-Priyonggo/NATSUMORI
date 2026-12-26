@@ -130,6 +130,7 @@ Dari paket `mochi_recipebook` (saat ini berformat NUI HTML/FiveM sebagai referen
 ## 6. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-27 | FIX | `Workspace.Asset Minigame.Asset Selai` | Ganti 4 `Decal.Texture` yang gagal load (`No asset content representation found`: `105931511955850`, `119350303207894`, `110051681538892`, `114908567195386`) ke icon resmi `MochiPriceConfig` (`redbean`, `buah_anggur`, `buah_stroberi`, `buah_mangga`). |
 | 2026-12-27 | FIX | `StarterPlayerScripts.MochiClient_Backup_Sebelum_Buah` | Hapus script backup lama `MochiClient_Backup_Sebelum_Buah` (`Enabled = false`, 22.9 KB, tidak direferensikan). |
 | 2026-12-27 | UI | `StarterGui.InventoryGui.HangoutClient` | Seragamkan tampilan slot `Tool` (ikan, pancing, dll.) dengan slot bahan/olahan: icon center presisi (`0.5, 0.08`/`0.5, 0.5`), background tint + border + badge rarity (`Uncommon`/`Rare`/`Epic`/`Legendary`/`Mythic`/`Secret` selaras `RarityConfig`), bintang favorit `★` pindah ke kiri atas bebas tabrakan badge, dan `Weight` sejajar `xQty`. |
 | 2026-12-27 | UI | `StarterGui.InventoryGui.HangoutClient` | Perbaiki simetri slot Backpack (`AnchorPoint 0.5,0` centered, hapus inner double-border), bedakan visual rarity (`Common` slate-navy krem, `Rare` biru `#2196F3` + tint + badge `RARE`, `Epic` ungu `#9C27B0` + tint + badge `EPIC`), urutkan `Common → Rare → Epic` per jenis item, dan tambah filter bar rarity (`Semua Rarity` / `Common` / `Rare` / `Epic`) responsif desktop & portrait. |

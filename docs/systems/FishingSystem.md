@@ -59,6 +59,7 @@ StarterGui / StarterPlayerScripts
 ## 5. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-27 | FIX | `ServerStorage.FishReplacementBackup_20261020` | Hapus sound `Angry` (`rbxassetid://3969849183`) di backup `IkanHiu_Model` yang memicu error permission di console Studio (0 instance tersisa di live `FishModels`). |
 | 2026-12-26 | FEAT | `ServerScriptService.FishingServer` | Integrasikan hook `QuestService.lapor(p, "tangkap_ikan", 1, { fishId, fishName, rarity })` saat tangkapan ikan berhasil disimpan untuk progres & flexing tab `Mancing` di `QuestSystem`. |
 | 2026-12-21 | FEAT | `NatsumoriKit`, `FishingServer`, `CatchRevealScript` | Terapkan Opsi B + upgrade visual: `NatsumoriKit.notifikasiTier(teks, rarity)` dengan tinted background gelap, border/ketebalan/lebar/durasi/pop sesuai tier, dan tag `[Rarity]` berwarna via `RichText` (escaped aman; teks isi tetap Putih-Krem) + pengumuman server `"ServerCatchAnnounce"` untuk `Mythic` & `Secret`. |
 | 2026-12-21 | UI | `StarterGui.FishingUI.CatchRevealScript` | Ganti popup gelap `FishingCatchReveal` dengan toast global `NatsumoriKit.notifikasi` (warna teks standar Putih-Krem agar konsisten). |
