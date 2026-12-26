@@ -21,7 +21,7 @@
 | **BERGAULAdmin** | Onggo (Lead) | Lead-Only | `BERGAULAdmin.*` (`Permissions`, `AdminService`, `AdminServer`, `GlobalAnnouncements`) | `BERGAULAdmin.{Request, Notice}` | `BERGAULAdminClient` |
 | **BERGAULMaintenance** | Onggo (Lead) | Lead-Only | `BERGAULMaintenance.*` (`Service`, `Server`, `ResetFishing`) | `BERGAULMaintenance.{Request, Control}` | `BERGAULMaintenanceClient` |
 | **Metaspace** | TBD | Active | `Metaspace.ServerCode` | `Metaspace.*` (`SettingsModule`, `GraphicsQuality`, `overheadUI`, `overheadEvents`) | `Metaspace.PlayerScript`, `StarterCharacterScripts.Metaspace.CharacterScript` |
-| **DayNight & Audio** | TBD | Active | `DayNightCycle`, `TugasDayNight.DayNightController` | — | `NATSUMORIMusicClient`, `ResponsiveGUI`, `SimpleWalkAnimation`, `AvatarContextMenu`, `SyncNotify` |
+| **DayNight & Audio** | TBD | Active | `TugasDayNight.DayNightController` | — | `NATSUMORIMusicClient`, `ResponsiveGUI`, `SimpleWalkAnimation`, `AvatarContextMenu`, `SyncNotify` |
 | **TopbarPlus (Icon)** | Library | Active | — | `Icon.*` (Library TopbarPlus) | — |
 
 ---
@@ -30,7 +30,7 @@
 | Sistem | PIC | Status | ServerScriptService | ReplicatedStorage | UI / Client | Workspace / ServerStorage |
 |---|---|---|---|---|---|---|
 | **FishingSystem** | TBD | Active | `FishingServer`, `FishingMotion`, `FishProfile`, `FishingInventoryService` | `FishingSystem.*` (`FishDatabase`, `RarityConfig`, `FishingRNG`, `FishingSettings`, `FishSizing`, `FishingCatch`, `FishModels`), `FishData` | `StarterGui.FishingUI.CatchRevealScript`, `StarterPlayerScripts.FishingMotionClient` | — |
-| **DailyRewardSystem** | Onggo (Lead) | Active | `DailyRewardSystem.DailyRewardServer` | `DailyRewardSystem.*` (`DailyRewardConfig`, `DailyRewardUI`, `Remotes.*`) | `StarterPlayerScripts.DailyRewardClient` | `ServerStorage.DailyRewardItems.LenteraNatsumori` |
+| **DailyRewardSystem** | Onggo (Lead) | Active | `DailyRewardSystem.DailyRewardServer` | `DailyRewardSystem.*` (`DailyRewardConfig`, `Remotes.*`) | `StarterPlayerScripts.DailyRewardClient` | `ServerStorage.DailyRewardItems.LenteraNatsumori` |
 | **QuestSystem** *(1 UI 3 Tab + Waypoint)* | Onggo (Lead) | Active (Ready Playtest) | `QuestSystem.{QuestService, QuestServer}` | `QuestSystem.{QuestConfig, Quests_Mochi, Quests_Mancing, Quests_Sushi, QuestWaypoints, Remotes.*}` | `StarterPlayerScripts.QuestClient` *(mount ke `ModalHost.Quest`)* | — |
 | **MochiSystem** *(Jam & Shop — Eksisting)* | Onggo (Lead) | Active (Transisi ke `MochiProductionChain`) | `MochiSystem.MochiInventoryService`, `MochiSystem.MochiJamAndShopServer` | `MochiSystem.*` (`MochiIngredientConfig`, `Remotes.*`, `Sounds.*`) | `StarterPlayerScripts.MochiJamAndShopClient` | `Workspace.JamMakingStation`, `Workspace.MochiIngredientShopStall` |
 | **MochiMaking** *(Garden & Alat — Eksisting)* | Lasah | Disabled (`MochiGarden` dihapus) | `MochiMaking.{Inventory, Data, Main*, Gathering*, Stations*}` *(Script `Disabled = true`)* | `MochiMaking.{Config, Remotes.*}` | `StarterPlayerScripts.{MochiClient, MochiMakingClient, MochiStationClient, MochiShopClient, MochiBagClient}` | `Workspace.Alat Mochi` |

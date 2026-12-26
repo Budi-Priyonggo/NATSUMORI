@@ -48,6 +48,7 @@ StarterGui / StarterPlayerScripts
 ## 5. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-27 | FIX | `ReplicatedStorage.Dance.Icon` | Hapus duplikat identik TopbarPlus `ReplicatedStorage.Dance.Icon` (0 diff vs `ReplicatedStorage.Icon`; `EmoteTopBar` sudah memakai `RS.Icon`). |
 | 2026-12-24 | FIX | `ReplicatedStorage.{Emotes,Dance.Emotes}` | Hapus 3 animasi emote tanpa permission (`Shake Dance` `138694026614242`, `Tuff` `99195149999804`, `Kawaii Dance` `127118661424463`) — aman, tidak direferensikan script mana pun. |
 | 2026-12-21 | SEC | `EmoteDataStore` | Hardening `--!strict`: in-memory cache, debounce save 10s, rate-limit (toggle 0.25s / load 0.5s), validasi tipe/panjang/batas 100 favorit, `task.wait`, `PlayerRemoving` flush & cleanup, `BindToClose`, dan RTBF metadata `{ userId }` (key tetap `Player_<UserId>`). |
 | 2026-12-21 | FEAT | `EmoteAndDance.md` | Pemetaan awal struktur, DataStore, remotes, dan catatan duplikat remote via MCP. |
