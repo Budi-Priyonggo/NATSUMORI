@@ -1,7 +1,7 @@
-# SYSTEM: QuestSystem (1 UI Terpadu, Beda Halaman / Tab)
+# SYSTEM: QuestSystem (1 UI Terpadu, 3 Halaman: Mochi, Mancing & Sushi)
 
 **Owner / PIC:** Onggo (Lead Programmer)  
-**Status:** Active (Ready Playtest — Tab `Mochi` aktif 13 quest; Tab `Sushi & Ikan` *Segera Hadir*)
+**Status:** Active (Ready Playtest — Tab `Mochi` aktif 21 quest, Tab `Mancing` aktif 13 quest, Tab `Sushi` *Segera Hadir*)
 
 ---
 
@@ -9,17 +9,19 @@
 ```text
 ReplicatedStorage
 └── QuestSystem (Folder)
-    ├── QuestConfig (ModuleScript)      -- Registry tab (mochi enabled=true, sushi enabled=false), WIB dayKey & reset countdown
-    ├── Quests_Mochi (ModuleScript)     -- 13 quest rantai produksi Mochi (5 Panduan, 4 Harian, 4 Tantangan)
-    ├── Quests_Sushi (ModuleScript)     -- Placeholder kosong untuk update Mancing & Sushi
+    ├── QuestConfig (ModuleScript)      -- Registry 3 tab (mochi, mancing, sushi), RARITY_RANK, WIB dayKey & reset countdown
+    ├── Quests_Mochi (ModuleScript)     -- 21 quest Mochi (9 Alur Berantai, 8 Berburu Langka/Flex, 4 Harian)
+    ├── Quests_Mancing (ModuleScript)   -- 13 quest Mancing (4 Alur Berantai, 6 Berburu Ikan Langka/Flex, 3 Harian)
+    ├── Quests_Sushi (ModuleScript)     -- Placeholder kosong untuk update Sushi berikutnya
     └── Remotes (Folder)
         ├── GetState (RemoteFunction)   -- Ambil snapshot state quest pemain
         ├── Claim (RemoteFunction)      -- Klaim hadiah quest (tabId, questId)
-        └── StateUpdated (RemoteEvent)  -- Push progres & notif "quest_ready" ke client
+        ├── StateUpdated (RemoteEvent)  -- Push progres & notif "quest_ready" ke client
+        └── ServerAnnounce (RemoteEvent)-- Broadcast pengumuman 1 server saat klaim quest FLEX
 
 ServerScriptService
 └── QuestSystem (Folder)
-    ├── QuestService (ModuleScript)     -- DataStore persisten ("Natsumori_Quest_v1" + "_Studio"), API lapor/getState/claim, atomic anti-dupe
+    ├── QuestService (ModuleScript)     -- DataStore ("Natsumori_Quest_v1" + "_Studio"), sequential lock, distinctSet, rarityMin, flex broadcast
     └── QuestServer (Script)            -- Entry point server (PlayerAdded, PlayerRemoving, BindToClose, autosave 120 dtk)
 
 StarterPlayer.StarterPlayerScripts
@@ -30,51 +32,63 @@ StarterPlayer.StarterPlayerScripts
 
 ## 2. Dependencies & Integrasi
 - **Core Services:** `YenService.AddYen`, `NatsumoriServer.tambah`, `NatsumoriKit.notifikasiTier`, `HangoutUI.HUD.ExtraMenu.Quest`, `HangoutUI.ModalHost.Quest`.
-- **DataStore:** `Natsumori_Quest_v1` (suffix `_Studio` di Studio), RTBF key `User_{UserId}` + `UserIds` (via `UpdateAsync` multiple return). Namespace per tab (`data.tabs.mochi`, siap untuk `data.tabs.sushi`).
-- **UI & Multi-Platform:** Tema resmi `InventoryGui` (Putih-Krem `244,238,220` / `255,251,242` + Biru-Navy `38,52,71`), `GothamBold`/`GothamSemibold`, `UICorner`, `UIStroke`, `UITextSizeConstraint`, auto-sort (`Siap Klaim` → `Berjalan` → `Selesai`), badge titik merah di `ExtraMenu.Quest`, `Selectable = true`, dan `ButtonB` untuk tutup modal.
+- **DataStore:** `Natsumori_Quest_v1` (suffix `_Studio` di Studio), RTBF key `User_{UserId}` + `UserIds` (`UpdateAsync`). Menyimpan `{ p, c, s }` (`s` = tabel himpunan unik untuk `distinctField`).
+- **Mekanik Quest:**
+  - **Alur Berantai (`requires`):** Tahap berikutnya tampil `Terkunci` (disertai syarat tahap sebelumnya) hingga tahap sebelumnya mencapai target.
+  - **Berburu Langka (`langka`) & Harian (`harian`):** Aktif sejak awal (tidak dikunci urutan) agar drop langka (`Epic`/`Legendary`/`Mythic`/`Secret`) langsung tercatat kapan pun didapat.
+  - **Distinct Set (`distinctField` + `distinctSet`):** Menghitung item/tanaman/ikan unik (contoh: ke-6 tanaman kebun berbeda, ke-5 buah Epic, ke-5 rasa Mochi, 4 spesies Koi, 5 Ikan Agung).
+  - **Broadcast Flex 1 Server (`announceServer = true`):** Saat diklaim, menampilkan pengumuman `NatsumoriKit.notifikasiTier` disertai badge `FLEX` ke seluruh pemain di server.
 
 ---
 
-## 3. Daftar Quest Tab `Mochi` (13 Quest)
-- **Panduan (1× seumur hidup):**
-  1. `mochi_guide_panen` — Panen 3 bahan → `150` Yen + `2 beras_ketan`
-  2. `mochi_guide_tepung` — Giling 1 tepung → `150` Yen
-  3. `mochi_guide_selai` — Masak 1 selai → `200` Yen
-  4. `mochi_guide_anko` — Tumbuk 1 anko → `200` Yen
-  5. `mochi_guide_mochi` — Buat 1 mochi → `400` Yen + `1 buah_stroberi_Rare`
-- **Harian (Reset 00:00 WIB):**
-  1. `mochi_daily_panen` — Panen 8 buah/beras → `250` Yen
-  2. `mochi_daily_tepung` — Giling 2 tepung → `250` Yen
-  3. `mochi_daily_olahan` — Buat 2 selai atau anko (`buat_olahan`) → `300` Yen
-  4. `mochi_daily_mochi` — Buat 2 mochi → `450` Yen
-- **Tantangan (1× seumur hidup):**
-  1. `mochi_chal_lembut` — Buat 1 mochi lembut (`tepung_halus`) → `500` Yen
-  2. `mochi_chal_premium` — Buat 1 mochi premium (buah `Epic`) → `800` Yen
-  3. `mochi_chal_grade_s` — Raih `Grade S` di Rumah Mochi → `700` Yen
-  4. `mochi_chal_jual` — Jual 5 mochi ke Toko Bahan → `600` Yen
+## 3. Ringkasan Daftar Quest (Total 34 Quest Aktif)
+
+### Halaman `Mochi` (21 Quest)
+- **Alur Workflow Urut (Tahap 1 → 9):**
+  1. `Tahap 1: Panen Semua Tanaman` (ke-6 tanaman: Beras Ketan, Stroberi, Mangga, Kiwi, Coklat, Anggur) → `300 Yen` + `2x beras_ketan`
+  2. `Tahap 2: Giling Tepung Kasar` (Gedung 1) → `150 Yen`
+  3. `Tahap 3: Giling Tepung Halus` (Gedung 1) → `250 Yen`
+  4. `Tahap 4: Masak Selai Buah` (Gedung 2) → `250 Yen` + `4x redbean`
+  5. `Tahap 5: Tumbuk Pasta Anko` (Gedung 2) → `250 Yen`
+  6. `Tahap 6: Buat Mochi Pertama` (Gedung 3) → `400 Yen` + `1x buah_stroberi_Rare`
+  7. `Tahap 7: Racikan Mochi Lembut` (`tepung_halus`) → `450 Yen`
+  8. `Tahap 8: Jual Mochi ke Toko` (`2x`) → `400 Yen`
+  9. `Tahap 9: Koki Lima Rasa` (5 varian rasa Mochi, **FLEX**) → `1200 Yen`
+- **Berburu Langka & Flexing (8 Quest, aktif sejak awal):**
+  - Cari masing-masing 5 Buah `Epic` (`Stroberi`, `Mangga`, `Kiwi`, `Coklat`, `Anggur`) → `@500 Yen`
+  - `Sultan Kebun (5/5 Buah Epic)` (**FLEX**) → `2000 Yen`
+  - `Daifuku Emas (Mochi Premium)` (buah `Epic`) → `800 Yen`
+  - `Masterpiece Daifuku (Grade S)` (`tepung_halus` + buah `Epic` + `GRADE S - MASTERPIECE`, **FLEX**) → `2500 Yen`
+- **Harian (4 Quest, reset 00:00 WIB):** Panen Harian (`8`), Tepung Segar (`2`), Olahan Manis (`2`), Koki Mochi Harian (`2`).
+
+### Halaman `Mancing` (13 Quest)
+- **Alur Pemancing Urut (Tahap 1 → 4):** Lemparan Pertama (`3` ikan) → Tangkapan Rare (`2` Rare+) → Pemancing Epic (`1` Epic+) → Kolektor Koi Desa (`4` spesies Koi unik).
+- **Berburu Ikan Langka & Flexing (6 Quest, aktif sejak awal, semua FLEX):**
+  - `Samurai Fish` (`Legendary`) → `1500 Yen`
+  - `Yokai Gindara` (`Legendary`) → `1500 Yen`
+  - `Flying Fish Creature` (`Mythic`) → `3000 Yen`
+  - `Takara Fish` (`Mythic`) → `3000 Yen`
+  - `Fox Character` (`Secret`) → `7500 Yen`
+  - `Raja Pemancing (5/5 Ikan Agung)` (`Secret`) → `10000 Yen`
+- **Harian (3 Quest, reset 00:00 WIB):** Mancing Santai (`8`), Hoki Pemancing (`2` Rare+), Tangkapan Spesial (`1` Epic+).
 
 ---
 
 ## 4. API Contracts & Hooks
-| Event / Fungsi | Pemanggil | Keterangan |
+| Event | Pemanggil | Metadata |
 |---|---|---|
-| `QuestService.lapor(plr, "panen", qty, { itemId, rarity })` | `HarvestServer` | Setelah `NatsumoriServer.tambah` sukses |
-| `QuestService.lapor(plr, "buat_tepung", 1, { itemId })` | `PenggilinganServer` | Tahap selesai & *Giling lagi* |
-| `QuestService.lapor(plr, "buat_selai", 1, { itemId })` | `SelaiServer` | Otomatis ikut memicu `buat_olahan` |
-| `QuestService.lapor(plr, "buat_anko", 1, { itemId })` | `RedBeanServer` | Otomatis ikut memicu `buat_olahan` |
-| `QuestService.lapor(plr, "buat_mochi", 1, { itemId, rasa, buahTier, lembut, gradeBadge })` | `MochiServer` | Hanya saat mode non-latihan |
-| `QuestService.lapor(plr, "jual_mochi", count, { itemId })` | `MochiShopServer` | Hanya untuk item berawalan `mochi_` |
+| `panen` | `HarvestServer` | `{ itemId, cropId, rarity }` |
+| `buat_tepung` | `PenggilinganServer` | `{ itemId }` |
+| `buat_selai` | `SelaiServer` | `{ itemId }` *(ikut memicu `buat_olahan`)* |
+| `buat_anko` | `RedBeanServer` | `{ itemId }` *(ikut memicu `buat_olahan`)* |
+| `buat_mochi` | `MochiServer` | `{ itemId, rasa, buahTier, lembut, gradeBadge }` |
+| `jual_mochi` | `MochiShopServer` | `{ itemId }` |
+| `tangkap_ikan` | `FishingServer` | `{ fishId, fishName, rarity }` |
 
 ---
 
-## 5. Cara Mengaktifkan Tab `Sushi & Ikan` Nanti
-1. Isi daftar quest di `ReplicatedStorage.QuestSystem.Quests_Sushi`.
-2. Ubah `enabled = true` (dan hapus `badge = "Segera"`) pada entri `sushi` di `QuestConfig.TABS`.
-3. Panggil `QuestService.lapor(player, "<event_sushi>", qty, meta)` dari script memancing/sushi.
-
----
-
-## 6. Changelog
+## 5. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
-| 2026-12-26 | FEAT | `QuestSystem`, `QuestClient`, 6 Server Hooks | Buat `QuestSystem` terpadu (1 modal `ModalHost.Quest` beda tab: `Mochi` aktif 13 quest + `Sushi & Ikan` *Segera Hadir*), DataStore `Natsumori_Quest_v1` RTBF, badge titik merah `ExtraMenu.Quest`, reset harian WIB, auto-sort, dan hook ke `HarvestServer`, `PenggilinganServer`, `SelaiServer`, `RedBeanServer`, `MochiServer`, `MochiShopServer`. |
+| 2026-12-26 | FEAT | `QuestSystem`, `QuestClient`, `FishingServer`, `HarvestServer` | Aktifkan tab `Mancing` (13 quest flexing Legendary/Mythic/Secret), ubah `Mochi` jadi 21 quest (9 tahap urut workflow Kebun→Giling→Selai→Anko→Mochi→Jual + 8 quest berburu Buah Epic & Masterpiece Grade S + 4 harian), tambah mekanik `requires`, `distinctField`, `rarityMin`, badge `FLEX`, & broadcast 1 server `ServerAnnounce`. |
+| 2026-12-26 | FEAT | `QuestSystem`, `QuestClient`, 6 Server Hooks | Buat pondasi `QuestSystem` terpadu di `ModalHost.Quest` + DataStore `Natsumori_Quest_v1` RTBF & badge titik merah `ExtraMenu.Quest`. |
