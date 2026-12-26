@@ -66,5 +66,6 @@ Workspace
 ## 5. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-26 | FIX | `YenService` | Tambah cabang `RunService:IsStudio()` di `ApplyTransaction()` (update saldo + receipts di memori) agar konsisten dengan `load()`/`save()` dan tidak kick pemain saat transaksi di Studio. |
 | 2026-12-21 | FIX | `YenGui`, `Shop` | Audit: disable `StarterGui.YenGui.LocalScript` (`print("Hello world!")`) dan ubah `StarterGui.Shop.ResetOnSpawn = false` agar konsisten dengan `ScreenGui` lain. |
 | 2026-12-21 | FEAT | `CoreEconomyAndInventory.md` | Pemetaan awal struktur, dependencies, dan kontrak API dari Roblox Studio via MCP. |
