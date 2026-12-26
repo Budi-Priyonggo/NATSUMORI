@@ -43,7 +43,7 @@ Workspace
 | `buah_stroberi` | `Strowberry` (6 folder patch) | 207 aktif *(2 kosong dilewati)* | `model` + `cooldownVisual = "shrink"` (semak tetap ada, mengecil 72% & redup) | 1 `buah_stroberi_*` | 300 dtk (5 mnt) / semak |
 | `buah_mangga` | `Pohon Mangga` | 52 pohon | `parts` (`Mango_Fruits.001` hilang sekaligus) | 2–3 `buah_mangga_*` | 210 dtk (3.5 mnt) |
 | `buah_kiwi` | `Pohon Kiwi` | 67 pohon | `parts` (`KIWI - Fruits` hilang sekaligus) | 2–3 `buah_kiwi_*` | 240 dtk (4 mnt) |
-| `buah_coklat` | `Pohon Coklat` | 51 pohon | `parts` (seluruh `Cacao` hilang sekaligus, konsisten Opsi A) | 2–3 `buah_coklat_*` | 240 dtk (4 mnt) |
+| `buah_coklat` | `Pohon Coklat` | 51 pohon | `parts` (seluruh `Cacao` hilang sekaligus, konsisten Opsi A) | 2–3 `buah_coklat_*` | 210 dtk (3.5 mnt) |
 | `buah_anggur` | `Pohon Anggur` | 65 pohon | `parts` (`TREE_FRUITS` hilang sekaligus) | 2–3 `buah_anggur_*` | 240 dtk (4 mnt) |
 | `redbean` | `Red Bean` *(menyusul)* | 0 *(auto-detect)* | `model` | 1–2 `redbean` | 210 dtk (3.5 mnt) |
 
@@ -77,6 +77,7 @@ Workspace
 ## 6. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-26 | FIX | `HarvestConfig` | Seragamkan `maxDistance = 13` untuk seluruh pohon (`Mangga`, `Kiwi`, `Anggur`, `Coklat`) dan samakan respawn `buah_coklat` ke `210 dtk` (seimbang dengan `buah_mangga`). |
 | 2026-12-26 | FEAT | `HarvestServer`, `HarvestClient` | Tambahkan live countdown respawn (`"Tumbuh MM:SS"` / `"Tumbuh XXd"`) pada seluruh tanaman & pohon saat cooldown memakai Attribute `RespawnAt` berbasis `workspace:GetServerTimeNow()` (sinkron server + late-joiner, tanpa spam RemoteEvent). |
 | 2026-12-26 | FIX | `HarvestServer` | Daftarkan juga 184 rumpun `Tanaman gandum` di 2 `Workspace.Folder` luar `Workspace["Tanaman "]` sehingga seluruh 332 rumpun beras ketan bisa dipanen (total **774 titik panen aktif**). |
 | 2026-12-26 | FEAT | `HarvestConfig`, `HarvestServer` | Opsi A konsisten: `buah_coklat` diubah ke `mode = "parts"` (`targetParts = { "Cacao" }`, 2–3 buah/panen, respawn 240 dtk) agar seluruh pohon seragam 1× panen; `buah_stroberi` memakai `cooldownVisual = "shrink"` (semak tetap terlihat, mengecil 72% menempel tanah & redup saat cooldown). |
