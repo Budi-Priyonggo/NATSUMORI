@@ -60,4 +60,5 @@ StarterGui / StarterPlayerScripts
 ## 5. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-27 | SEC | `Origami{Validator,Service,Server}` | Hardening pre-release: anti-`NaN`/`inf` pada `FinishOrigami` & `AddEXP`, interval minimal `0.35s` & cap `totalSteps` pada `SubmitStep`, validasi `RewardConfig.PaperColors` di `SelectPaperColor`, `GetProfile` mengembalikan `OrigamiUtil.GetProfileForClient`, rate-limit per-remote + cleanup `PlayerRemoving`, serta `UserIds` RTBF pada `Store:UpdateAsync`. |
 | 2026-12-21 | FEAT | `OrigamiSystem.md` | Pemetaan awal struktur, DataStore, UI DisplayOrder, dan kontrak API OrigamiSystem via MCP. |

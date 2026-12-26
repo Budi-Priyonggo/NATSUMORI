@@ -54,4 +54,5 @@ Workspace
 ## 5. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-27 | SEC | `TruthOrDareServer` | Hardening pre-release: rate-limit per-player semua remote (`SelectChoice`, `SubmitCustomQuestion` + batas `FilterStringAsync` 1.5s/2s, `RerollQuestion`, `ToggleCategory`, `FinishTurn`, `RequestCategoryState`), validasi `typeof(enabled) == "boolean"` di `ToggleCategory`, batas panjang mentah `rawText <= 500` sebelum `gsub`, dan cleanup di `PlayerRemoving`. |
 | 2026-12-21 | FEAT | `TruthOrDareSystem.md` | Pemetaan awal struktur, state machine, workspace model, dan daftar remotes via MCP. |

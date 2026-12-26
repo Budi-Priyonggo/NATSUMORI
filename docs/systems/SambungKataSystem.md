@@ -57,5 +57,6 @@ Workspace
 ## 5. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-27 | SEC | `SambungKataServer` | Hardening pre-release: rate-limit `SubmitWordEvent` (`0.25s` giliran aktif / `1.0s` feedback bukan giliran), batas panjang mentah `<= 64` karakter sebelum `string.match`/`string.lower` & kata `3..40` huruf, serta cleanup di `PlayerRemoving`. |
 | 2026-12-26 | FIX | `SambungKataServer` | Ganti `Workspace:WaitForChild` langsung untuk `SambungKataSeats` dan `SambungKataGazebo` dengan helper pencarian `Workspace` root -> `Workspace.Ga Tau` -> rekursif agar tidak *infinite yield*. |
 | 2026-12-21 | FEAT | `SambungKataSystem.md` | Pemetaan awal struktur, DisplayOrder, parameter ronde, dan remotes SambungKataSystem via MCP. |
