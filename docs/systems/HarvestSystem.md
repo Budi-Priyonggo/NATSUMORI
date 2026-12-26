@@ -54,7 +54,7 @@ Workspace
 - **Anti-Exploit & Atomic Race Lock:** `HoldDuration = 0.8s`, validasi jarak server `<= 18 stud`, debounce `0.5s`, kunci atomik saat 2 pemain rebutan 1 buah bersamaan (pemain yang kalah mendapat toast `"Yah, keburu dipetik pemain lain!"`).
 - **Pilih Buah Terdekat & Hide Bayangan:** Untuk pohon multi-buah (`Pohon Coklat`), server selalu memilih slot `Cacao` **terdekat dengan posisi pemain** (tetap memprioritaskan slot Golden terdekat jika ada) dan mematikan `CastShadow` (`CastShadow = false`) bersama `Transparency = 1` & `CanCollide = false` saat buah disembunyikan.
 - **Pengumuman Epic 1 Server:** Setiap drop `Epic` mengirim `notifikasiTier(..., "Epic")` ke pemain lain di server.
-- **Optimasi Performa Kebun (Mobile/Low-End PC):** Pada `3.781` `BasePart` di `Workspace["Tanaman "]` + 2 `Workspace.Folder`, `CanTouch`/`CanQuery` dimatikan (`3.775` part), `CastShadow = false` pada daun/buah/gandum (`2.724` part; `1.057` batang & `Tanah Gandum` tetap berbayangan), `CanCollide = false` pada gandum/daun/buah/stroberi (`2.566` part; batang & tanah tetap solid), `MeshPart.RenderFidelity = Performance` (`2.251`), dan `CollisionFidelity = Box` (`2.056`). `HarvestServer` otomatis menyimpan nilai teroptimasi tersebut saat startup.
+- **Optimasi Performa Kebun (Mobile/Low-End PC):** Pada `3.781` `BasePart` di `Workspace["Tanaman "]` + 2 `Workspace.Folder`, `CanTouch`/`CanQuery` dimatikan (`3.775` part), `CastShadow = false` pada daun/buah/gandum (`2.724` part; `1.057` batang & `Tanah Gandum` tetap berbayangan), `CanCollide = false` pada gandum/daun/buah/stroberi (`2.566` part; batang & tanah tetap solid), `MeshPart.RenderFidelity = Performance` (`2.251`), dan `CollisionFidelity = Box` (`2.056`). `Workspace.StreamingTargetRadius` diturunkan dari `1024` → `640` stud (hemat ~61% luas area ter-load, aman dengan `PauseOutsideLoadedArea` & `CollectionService` sinyal di `HarvestClient`). `HarvestServer` otomatis menyimpan nilai teroptimasi tersebut saat startup.
 
 ---
 
@@ -78,6 +78,7 @@ Workspace
 ## 6. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-26 | PERF | `Workspace.StreamingTargetRadius` | Turunkan `StreamingTargetRadius` dari `1024` → `640` stud (~61% pengurangan luas area ter-load di HP/PC kentang; aman karena `StreamingEnabled = true` sudah aktif & `HarvestClient` memakai sinyal `CollectionService`). |
 | 2026-12-26 | PERF | `Workspace["Tanaman "]` + 2 `Workspace.Folder` | Optimasi `3.781` part kebun untuk HP/PC kentang: `CanTouch`/`CanQuery` off (`3.775`), `CastShadow` off (`2.724`, batang & tanah tetap), `CanCollide` off (`2.566`, batang & tanah tetap), `RenderFidelity = Performance` (`2.251` MeshPart), `CollisionFidelity = Box` (`2.056` MeshPart). |
 | 2026-12-26 | FIX | `HarvestConfig` | Seragamkan `maxDistance = 13` untuk seluruh pohon (`Mangga`, `Kiwi`, `Anggur`, `Coklat`) dan samakan respawn `buah_coklat` ke `210 dtk` (seimbang dengan `buah_mangga`). |
 | 2026-12-26 | FEAT | `HarvestServer`, `HarvestClient` | Tambahkan live countdown respawn (`"Tumbuh MM:SS"` / `"Tumbuh XXd"`) pada seluruh tanaman & pohon saat cooldown memakai Attribute `RespawnAt` berbasis `workspace:GetServerTimeNow()` (sinkron server + late-joiner, tanpa spam RemoteEvent). |
