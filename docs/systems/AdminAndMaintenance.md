@@ -69,6 +69,7 @@ StarterPlayer.StarterPlayerScripts
 ## 5. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-27 | FIX | `FlyClient`, `BERGAULAdminClient` | Disable script duplikat `StarterPlayerScripts.FlyClient` (`Alt` fly tanpa cek role yang bentrok fisika dengan Admin Fly), perkeras `stopFly()` (hapus sisa `AdminFly*`, reset velocity, `AutoRotate = true`, `ChangeState(GettingUp)`), dan pastikan keluar mode terbang (`requestToggleFly(false)`) langsung memanggil `stopFly()` lokal tanpa bisa nyangkut di `flyBusy`/error server. |
 | 2026-12-26 | FIX | `BERGAULAdminClient` | Mute suara langkah kaki & gerakan (`Running`, `Climbing`, `Landing`, `FreeFalling`, `Jumping`) selama mode terbang aktif lalu restore `Volume` aslinya saat keluar. |
 | 2026-12-26 | UI | `BERGAULAdminClient` | Upgrade `FlyHud` dengan tombol `-`/`+` (25–450 st/s, step 25, boost 1.8x cap 650, hotkey `+`/`-`) & auto-hide `InventoryGui`/`YenGui` via `NatsumoriKit.setHudUtama(false/true)` saat mode terbang aktif. |
 | 2026-12-26 | FIX | `BERGAULAdmin` | Tambah UserId `5446714454` (`LOUXIE16`) ke `Permissions.owners` & perbaiki fallback role Studio di `AdminService` (`roles[userId] = 'Developer'` saat DataStore gagal diakses). |
