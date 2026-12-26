@@ -27,11 +27,12 @@ Workspace
 ## 2. Dependencies & Integrasi
 - **Core Services:** `NatsumoriServer` (`siap`, `tambah`), `NatsumoriKit` (`notifikasi`, `notifikasiTier`), `Lighting.ClockTime` (`DayNightCycle`), `MochiPriceConfig` (sinkronisasi ID item).
 - **DataStore:** Mengikuti DataStore persisten `NatsumoriServer` (`Natsumori_ProductionInv_v1`), tidak membuat DataStore/Tool baru.
-- **UI `DisplayOrder`:** Memakai `NatsumoriToastGui` (`DisplayOrder = 60` via `NatsumoriKit`); indikator `"Sedang tumbuh..."` memakai `BillboardGui` lokal (`MaxDistance = 16`, tema Putih-Krem + Biru-Navy).
+- **UI `DisplayOrder`:** Memakai `NatsumoriToastGui` (`DisplayOrder = 60` via `NatsumoriKit`); indikator cooldown memakai `BillboardGui` lokal dengan live countdown `"Tumbuh MM:SS"` (`MaxDistance = 16`, tema Putih-Krem + Biru-Navy).
 - **Tags & Attributes (`CollectionService`):**
   - `Harvestable` (+ Attribute `CropType` string) — opsional untuk mendaftarkan model tanaman baru di luar `Workspace["Tanaman "]`.
   - `GoldenHarvestNode` — tag runtime pada `HarvestAnchor` untuk efek kilau emas (4% peluang spawn/respawn).
-  - `HarvestCoolingDown` — tag runtime pada `HarvestAnchor` saat seluruh buah pada node habis (memunculkan label `"Sedang tumbuh..."`).
+  - `HarvestCoolingDown` — tag runtime pada `HarvestAnchor` saat node habis/cooldown (memunculkan label live countdown `"Tumbuh MM:SS"`).
+  - `RespawnAt` (Attribute number pada `HarvestAnchor`) — timestamp `workspace:GetServerTimeNow()` kapan tanaman tumbuh kembali (sinkron ke semua client & late-joiner tanpa spam RemoteEvent).
 
 ---
 
@@ -76,6 +77,7 @@ Workspace
 ## 6. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-26 | FEAT | `HarvestServer`, `HarvestClient` | Tambahkan live countdown respawn (`"Tumbuh MM:SS"` / `"Tumbuh XXd"`) pada seluruh tanaman & pohon saat cooldown memakai Attribute `RespawnAt` berbasis `workspace:GetServerTimeNow()` (sinkron server + late-joiner, tanpa spam RemoteEvent). |
 | 2026-12-26 | FIX | `HarvestServer` | Daftarkan juga 184 rumpun `Tanaman gandum` di 2 `Workspace.Folder` luar `Workspace["Tanaman "]` sehingga seluruh 332 rumpun beras ketan bisa dipanen (total **774 titik panen aktif**). |
 | 2026-12-26 | FEAT | `HarvestConfig`, `HarvestServer` | Opsi A konsisten: `buah_coklat` diubah ke `mode = "parts"` (`targetParts = { "Cacao" }`, 2–3 buah/panen, respawn 240 dtk) agar seluruh pohon seragam 1× panen; `buah_stroberi` memakai `cooldownVisual = "shrink"` (semak tetap terlihat, mengecil 72% menempel tanah & redup saat cooldown). |
 | 2026-12-26 | FIX | `HarvestServer` | Pilih slot `multi_fruit` (`Cacao`) terdekat ke pemain (prioritas Golden terdekat), sembunyikan `CastShadow = false` saat panen, dan tambahkan breakdown jumlah titik per tanaman di log startup (`590` aktif dari `592`; 2 model `stoberi` kosong dilewati). |
