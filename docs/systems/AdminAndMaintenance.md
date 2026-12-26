@@ -34,7 +34,7 @@ StarterPlayer.StarterPlayerScripts
 ---
 
 ## 2. Dependencies & Integrasi
-- **Core Services:** `AdminService` menyetel attribute `AdminRole` pada `Player` (dibaca oleh `Metaspace.ServerCode` untuk `RankLabel` di `OverheadUI`).
+- **Core Services:** `AdminService` menyetel attribute `AdminRole` pada `Player` (dibaca oleh `Metaspace.ServerCode` untuk `RankLabel` di `OverheadUI`) dan attribute `AdminFlying` (`boolean`) saat mode terbang admin aktif.
 - **DataStore:** `"BERGAUL_Admin_v1"` (suffix `"_Studio"` di Studio).
 - **Maintenance Flags (`ReplicatedStorage.BERGAULMaintenance` Attributes):**
   - `FishingEnabled` (`boolean`) — dicek oleh `FishingServer`.
@@ -47,11 +47,17 @@ StarterPlayer.StarterPlayerScripts
 ## 3. API Contracts (Remotes / Module Functions)
 | Remote / Bindable | Arah | Keterangan |
 |---|---|---|
-| `BERGAULAdmin.Request` | Client -> Server | Eksekusi perintah admin (divalidasi `Permissions`) |
+| `BERGAULAdmin.Request` | Client -> Server | Eksekusi perintah admin (divalidasi `Permissions`), termasuk action `Fly` (`enabled?: boolean`) untuk level >= 1 (`Admin`, `Developer`, `Owner`) |
 | `BERGAULAdmin.Notice` | Server -> Client | Pengumuman global / notifikasi admin |
 | `BERGAULMaintenance.Request` | Client -> Server | Query/ubah status maintenance |
 | `BERGAULMaintenance.Control` | Server -> Client | Broadcast perubahan status maintenance |
 | `ResetFishing` | Server -> Server (`BindableFunction`) | `(player: Player) -> boolean` |
+
+### Admin Fly (Multi-Platform)
+- **Akses:** Role `Admin`, `Developer`, atau `Owner` (`Permissions.required.Fly = 1`). Otomatis mati saat respawn atau role diturunkan ke `Player`.
+- **Toggle:** Tombol `Terbang` di panel `BERGAULAdmin`, chat command `/fly`, atau hotkey `V` (PC).
+- **Kontrol:** PC (`WASD` relatif kamera, `Space` naik, `LeftControl`/`C` turun, `LeftShift` boost `1.8x`), HP/Tablet (joystick + overlay `FlyHud`: `Turun`, `Naik`, `Normal/Cepat/Turbo`, `Matiin`), Console (`Analog kiri`, `ButtonA` naik, `ButtonB` turun, `ButtonR2` boost).
+- **Fisika:** `LinearVelocity` + `AlignOrientation` + `Humanoid.PlatformStand = true` dengan cleanup otomatis saat dimatikan/respawn. Notifikasi memakai `NatsumoriKit.notifikasi(...)`.
 
 ---
 
@@ -63,4 +69,5 @@ StarterPlayer.StarterPlayerScripts
 ## 5. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-26 | FEAT | `BERGAULAdmin` | Tambah fitur Admin Fly server-authoritative (`Fly` action, attribute `AdminFlying`, `/fly`, `V`, tombol panel, & overlay multi-platform `FlyHud` dengan `LinearVelocity` + `AlignOrientation`). |
 | 2026-12-21 | FEAT | `AdminAndMaintenance.md` | Pemetaan awal struktur `BERGAULAdmin` & `BERGAULMaintenance` dari Roblox Studio via MCP. |
