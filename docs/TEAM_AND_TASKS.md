@@ -27,7 +27,7 @@
 | Minigame 2 (Selai Buah) | Onggo | Pasang `SelaiServer`/`SelaiClient` (`NatsumoriKit`, placeholder `MejaSelai` siap playtest) | High | Done (Ready Playtest) |
 | Minigame 3 (Red Bean) | Akmal | Integrasi `RedBeanServer`/`Client` (`NatsumoriKit`) & stasiun `MejaRedBean` 8 langkah di Gedung 2 (placeholder 3D siap, playtest lolos) | High | Done (Ready Playtest) |
 | Minigame 4 (Mochi) | Lasah *(Backup: Onggo)* | Porting UI & gameplay 4 babak (Mixing, Steaming, Pounding, Filling + `Quality Indicator`) ke `MochiServer`/`MochiClient` (`NatsumoriServer` + `NatsumoriKit`) di `Rumah Mochi` *(sisa opsional/bonus: Mochi jadi bisa dipegang/dimakan)* | High | Done (Ready Playtest) |
-| Harvest Tanaman | Dimas | System panen tanaman (`beras_ketan`, buah 4 rasa Biasa/Rare/Epic, `redbean`) | High | In Progress |
+| Harvest Tanaman | Onggo *(ambil alih dari Dimas)* | System panen tanaman server-wide (`HarvestConfig`, `HarvestServer`, `HarvestClient` — Gandum, Stroberi, Mangga, Kiwi, Coklat aktif; Red Bean siap auto-detect) | High | Done (Ready Playtest) |
 
 ---
 
