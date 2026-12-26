@@ -57,4 +57,5 @@ Workspace
 ## 5. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-26 | FIX | `SambungKataServer` | Ganti `Workspace:WaitForChild` langsung untuk `SambungKataSeats` dan `SambungKataGazebo` dengan helper pencarian `Workspace` root -> `Workspace.Ga Tau` -> rekursif agar tidak *infinite yield*. |
 | 2026-12-21 | FEAT | `SambungKataSystem.md` | Pemetaan awal struktur, DisplayOrder, parameter ronde, dan remotes SambungKataSystem via MCP. |
