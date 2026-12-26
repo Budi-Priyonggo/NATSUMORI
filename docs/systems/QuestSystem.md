@@ -13,6 +13,7 @@ ReplicatedStorage
     ├── Quests_Mochi (ModuleScript)     -- 21 quest Mochi (9 Alur Berantai, 8 Berburu Langka/Flex, 4 Harian)
     ├── Quests_Mancing (ModuleScript)   -- 13 quest Mancing (4 Alur Berantai, 6 Berburu Ikan Langka/Flex, 3 Harian)
     ├── Quests_Sushi (ModuleScript)     -- Placeholder kosong untuk update Sushi berikutnya
+    ├── QuestWaypoints (ModuleScript)   -- Pemandu jalan Beam cahaya tipis client-side + Billboard jarak + Mini HUD pill [Matikan] untuk 13 Main Quest
     └── Remotes (Folder)
         ├── GetState (RemoteFunction)   -- Ambil snapshot state quest pemain
         ├── Claim (RemoteFunction)      -- Klaim hadiah quest (tabId, questId)
@@ -90,6 +91,7 @@ StarterPlayer.StarterPlayerScripts
 ## 5. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-26 | FEAT | `QuestWaypoints`, `QuestClient`, `QuestService` | Tambah fitur **Lacak Lokasi** (checkbox ON/OFF di seluruh 13 `Main Quest` Mochi & Mancing): `Beam` cahaya tipis melayang client-side + `BillboardGui` jarak + smart-target kebun (otomatis pindah ke tanaman yang belum dipanen di Tahap 1) + Mini HUD Pill `NatsumoriQuestTrackerGui` (`DisplayOrder 48`) dengan tombol cepat `Matikan` & auto-off saat sampai. |
 | 2026-12-26 | UI | `QuestConfig`, `QuestClient` | Ubah tampilan filter & badge kategori dari `Alur` / `Langka` / `Harian` menjadi **`Main Quest`** dan **`Side Quest`** (dilengkapi sub-badge `FLEX` / `DAILY` pada Side Quest). |
 | 2026-12-26 | FEAT | `QuestSystem`, `QuestClient`, `FishingServer`, `HarvestServer` | Aktifkan tab `Mancing` (13 quest flexing Legendary/Mythic/Secret), ubah `Mochi` jadi 21 quest (9 tahap urut workflow Kebun→Giling→Selai→Anko→Mochi→Jual + 8 quest berburu Buah Epic & Masterpiece Grade S + 4 harian), tambah mekanik `requires`, `distinctField`, `rarityMin`, badge `FLEX`, & broadcast 1 server `ServerAnnounce`. |
 | 2026-12-26 | FEAT | `QuestSystem`, `QuestClient`, 6 Server Hooks | Buat pondasi `QuestSystem` terpadu di `ModalHost.Quest` + DataStore `Natsumori_Quest_v1` RTBF & badge titik merah `ExtraMenu.Quest`. |
