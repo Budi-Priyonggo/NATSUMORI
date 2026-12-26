@@ -69,5 +69,6 @@ StarterPlayer.StarterPlayerScripts
 ## 5. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-26 | FIX | `BERGAULAdmin` | Tambah UserId `5446714454` (`LOUXIE16`) ke `Permissions.owners` & perbaiki fallback role Studio di `AdminService` (`roles[userId] = 'Developer'` saat DataStore gagal diakses). |
 | 2026-12-26 | FEAT | `BERGAULAdmin` | Tambah fitur Admin Fly server-authoritative (`Fly` action, attribute `AdminFlying`, `/fly`, `V`, tombol panel, & overlay multi-platform `FlyHud` dengan `LinearVelocity` + `AlignOrientation`). |
 | 2026-12-21 | FEAT | `AdminAndMaintenance.md` | Pemetaan awal struktur `BERGAULAdmin` & `BERGAULMaintenance` dari Roblox Studio via MCP. |
