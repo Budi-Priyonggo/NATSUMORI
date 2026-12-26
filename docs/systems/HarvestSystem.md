@@ -13,7 +13,7 @@ ReplicatedStorage
     └── HarvestFeedback (RemoteEvent)        -- Server -> Client feedback panen, rebutan gagal, & pengumuman Epic 1 server
 
 ServerScriptService
-└── HarvestServer (Script)                   -- 1 script terpusat mengelola 590 titik panen aktif (Opsi A: 1× panen konsisten per pohon/rumpun) secara server-wide
+└── HarvestServer (Script)                   -- 1 script terpusat mengelola 774 titik panen aktif (Opsi A: 1× panen konsisten; termasuk 184 gandum di Workspace.Folder) secara server-wide
 
 StarterPlayer.StarterPlayerScripts
 └── HarvestClient (LocalScript)              -- Toast NatsumoriKit.notifikasiTier, partikel petik, audio terverifikasi, kilau Golden Harvest, & label "Sedang tumbuh..."
@@ -38,7 +38,7 @@ Workspace
 ## 3. Daftar Tanaman & Balancing (Opsi B — Grinding Keras, Server-Wide)
 | Crop ID | Folder di `Workspace["Tanaman "]` | Jumlah Aktif | Mode Hilang Buah | Drop / Panen | Respawn Server-Wide |
 |---|---|---|---|---|---|
-| `beras_ketan` | `Tanaman Gandum` | 148 rumpun | `parts` (bulir hilang, batang tetap) | 1–2 `beras_ketan` | 240 dtk (4 mnt) |
+| `beras_ketan` | `Tanaman Gandum` + 2 `Workspace.Folder` | 332 rumpun (148 + 184) | `parts` (bulir hilang, batang tetap) | 1–2 `beras_ketan` | 240 dtk (4 mnt) |
 | `buah_stroberi` | `Strowberry` (6 folder patch) | 207 aktif *(2 kosong dilewati)* | `model` + `cooldownVisual = "shrink"` (semak tetap ada, mengecil 72% & redup) | 1 `buah_stroberi_*` | 300 dtk (5 mnt) / semak |
 | `buah_mangga` | `Pohon Mangga` | 52 pohon | `parts` (`Mango_Fruits.001` hilang sekaligus) | 2–3 `buah_mangga_*` | 210 dtk (3.5 mnt) |
 | `buah_kiwi` | `Pohon Kiwi` | 67 pohon | `parts` (`KIWI - Fruits` hilang sekaligus) | 2–3 `buah_kiwi_*` | 240 dtk (4 mnt) |
@@ -76,6 +76,7 @@ Workspace
 ## 6. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-26 | FIX | `HarvestServer` | Daftarkan juga 184 rumpun `Tanaman gandum` di 2 `Workspace.Folder` luar `Workspace["Tanaman "]` sehingga seluruh 332 rumpun beras ketan bisa dipanen (total **774 titik panen aktif**). |
 | 2026-12-26 | FEAT | `HarvestConfig`, `HarvestServer` | Opsi A konsisten: `buah_coklat` diubah ke `mode = "parts"` (`targetParts = { "Cacao" }`, 2–3 buah/panen, respawn 240 dtk) agar seluruh pohon seragam 1× panen; `buah_stroberi` memakai `cooldownVisual = "shrink"` (semak tetap terlihat, mengecil 72% menempel tanah & redup saat cooldown). |
 | 2026-12-26 | FIX | `HarvestServer` | Pilih slot `multi_fruit` (`Cacao`) terdekat ke pemain (prioritas Golden terdekat), sembunyikan `CastShadow = false` saat panen, dan tambahkan breakdown jumlah titik per tanaman di log startup (`590` aktif dari `592`; 2 model `stoberi` kosong dilewati). |
 | 2026-12-26 | FEAT | `HarvestConfig`, `MochiPriceConfig` | Aktifkan panen `Pohon Anggur` (65 pohon, `TREE_FRUITS`, 2–3 `buah_anggur_*`, respawn 240s; total 592 titik / 1.204 slot buah) & daftarkan harga jual `buah_anggur_Biasa/Rare/Epic` (20 / 70 / 195 Yen). |
