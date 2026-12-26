@@ -51,6 +51,7 @@ Workspace
 - **DayNightCycle Boost:** Pagi (`05:30–08:30`) & Senja (`16:30–19:00`) memberi `+5% Rare` (`70/25/5`).
 - **Golden Harvest (4%):** Buah ber-rarity dijamin `75% Rare / 25% Epic`; non-rarity (`beras_ketan`, `redbean`) mendapat bonus `qty × 2`.
 - **Anti-Exploit & Atomic Race Lock:** `HoldDuration = 0.8s`, validasi jarak server `<= 18 stud`, debounce `0.5s`, kunci atomik saat 2 pemain rebutan 1 buah bersamaan (pemain yang kalah mendapat toast `"Yah, keburu dipetik pemain lain!"`).
+- **Pilih Buah Terdekat & Hide Bayangan:** Untuk pohon multi-buah (`Pohon Coklat`), server selalu memilih slot `Cacao` **terdekat dengan posisi pemain** (tetap memprioritaskan slot Golden terdekat jika ada) dan mematikan `CastShadow` (`CastShadow = false`) bersama `Transparency = 1` & `CanCollide = false` saat buah disembunyikan.
 - **Pengumuman Epic 1 Server:** Setiap drop `Epic` mengirim `notifikasiTier(..., "Epic")` ke pemain lain di server.
 
 ---
@@ -75,5 +76,6 @@ Workspace
 ## 6. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-26 | FIX | `HarvestServer` | Pilih slot `multi_fruit` (`Cacao`) terdekat ke pemain (prioritas Golden terdekat), sembunyikan `CastShadow = false` saat panen, dan tambahkan breakdown jumlah titik per tanaman di log startup (`590` aktif dari `592`; 2 model `stoberi` kosong dilewati). |
 | 2026-12-26 | FEAT | `HarvestConfig`, `MochiPriceConfig` | Aktifkan panen `Pohon Anggur` (65 pohon, `TREE_FRUITS`, 2–3 `buah_anggur_*`, respawn 240s; total 592 titik / 1.204 slot buah) & daftarkan harga jual `buah_anggur_Biasa/Rare/Epic` (20 / 70 / 195 Yen). |
 | 2026-12-26 | FEAT | `HarvestConfig`, `HarvestServer`, `HarvestClient` | Implementasi sistem Harvest server-wide (Opsi B: Grinding Keras) untuk 527 titik panen (1.139 slot buah): sisa buah di prompt, atomic race lock, broadcast Epic 1 server, anti-exploit jarak & debounce, label "Sedang tumbuh...", Golden Harvest 4%, DayNightCycle boost (Pagi/Senja), dan auto-detect Red Bean. |
