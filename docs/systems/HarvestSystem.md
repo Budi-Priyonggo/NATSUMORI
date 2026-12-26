@@ -8,18 +8,18 @@
 ## 1. Struktur Workspace
 ```text
 ReplicatedStorage
-├── HarvestConfig (ModuleScript)             -- Konfigurasi 6 jenis tanaman (Opsi B: Grinding Keras), rarity, Golden Harvest, & DayNightCycle boost
+├── HarvestConfig (ModuleScript)             -- Konfigurasi 7 jenis tanaman (Opsi B: Grinding Keras), rarity, Golden Harvest, & DayNightCycle boost
 └── HarvestEvents (Folder, auto-created)
     └── HarvestFeedback (RemoteEvent)        -- Server -> Client feedback panen, rebutan gagal, & pengumuman Epic 1 server
 
 ServerScriptService
-└── HarvestServer (Script)                   -- 1 script terpusat mengelola 527 titik panen (1.139 slot buah) secara server-wide
+└── HarvestServer (Script)                   -- 1 script terpusat mengelola 592 titik panen (1.204 slot buah) secara server-wide
 
 StarterPlayer.StarterPlayerScripts
 └── HarvestClient (LocalScript)              -- Toast NatsumoriKit.notifikasiTier, partikel petik, audio terverifikasi, kilau Golden Harvest, & label "Sedang tumbuh..."
 
 Workspace
-└── Tanaman  (Folder)                        -- Root tanaman map (Tanaman Gandum, Strowberry, Pohon Mangga, Pohon Kiwi, Pohon Coklat, + Red Bean menyusul)
+└── Tanaman  (Folder)                        -- Root tanaman map (Tanaman Gandum, Strowberry, Pohon Mangga, Pohon Kiwi, Pohon Coklat, Pohon Anggur, + Red Bean menyusul)
 ```
 
 ---
@@ -43,6 +43,7 @@ Workspace
 | `buah_mangga` | `Pohon Mangga` | 52 pohon | `parts` (`Mango_Fruits.001` hilang sekaligus) | 2–3 `buah_mangga_*` | 210 dtk (3.5 mnt) |
 | `buah_kiwi` | `Pohon Kiwi` | 67 pohon | `parts` (`KIWI - Fruits` hilang sekaligus) | 2–3 `buah_kiwi_*` | 240 dtk (4 mnt) |
 | `buah_coklat` | `Pohon Coklat` | 51 pohon (663 `Cacao`) | `multi_fruit` (1 `Cacao` hilang/petik, prompt `Panen (x/13)`) | 1 `buah_coklat_*` | 300 dtk (5 mnt) / buah |
+| `buah_anggur` | `Pohon Anggur` | 65 pohon | `parts` (`TREE_FRUITS` hilang sekaligus) | 2–3 `buah_anggur_*` | 240 dtk (4 mnt) |
 | `redbean` | `Red Bean` *(menyusul)* | 0 *(auto-detect)* | `model` | 1–2 `redbean` | 210 dtk (3.5 mnt) |
 
 ### Mekanik Khusus
@@ -74,4 +75,5 @@ Workspace
 ## 6. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-26 | FEAT | `HarvestConfig`, `MochiPriceConfig` | Aktifkan panen `Pohon Anggur` (65 pohon, `TREE_FRUITS`, 2–3 `buah_anggur_*`, respawn 240s; total 592 titik / 1.204 slot buah) & daftarkan harga jual `buah_anggur_Biasa/Rare/Epic` (20 / 70 / 195 Yen). |
 | 2026-12-26 | FEAT | `HarvestConfig`, `HarvestServer`, `HarvestClient` | Implementasi sistem Harvest server-wide (Opsi B: Grinding Keras) untuk 527 titik panen (1.139 slot buah): sisa buah di prompt, atomic race lock, broadcast Epic 1 server, anti-exploit jarak & debounce, label "Sedang tumbuh...", Golden Harvest 4%, DayNightCycle boost (Pagi/Senja), dan auto-detect Red Bean. |
