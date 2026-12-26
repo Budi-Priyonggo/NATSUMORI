@@ -91,6 +91,7 @@ StarterPlayer.StarterPlayerScripts
 ## 5. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-27 | UI | `QuestClient` | Tampilkan icon item hadiah quest (chip icon + `xQty`) memakai `MochiPriceConfig.getItemIcon(itemId)` (`beras_ketan`, `redbean`, `buah_stroberi_Rare`) di baris `RewardRow` kartu quest (dengan fallback teks jika icon belum ada). |
 | 2026-12-26 | FEAT | `QuestWaypoints`, `QuestClient`, `QuestService` | Tambah fitur **Lacak Lokasi** (checkbox ON/OFF di seluruh 13 `Main Quest` Mochi & Mancing): `Beam` cahaya tipis melayang client-side + `BillboardGui` jarak + smart-target kebun (otomatis pindah ke tanaman yang belum dipanen di Tahap 1) + Mini HUD Pill `NatsumoriQuestTrackerGui` (`DisplayOrder 48`) dengan tombol cepat `Matikan` & auto-off saat sampai. |
 | 2026-12-26 | UI | `QuestConfig`, `QuestClient` | Ubah tampilan filter & badge kategori dari `Alur` / `Langka` / `Harian` menjadi **`Main Quest`** dan **`Side Quest`** (dilengkapi sub-badge `FLEX` / `DAILY` pada Side Quest). |
 | 2026-12-26 | FEAT | `QuestSystem`, `QuestClient`, `FishingServer`, `HarvestServer` | Aktifkan tab `Mancing` (13 quest flexing Legendary/Mythic/Secret), ubah `Mochi` jadi 21 quest (9 tahap urut workflow Kebun→Giling→Selai→Anko→Mochi→Jual + 8 quest berburu Buah Epic & Masterpiece Grade S + 4 harian), tambah mekanik `requires`, `distinctField`, `rarityMin`, badge `FLEX`, & broadcast 1 server `ServerAnnounce`. |
