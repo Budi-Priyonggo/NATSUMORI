@@ -38,7 +38,7 @@ Workspace
 - **DataStore:**
   - Utama: `"Natsumori_Level_v1"` (suffix `"_Studio"` di Studio, RTBF key `"User_" .. UserId` + `UserIds`).
   - Leaderboard: `OrderedDataStore` `"GlobalLevel_v1"` (suffix `"_Studio"` di Studio, dapat di-override lewat attribute `LevelStoreOverride` pada folder `Leaderboard`). Skor di-encode `level * 1_000_000 + xp` agar seri level dipecah berdasarkan progres XP saat ini.
-- **UI `DisplayOrder`:** `LevelGui` memakai `DisplayOrder = 22` (sejajar `InventoryGui` `20` & `YenGui` `21`; Mobile tepat di bawah `YenGui`, PC/Console tepat di atas `YenGui`).
+- **UI `DisplayOrder`:** `LevelGui` memakai `DisplayOrder = 22` (`IgnoreGuiInset = true`, `ScreenInsets = DeviceSafeInsets`; Mobile: pojok kanan atas sejajar baris topbar di atas `ExtraMenu` agar bebas tombol `ADMIN` & `YenGui`, PC/Console: kiri bawah tepat di atas `YenGui`).
 - **Attributes & Leaderstats pada `Player`:**
   - Attributes: `Level` (`number`), `XP` (`number`), `XPNext` (`number`), `LevelTitle` (`string`), `LevelLoaded` (`boolean`).
   - `leaderstats.Level` (`IntValue`).
@@ -101,4 +101,5 @@ Workspace
 ## 6. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-27 | UI/FIX | `StarterPlayerScripts.LevelClient` | Pindahkan posisi `LevelPanel` khusus **Mobile (`TouchEnabled`)** ke **pojok kanan atas** (baris topbar di atas `ExtraMenu` dengan `IgnoreGuiInset = true` + `DeviceSafeInsets` + `GuiService.TopbarInset`) agar tidak menabrak tombol `ADMIN` (`BERGAULAdminClient` @ `0,14,0,105`), serta arahkan pop chip `+XX XP` ke kiri panel agar tidak terpotong di tepi kanan layar. |
 | 2026-12-27 | FEAT | `LevelSystem`, `LevelClient`, `Metaspace.ServerCode`, `LevelBoard`, 8 Server Hooks | Implementasi penuh sistem Level Karakter (`Lv 1..999`, kurva 3-fase Lv 1–50 ~1–2 jam), DataStore `Natsumori_Level_v1` RTBF, papan fisik `TOP LEVEL` (`GlobalLevel_v1`), integrasi `Head.OverheadUI`, HUD `LevelGui` (`DisplayOrder 22` + `setHudUtama`), dan hook XP di Mancing, Harvest, Tepung, Selai, Anko, Mochi, Jual Mochi, serta Klaim Quest. |
