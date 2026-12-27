@@ -11,7 +11,8 @@
 | **HangoutInventory** | Onggo (Lead) | Lead-Only | `HangoutInventoryServer`, `BagVisualService` | `HangoutSystem.*` (`UIBuilder`, `UIAssets`, `ItemAction`, `ActionResult`, `InventoryPreferences`, dll.) | `StarterGui.InventoryGui` (`HangoutClient`, `InventoryClient`) |
 | **PetSystem** | Onggo (Lead) | Lead-Only | `PetService`, `PetsServer`, `PetFollower` | `PetSystem.*` (`PetDatabase`, `PetRNG`, `PetUI`, `PetsRequest`, `PetsUpdated`, `OpenPetShop`) | `StarterPlayerScripts.PetClient` |
 | **BERGAULShops** | Onggo (Lead) | Active | `BERGAULMerchantServer` | `BERGAULShops.*` (`Catalogue`, `BagConfig`, `Request`, `Open`, `BagModels`) | `StarterGui.Shop`, `StarterPlayerScripts.BERGAULMerchantClient` |
-| **Leaderboard** | Onggo (Lead) | Active | `PlayTimeLeaderboard` | — | — |
+| **Leaderboard** | Onggo (Lead) | Active | `PlayTimeLeaderboard`, `LevelSystem.LevelLeaderboard` | — | — |
+| **LevelSystem** *(Lv 1..999)* | Onggo (Lead) | Lead-Only | `LevelSystem.{LevelService, LevelServer, LevelLeaderboard}` | `LevelSystem.{LevelConfig, Remotes.*}` | `StarterPlayerScripts.LevelClient` (`LevelGui`) |
 
 ---
 

@@ -9,7 +9,7 @@
 ## 1. Daftar Anggota Tim & Kepemilikan Sistem
 | No | Nama / Handle | Role | Sistem yang Dipegang (Ownership) | Status |
 |---|---|---|---|---|
-| 1 | **Onggo** | Lead Programmer | Core Services (`YenSystem`, `PetService`, `HangoutInventory`, `InventoryGui`), `DailyRewardSystem`, Minigame 2 (`Selai Buah`), Harga Item & Shop Mochi, Integrasi DataStore & `ProcessReceipt`, Recipe Book, & Maintenance Sistem Eksisting | Active |
+| 1 | **Onggo** | Lead Programmer | Core Services (`YenSystem`, `LevelSystem`, `PetService`, `HangoutInventory`, `InventoryGui`), `DailyRewardSystem`, `QuestSystem`, Minigame 2 (`Selai Buah`), Harga Item & Shop Mochi, Integrasi DataStore & `ProcessReceipt`, Recipe Book, & Maintenance Sistem Eksisting | Active |
 | 2 | **Lasah** | Programmer | Minigame 4: System Pembuatan Mochi (Gedung 3) | Active |
 | 3 | **Rafi** | Programmer | Minigame 1: System Penggilingan Beras Ketan / Tepung (Gedung 1) | Active |
 | 4 | **Akmal** | Programmer | Minigame 3: System Red Bean / Anko (Gedung 2) | Active |
@@ -28,6 +28,7 @@
 | Minigame 3 (Red Bean) | Akmal | Integrasi `RedBeanServer`/`Client` (`NatsumoriKit`) & stasiun `MejaRedBean` 8 langkah di Gedung 2 (placeholder 3D siap, playtest lolos) | High | Done (Ready Playtest) |
 | Minigame 4 (Mochi) | Lasah *(Backup: Onggo)* | Porting UI & gameplay 4 babak (Mixing, Steaming, Pounding, Filling + `Quality Indicator`) ke `MochiServer`/`MochiClient` (`NatsumoriServer` + `NatsumoriKit`) di `Rumah Mochi` *(sisa opsional/bonus: Mochi jadi bisa dipegang/dimakan)* | High | Done (Ready Playtest) |
 | Harvest Tanaman | Onggo *(ambil alih dari Dimas)* | System panen tanaman server-wide (`HarvestConfig`, `HarvestServer`, `HarvestClient` — Gandum, Stroberi, Mangga, Kiwi, Coklat aktif; Red Bean siap auto-detect) | High | Done (Ready Playtest) |
+| Level Karakter (`LevelSystem` Lv 1..999) | Onggo | Sistem Level & XP 3-fase (`LevelConfig`, `LevelService`, `LevelClient`), badge tier `OverheadUI`, papan fisik `TOP LEVEL` (`LevelLeaderboard`), & hook XP 8 aktivitas (siap untuk syarat unlock resep Mochi revisi) | High | Done (Ready Playtest) |
 
 ---
 

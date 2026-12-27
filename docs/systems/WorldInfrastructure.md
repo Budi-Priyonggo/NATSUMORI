@@ -38,7 +38,7 @@ StarterCharacterScripts
 ---
 
 ## 2. Dependencies & Integrasi
-- **Core Services:** `Metaspace.ServerCode` membaca `player:GetAttribute("AdminRole")` dari `BERGAULAdmin` untuk menampilkan rank (`Owner` / `Developer` / `Admin`) pada `Head.OverheadUI.RankLabel`.
+- **Core Services:** `Metaspace.ServerCode` membaca `player:GetAttribute("AdminRole")` dari `BERGAULAdmin` untuk menampilkan rank (`Owner` / `Developer` / `Admin`) pada `Head.OverheadUI.RankLabel`, serta membaca `player:GetAttribute("Level")` + `ReplicatedStorage.LevelSystem.LevelConfig` untuk menampilkan `Lv. XX - <Gelar>` berwarna tier pada `Head.OverheadUI.TeamLabel`.
 - **DataStore:** Tidak ada.
 - **TopbarPlus:** `ReplicatedStorage.Icon` dipakai lintas client untuk ikon topbar (jika diperlukan).
 
@@ -61,6 +61,7 @@ StarterCharacterScripts
 ## 5. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-27 | FEAT/UI | `Metaspace.ServerCode` | Sinkronkan `Head.OverheadUI.TeamLabel` secara real-time dengan `player:GetAttribute("Level")` (`Lv. XX - <Gelar>` + evolusi warna 8 tier dari `LevelConfig` + `UIStroke` gelap agar terbaca di siang/malam), menggantikan teks placeholder `"MetaSpace"`. |
 | 2026-12-27 | PERF | `Workspace` / `DayNightController` / `GraphicsQuality` | Optimasi mobile (HP): hapus model sisa `Dance Gui & Sync Recreate`, `StreamingTargetRadius` `640→448`, `ModelStreamingMode.Persistent` (`8→0`), `MeshPart.RenderFidelity` `Precise→Automatic` (`1.110`), matikan `CastShadow` (`20.231→9.212`, `-11.019`), `CanTouch` non-collide (`1.559→40`), rapikan `Neon` ganda/tak terlihat (`384→253`), clamp 12 lampu `Kuil Utama` (`Range 50→36`), throttle `ParticleEmitter` (`5.032→1.822/dtk`), auto-off 133 lampu `LampuMAP` saat `Siang`, dan preset `MOBILE_AUTO` pada `GraphicsQuality` (perangkat touch). |
 | 2026-12-27 | SEC | `White Flower Bush` / `LampuMAP` / `Beach Bar` | Hapus 26 script sisa free-model/malware (0 referensi): 3x `CoreValidation` (+15 LocalScript phishing), 5x `CustomHitHandler` (Synapse decompile), dan 1x `Hierarchy` disabled (+2 module `Layout`/`Type`). |
 | 2026-12-27 | SEC | `Dermaga` / `DayNightCycle` | Hapus 12x free-model backdoor `require(script.Parent.AssetId)` di `Dermaga.Papan Dermaga.Boat Dock` dan hapus legacy disabled `ServerScriptService.DayNightCycle`. |

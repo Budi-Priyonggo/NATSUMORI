@@ -10,6 +10,10 @@ ServerScriptService
 ├── YenSystem (Folder)
 │   ├── YenService (ModuleScript)      -- Manajemen mata uang Yen (server-authoritative)
 │   └── YenServer (Script)
+├── LevelSystem (Folder)
+│   ├── LevelService (ModuleScript)    -- Sistem Level Karakter Lv 1..999, XP, & syarat unlock fitur/resep
+│   ├── LevelServer (Script)
+│   └── LevelLeaderboard (Script)      -- Papan fisik TOP LEVEL (OrderedDataStore)
 ├── PetService (ModuleScript)          -- Sistem Pet (telur, hatch, equip, XP)
 ├── NatsumoriServer (ModuleScript)     -- Pondasi server rantai produksi Mochi, DataStore tas, & router ProcessReceipt
 └── HangoutInventoryServer (Script)    -- Server inventory hangout (Equip, Discard, Favorite, Hotbar)
@@ -78,6 +82,15 @@ Modul server bersama untuk seluruh rantai produksi (**Penggilingan, Selai, Red B
 - `NatsumoriServer.daftar(cfg: MinigameConfig): Folder` — Daftarkan minigame (`Mulai`, `MintaMulai`, `Selesai`, `LewatiBerhasil`, `Pesan`, `ProximityPrompt`, anti-exploit jarak & rate-limit).
 - `NatsumoriServer.daftarProduk(productId: number, handler: (plr: Player, info: table) -> boolean)` — Daftarkan Developer Product tambahan ke router tunggal `MarketplaceService.ProcessReceipt`.
 
+### E. `LevelService` (`ServerScriptService.LevelSystem.LevelService`)
+Modul server-authoritative untuk Level Karakter (`Lv 1..999`), progres XP lintas aktivitas, dan validasi syarat level fitur/resep baru:
+- `LevelService.IsReady(plr: Player): boolean` — `true` jika DataStore level player sudah dimuat.
+- `LevelService.GetLevel(plr: Player): number` — Mengembalikan level saat ini (`1..999`; juga otomatis tersinkron ke `plr:GetAttribute("Level")` & `leaderstats.Level`).
+- `LevelService.GetXP(plr: Player): (number, number)` — Mengembalikan `(xpSekarang, xpKeLevelBerikutnya)`.
+- `LevelService.MeetsLevel(plr: Player, requiredLevel: number): boolean` — Validasi server apakah level player memenuhi syarat fitur/resep (`>= requiredLevel`).
+- `LevelService.AddXP(plr: Player, amount: number, source: string?): (boolean, number, boolean)` — Menambah XP tervalidasi (`(ok, newLevel, leveledUp)`).
+- `LevelService.AwardActivity(plr: Player, activity: string, qty: number?, meta: table?): (boolean, number, boolean)` — Menambah XP sesuai tabel aktivitas terpusat di `ReplicatedStorage.LevelSystem.LevelConfig`.
+
 ---
 
 ## 3. DataStore Registry (Cegah Bentrok Nama & Key)
@@ -93,7 +106,9 @@ Modul server bersama untuk seluruh rantai produksi (**Penggilingan, Selai, Red B
 | **OrigamiSystem** | `OrigamiService` | `"Natsumori_OrigamiProfile_v1"` | — |
 | **DailyRewardSystem** | `DailyRewardServer` | *(via `DailyRewardConfig.DataStoreName`)* | `"_Studio"` |
 | **Emote & Dance** | `EmoteDataStore` | `"PlayerFavoriteEmotes_v1"` | — |
-| **Leaderboard** | `PlayTimeLeaderboard` | `"GlobalPlayTime_v1"` (`OrderedDataStore`) | *(Override via `PlayTimeStoreOverride`)* |
+| **Leaderboard (Playtime)** | `PlayTimeLeaderboard` | `"GlobalPlayTime_v1"` (`OrderedDataStore`) | *(Override via `PlayTimeStoreOverride`)* |
+| **LevelSystem** | `LevelService` | `"Natsumori_Level_v1"` *(RTBF Key: `User_{UserId}`)* | `"_Studio"` |
+| **Leaderboard (Top Level)** | `LevelService` / `LevelLeaderboard` | `"GlobalLevel_v1"` (`OrderedDataStore`) | `"_Studio"` *(atau `LevelStoreOverride`)* |
 
 ---
 
@@ -105,6 +120,7 @@ Modul server bersama untuk seluruh rantai produksi (**Penggilingan, Selai, Red B
 | `TruthOrDareGui` | `15` | `IgnoreGuiInset = true` |
 | `InventoryGui` | `20` | Sidebar HUD utama & `ModalHost` |
 | `YenGui` | `21` | Panel saldo Yen |
+| `LevelGui` | `22` | Panel HUD Level & progress bar XP (dibuat oleh `StarterPlayerScripts.LevelClient`, ikut disembunyikan `NatsumoriKit.setHudUtama`) |
 | `GilingTepungGui` | `25` | `IgnoreGuiInset = true` |
 | `SambungKataGui` | `40` | — |
 | `MochiShopGui` | `45` | `IgnoreGuiInset = true` (dibuat oleh `StarterPlayerScripts.NatsumoriShopClient`) |

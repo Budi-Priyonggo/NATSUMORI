@@ -37,7 +37,9 @@ StarterGui / StarterPlayerScripts
 
 Workspace
 ├── Semua Asset.BERGAULMerchants (NPC Merchant dengan ProximityPrompt & Attribute ShopKind)
-└── Semua Asset.Asset.Asset Kecil.Leaderboard.leaderboard321 -> Meshes/untitled_Cube.0562 (SurfaceGui "PlaytimeBoard")
+└── Semua Asset.Asset.Asset Kecil.Leaderboard.leaderboard321
+    ├── Meshes/untitled_Cube.0562 (SurfaceGui "PlaytimeBoard" — TOP PLAYTIME)
+    └── Meshes/untitled_Cube.056  (SurfaceGui "LevelBoard" — TOP LEVEL oleh LevelSystem.LevelLeaderboard)
 ```
 
 ---
@@ -66,6 +68,7 @@ Workspace
 ## 5. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-27 | FEAT | `Leaderboard.leaderboard321`, `LevelSystem.LevelLeaderboard` | Aktifkan papan fisik kedua (`Meshes/untitled_Cube.056` @ `247.35, 33.99, 133.03`) sebagai `LevelBoard` (`TOP LEVEL`, `OrderedDataStore` `GlobalLevel_v1`) berdampingan dengan `PlaytimeBoard`, menggantikan placeholder `"Top Rebirths!"`. |
 | 2026-12-27 | PERF | `HangoutSystem.{FishingUIAssets, UIAssets}` | Hapus dead module `FishingUIAssets` (`-1,46 MB` join payload; total client source `3,64→2,17 MB`) dan optimasi `decode()` base64 di `UIAssets` memakai `buffer.fromstring` + `bit32` (terverifikasi identik byte-per-byte). |
 | 2026-12-27 | FIX | `InventoryGui.{HangoutClient, InventoryClient}` | Blok hotkey buka inventory (`B`/`E`) saat `player:GetAttribute('AdminFlying') == true` agar tidak terbuka diam-diam ketika terbang dan mendadak muncul saat keluar mode terbang (`V`). |
 | 2026-12-27 | UI/FIX | `HangoutSystem.UIAssets`, `InventoryGui.HangoutClient` | Tambah `stripWhiteBg()` (flood-fill transparan dari tepi luar) untuk `EditableImage` `Fish`, `Shrimp`, & `Box` agar bebas kotak putih (highlight/mata di dalam ikan tetap utuh), dan perbaiki `detail.TypePill.Type` (`TextScaled`, `UITextSizeConstraint 10..19`) agar label `Uncommon • Ikan` tidak terpotong. |

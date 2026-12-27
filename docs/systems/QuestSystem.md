@@ -91,6 +91,7 @@ StarterPlayer.StarterPlayerScripts
 ## 5. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-27 | FEAT | `ServerScriptService.QuestSystem.QuestService` | Integrasikan hook XP `LevelService.AwardActivity(plr, "klaim_quest", 1, { questId, category, rarity })` saat hadiah quest berhasil diklaim (`90..1600 XP`). |
 | 2026-12-27 | UI | `QuestClient` | Tampilkan icon item hadiah quest (chip icon + `xQty`) memakai `MochiPriceConfig.getItemIcon(itemId)` (`beras_ketan`, `redbean`, `buah_stroberi_Rare`) di baris `RewardRow` kartu quest (dengan fallback teks jika icon belum ada). |
 | 2026-12-26 | FEAT | `QuestWaypoints`, `QuestClient`, `QuestService` | Tambah fitur **Lacak Lokasi** (checkbox ON/OFF di seluruh 13 `Main Quest` Mochi & Mancing): `Beam` cahaya tipis melayang client-side + `BillboardGui` jarak + smart-target kebun (otomatis pindah ke tanaman yang belum dipanen di Tahap 1) + Mini HUD Pill `NatsumoriQuestTrackerGui` (`DisplayOrder 48`) dengan tombol cepat `Matikan` & auto-off saat sampai. |
 | 2026-12-26 | UI | `QuestConfig`, `QuestClient` | Ubah tampilan filter & badge kategori dari `Alur` / `Langka` / `Harian` menjadi **`Main Quest`** dan **`Side Quest`** (dilengkapi sub-badge `FLEX` / `DAILY` pada Side Quest). |
