@@ -69,6 +69,7 @@ Workspace
 ## 5. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-28 | UI | `InventoryGui.HangoutClient` | Samakan tampilan `HotbarDropBar` persis dengan `HUD.Hotbar` utama (bingkai `C.Navy` + outline `C.Sand` + `Inner` `C.Cream` + `NumberCircle` `A.Number` + font `FredokaOne`), skala kompak `0.46x` (`296x69`, `overlap=false` di bawah Backpack). |
 | 2026-12-28 | UI | `InventoryGui.HangoutClient` | Sembunyikan `HUD.Hotbar` utama saat `Backpack` terbuka (digantikan `HotbarDropBar` kompak) dan tampilkan kembali saat `Backpack` ditutup. |
 | 2026-12-28 | PERF/UI | `FishingInventoryService`, `HangoutInventoryServer`, `InventoryGui.HangoutClient` | Perkecil `HotbarDropBar` (`0.55x` kompak tanpa judul, `overlap=false` di bawah Backpack), perbesar tombol `X` (`30x30`), hapus tag `AKTIF` (cukup border emas di slot hotbar yang dipegang), serta hilangkan jeda klik `X`/drag dengan `mutateLight` (update in-memory + simpan di write/release berikutnya), cooldown hotbar `0`, dan optimistic update client (`~0.03–0.06s`). |
 | 2026-12-28 | UI/FEAT | `InventoryGui.HangoutClient` | `HotbarDropBar` kini selalu tampil saat Backpack dibuka (Backpack digeser ke atas `0.42`): tombol `X` merah per slot untuk kosongkan, drag slot keluar bar = kosongkan / ke slot lain = pindah, klik slot = pakai/pegang. Badge `#1..#5` di slot Backpack untuk item yang ada di hotbar, tag `AKTIF` + border emas di `HUD.Hotbar` untuk item yang sedang dipegang, dan `Atur hotbar…` tanpa pilih item langsung masuk mode kosongkan slot. |
