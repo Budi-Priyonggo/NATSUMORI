@@ -59,6 +59,7 @@ StarterGui / StarterPlayerScripts
 ## 5. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-28 | UI | `StarterGui.FishingUI.CatchRevealScript`, `StarterPack.FishingRod.LocalScript` | Hapus teks hasil tangkapan di tombol `Action` bawah (kembali ke status default / `Auto Fish aktif | NICE`) dan hapus keterangan harga (`Yen`) dari toast `CatchRevealScript` sehingga hanya tampil `Dapat <Nama> [<Rarity>] | <Berat> kg` di toast atas. |
 | 2026-12-28 | FIX | `StarterPack.FishingRod.LocalScript` | Hapus ketergantungan `HangoutSystem.FishingUIAssets` yang memicu infinite yield (mekanik mancing manual & otomatis mati total); ganti `CastMeter`, `BiteIndicator`, dan `CastGrade` dengan UI prosedural Luau tema Putih-Krem + Biru-Navy (`--!strict`, `ButtonX`/`ButtonR2` console support, `loadstring` + playtest verified tanpa error). |
 | 2026-12-27 | FEAT | `ServerScriptService.FishingServer` | Integrasikan hook XP `LevelService.AwardActivity(p, "tangkap_ikan", 1, { fishId, fishName, rarity })` saat ikan berhasil ditangkap (`18..1800 XP` sesuai tier rarity). |
 | 2026-12-27 | FIX | `ServerStorage.FishReplacementBackup_20261020` | Hapus sound `Angry` (`rbxassetid://3969849183`) di backup `IkanHiu_Model` yang memicu error permission di console Studio (0 instance tersisa di live `FishModels`). |
