@@ -130,6 +130,7 @@ Dari paket `mochi_recipebook` (saat ini berformat NUI HTML/FiveM sebagai referen
 ## 6. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-28 | FEAT | `ItemHoldServer`, `HangoutClient` | Aktifkan pegang item hasil produksi (Buah, Tepung, Selai, Anko, Mochi, Beras Ketan, Red Bean) langsung dari tombol `Pakai`/`Lepas` di `InventoryGui.Backpack` memakai aset 3D tim (`Workspace.Asset Minigame`, `PenggilinganTools`, `NatsumoriAssets.Gedung1_Tepung`, + placeholder auto-detect untuk Cokelat/Anggur/Red Bean). |
 | 2026-12-27 | FIX | `Workspace.Asset Minigame.Asset Selai` | Ganti 4 `Decal.Texture` yang gagal load (`No asset content representation found`: `105931511955850`, `119350303207894`, `110051681538892`, `114908567195386`) ke icon resmi `MochiPriceConfig` (`redbean`, `buah_anggur`, `buah_stroberi`, `buah_mangga`). |
 | 2026-12-27 | FIX | `StarterPlayerScripts.MochiClient_Backup_Sebelum_Buah` | Hapus script backup lama `MochiClient_Backup_Sebelum_Buah` (`Enabled = false`, 22.9 KB, tidak direferensikan). |
 | 2026-12-27 | FEAT | `PenggilinganServer`, `SelaiServer`, `RedBeanServer`, `MochiServer`, `MochiShopServer`, `NatsumoriKit` | Integrasikan hook XP `LevelService.AwardActivity` di seluruh rantai produksi & penjualan Mochi, serta daftarkan `LevelGui` ke `NatsumoriKit.setHudUtama(false/true)`. |
