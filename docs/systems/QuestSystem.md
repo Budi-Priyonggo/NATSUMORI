@@ -37,7 +37,7 @@ StarterPlayer.StarterPlayerScripts
 - **Mekanik Quest:**
   - **Alur Berantai (`requires`):** Tahap berikutnya tampil `Terkunci` (disertai syarat tahap sebelumnya) hingga tahap sebelumnya mencapai target.
   - **Berburu Langka (`langka`) & Harian (`harian`):** Aktif sejak awal (tidak dikunci urutan) agar drop langka (`Epic`/`Legendary`/`Mythic`/`Secret`) langsung tercatat kapan pun didapat.
-  - **Distinct Set (`distinctField` + `distinctSet`):** Menghitung item/tanaman/ikan unik (contoh: ke-6 tanaman kebun berbeda, ke-5 buah Epic, ke-5 rasa Mochi, 4 spesies Koi, 5 Ikan Agung).
+  - **Distinct Set (`distinctField` + `distinctSet`):** Menghitung item/tanaman/ikan unik (contoh: ke-6 tanaman kebun berbeda, ke-5 buah Epic, ke-6 rasa Mochi, 4 spesies Koi, 5 Ikan Agung).
   - **Broadcast Flex 1 Server (`announceServer = true`):** Saat diklaim, menampilkan pengumuman `NatsumoriKit.notifikasiTier` disertai badge `FLEX` ke seluruh pemain di server.
 
 ---
@@ -54,7 +54,7 @@ StarterPlayer.StarterPlayerScripts
   6. `Tahap 6: Buat Mochi Pertama` (Gedung 3) → `400 Yen` + `1x buah_stroberi_Rare`
   7. `Tahap 7: Racikan Mochi Lembut` (`tepung_halus`) → `450 Yen`
   8. `Tahap 8: Jual Mochi ke Toko` (`2x`) → `400 Yen`
-  9. `Tahap 9: Koki Lima Rasa` (5 varian rasa Mochi, **FLEX**) → `1200 Yen`
+  9. `Tahap 9: Koki Enam Rasa` (6 varian rasa Mochi termasuk Anggur, **FLEX**) → `1500 Yen`
 - **Berburu Langka & Flexing (8 Quest, aktif sejak awal):**
   - Cari masing-masing 5 Buah `Epic` (`Stroberi`, `Mangga`, `Kiwi`, `Coklat`, `Anggur`) → `@500 Yen`
   - `Sultan Kebun (5/5 Buah Epic)` (**FLEX**) → `2000 Yen`
@@ -91,6 +91,7 @@ StarterPlayer.StarterPlayerScripts
 ## 5. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-30 | FEAT | `ReplicatedStorage.QuestSystem.Quests_Mochi` | Update `Tahap 9: Koki Lima Rasa` → **`Tahap 9: Koki Enam Rasa`** (tambah `anggur`, target `5 → 6`, reward `1200 → 1500 Yen`; `id` internal `mochi_flow_09_lima_rasa` dipertahankan agar progres DataStore & waypoint tetap aman). |
 | 2026-12-27 | FEAT | `ServerScriptService.QuestSystem.QuestService` | Integrasikan hook XP `LevelService.AwardActivity(plr, "klaim_quest", 1, { questId, category, rarity })` saat hadiah quest berhasil diklaim (`90..1600 XP`). |
 | 2026-12-27 | UI | `QuestClient` | Tampilkan icon item hadiah quest (chip icon + `xQty`) memakai `MochiPriceConfig.getItemIcon(itemId)` (`beras_ketan`, `redbean`, `buah_stroberi_Rare`) di baris `RewardRow` kartu quest (dengan fallback teks jika icon belum ada). |
 | 2026-12-26 | FEAT | `QuestWaypoints`, `QuestClient`, `QuestService` | Tambah fitur **Lacak Lokasi** (checkbox ON/OFF di seluruh 13 `Main Quest` Mochi & Mancing): `Beam` cahaya tipis melayang client-side + `BillboardGui` jarak + smart-target kebun (otomatis pindah ke tanaman yang belum dipanen di Tahap 1) + Mini HUD Pill `NatsumoriQuestTrackerGui` (`DisplayOrder 48`) dengan tombol cepat `Matikan` & auto-off saat sampai. |
