@@ -69,6 +69,7 @@ Workspace
 ## 5. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-30 | UI | `HangoutSystem.UIBuilder` | Samakan font, ukuran, & outline `HUD.Hotbar` utama dengan `HotbarDropBar` saat Backpack dibuka (`Number` `TextSize 16` + stroke `C.Paper`, `Name1..5` `FredokaOne` `TextScaled` `9..14`, tanda `+` `TextSize 45`). |
 | 2026-12-30 | UI | `InventoryGui.HangoutClient` | Samakan ukuran (`UIScale`) & `Position` `HotbarDropBar` saat Backpack dibuka dengan `HUD.Hotbar` utama (`syncDropBarToHotbar()`), hapus cap skala `0.46x`, serta sisakan ruang bawah di `layout()` agar panel Backpack tidak bertumpuk di semua resolusi (desktop & mobile portrait). |
 | 2026-12-30 | UI | `InventoryGui.{HangoutClient, InventoryClient}` | Nonaktifkan keybind `E` untuk membuka Inventory/Backpack (sisa `B` & tombol HUD), serta perbesar ukuran slot grid Backpack: landscape `5 cols (108x96)` → `4 cols (138x114)`, portrait `4 cols (111x100)` → `3 cols (154x124)`. |
 | 2026-12-28 | UI | `InventoryGui.HangoutClient` | Samakan tampilan `HotbarDropBar` persis dengan `HUD.Hotbar` utama (bingkai `C.Navy` + outline `C.Sand` + `Inner` `C.Cream` + `NumberCircle` `A.Number` + font `FredokaOne`), skala kompak `0.46x` (`296x69`, `overlap=false` di bawah Backpack). |
