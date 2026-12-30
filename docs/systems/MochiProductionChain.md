@@ -12,7 +12,7 @@
 ```text
 [Bahan Baku]                 [Minigame & Gedung]                    [Hasil Olahan]              [Minigame Akhir (Gedung 3)]
 Beras ketan       ──► 1. Penggilingan (Gedung 1)         ──► tepung_kasar / tepung_halus ──┐
-Panen buah (B/R)  ──► 2. Pembuatan Selai (Gedung 2)      ──► selai_[rasa] (4 rasa)       ──┼──► 4. Pembuatan Mochi
+Panen buah (B/R)  ──► 2. Pembuatan Selai (Gedung 2)      ──► selai_[rasa] (5 rasa)       ──┼──► 4. Pembuatan Mochi
 Panen red bean    ──► 3. Pembuatan Red Bean (Gedung 2)   ──► anko (Toples Anko)          ──┤    (Adonan -> Kukus -> Tumbuk -> Isi)
 Panen buah (Epic) ────────────────────────────────────── (langsung ke Mochi) ─────────────┘
 ```
@@ -73,12 +73,12 @@ StarterPlayer.StarterPlayerScripts
 ### Minigame 2 — Pembuatan Selai (Gedung 2 / `House1`)
 - **PIC:** Onggo (Programmer)
 - **Workspace Trigger:** `Workspace.MejaSelai` di halaman depan barat `House1` (`300, 26, 21`, menghadap jalur desa; `House1` adalah mesh tertutup sehingga tidak bisa dimasuki). Prompt stasiun lama `Workspace.JamMakingStation.PromptAnchor.JamPrompt` sudah dinonaktifkan (`Enabled = false`).
-- **Bahan:** `4 buah_[rasa]_Biasa` atau `_Rare` (`stroberi`, `mangga`, `kiwi`, `coklat`). Buah `Epic` tidak bisa dipilih; buah yang jumlahnya kurang tampil abu-abu & bergembok.
+- **Bahan:** `4 buah_[rasa]_Biasa` atau `_Rare` (`stroberi`, `mangga`, `kiwi`, `coklat`, `anggur`). Buah `Epic` tidak bisa dipilih; buah yang jumlahnya kurang tampil abu-abu & bergembok.
 - **Alur (2 Fase, 14 Langkah):**
   - **Fase 2A (Persiapan Buah):** Pilih buah → Talenan muncul → Klik buah ke talenan → Tarik pisau atas ke bawah jadi 3 potong (ulang 4x) → Siapkan mangkuk → Tuang dari talenan ke mangkuk → Sajikan mangkuk buah potong.
   - **Fase 2B (Memasak Selai):** Nyalakan kompor → Tuang air dari teko → Masukkan buah potong → Tambah gula (2 sendok) → Aduk (putar / tahan tombol hijau) sampai kental → Matikan kompor saat `"Matang!"` → Tuang ke toples kosong & pindah ke rak.
-- **Hasil:** `selai_[rasa]` (`selai_stroberi`, `selai_mangga`, `selai_kiwi`, `selai_coklat`)
-- **Kebutuhan Aset 3D:** Mangkuk buah (4 rasa), talenan, pisau lurus, mangkuk kosong, kompor & panci (kenop & api terpisah), teko air, sendok, toples gula, toples kosong, toples selai jadi (di rak).
+- **Hasil:** `selai_[rasa]` (`selai_stroberi`, `selai_mangga`, `selai_kiwi`, `selai_coklat`, `selai_anggur`)
+- **Kebutuhan Aset 3D:** Mangkuk buah (5 rasa), talenan, pisau lurus, mangkuk kosong, kompor & panci (kenop & api terpisah), teko air, sendok, toples gula, toples kosong, toples selai jadi (di rak).
 
 ### Minigame 3 — Pembuatan Red Bean / Anko (Gedung 2)
 - **PIC:** Akmal (Programmer)
@@ -107,8 +107,8 @@ StarterPlayer.StarterPlayerScripts
 ## 4. Referensi Recipe Book Mochi (Opsional / UI Referensi)
 
 Dari paket `mochi_recipebook` (saat ini berformat NUI HTML/FiveM sebagai referensi desain):
-- **Daftar 10 Resep:**
-  - *Rarity 1 (Biasa):* Mochi Stroberi, Mochi Mangga, Mochi Kiwi, Mochi Coklat, Mochi Kacang Merah
+- **Daftar 11 Resep:**
+  - *Rarity 1 (Common — 6 resep playable):* Mochi Stroberi, Mochi Mangga, Mochi Kiwi, Mochi Cokelat, Mochi Anggur, Mochi Kacang Merah
   - *Rarity 2 (Rare):* Mochi Matcha, Mochi Talas, Mochi Blueberry
   - *Rarity 3 (Epic):* Mochi Emas, Mochi Sakura
 - **Catatan:** Jika diimplementasikan ke Roblox, script `mochi_recipebook` perlu di-porting penuh ke **Luau `ScreenGui` / `ModuleScript`** (bukan `fxmanifest.lua`/HTML).
@@ -130,6 +130,7 @@ Dari paket `mochi_recipebook` (saat ini berformat NUI HTML/FiveM sebagai referen
 ## 6. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-30 | FEAT/UI | `SelaiServer`, `SelaiClient`, `MochiServer`, `MochiClient`, `MochiRecipeConfig`, `MochiRecipeBookClient`, `MochiPriceConfig`, `NatsumoriServer` | Integrasikan bahan **Anggur** ke Pembuatan Selai (`selai_anggur`, 5 mangkuk + 5 toples rak simetris, model 3D dompolan & irisan anggur) dan Pembuatan Mochi (`Mochi Anggur` / `mochi_anggur[_spesial|_premium][_lembut]` di Buku Resep, `MochiServer`, & `MochiClient`), lengkap dengan harga beli `buah_anggur_Biasa` (`45` Yen) dan harga jual `selai_anggur` (`260` Yen) di Toko Bahan. |
 | 2026-12-30 | FIX/UI | `Lighting`, `DayNightController`, `GraphicsQuality`, `NatsumoriKit`, `SelaiClient`, `MochiClient`, `Workspace` lights | Perbaiki object/mangkuk/item silau putih (*bloom blowout*) di seluruh game & minigame: turunkan `Bloom` global & preset `MEDIUM/HIGH/MAX` (`Threshold` naik ke `2.3–2.6`, `Intensity` `0.12–0.24`), sesuaikan `Lighting`/`DayNightController` (`Brightness 1.75`, `Exposure -0.12`, `MAX_LIGHT_BRIGHTNESS 2.2`), kurangi `PointLight` di `NatsumoriKit`/`MochiClient`, lembutkan warna mangkuk/dinding/pita toples `SelaiClient`, dan batasi 23 lampu ekstrem `Workspace` (`SpotLight 50 -> 2.0`, `Beach Bar 12.28 -> 1.6`, `Panggung 6.66 -> 2.0`). |
 | 2026-12-30 | FEAT/UI | `NatsumoriServer`, `MochiRecipeConfig`, `MochiServer`, `MochiRecipeBookClient`, `MochiClient` | Revisi #5 Gameplay Mochi: interaksi `MochiStation` selalu membuka Buku Resep dalam mode stasiun (`BukaBukuResep`, `onPrompt` + `reqData` di `NatsumoriServer.daftar`), pilih item + varian Tepung (`Kasar/Sedang/Halus`) & Buah (`Common/Rare/Epic`), tampilkan daftar bahan exact + `dimiliki / dibutuhkan` hijau/merah + titik hijau di grid, tombol `Buat Mochi` (server-authoritative + `sessionRecipe` lock), tombol `Ganti Resep` di Stage 0 & `Buat Lagi` kembali ke Buku Resep, serta sync live `Player.Inventaris` dan anti-flicker `hudHiddenByBook`. |
 | 2026-12-28 | FEAT | `ItemHoldServer`, `HangoutClient` | Aktifkan pegang item hasil produksi (Buah, Tepung, Selai, Anko, Mochi, Beras Ketan, Red Bean) langsung dari tombol `Pakai`/`Lepas` di `InventoryGui.Backpack` memakai aset 3D tim (`Workspace.Asset Minigame`, `PenggilinganTools`, `NatsumoriAssets.Gedung1_Tepung`, + placeholder auto-detect untuk Cokelat/Anggur/Red Bean). |

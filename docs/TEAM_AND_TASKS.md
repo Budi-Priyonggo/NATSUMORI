@@ -22,7 +22,7 @@
 |---|---|---|---|---|
 | Core & Integrasi (`NatsumoriKit` + `NatsumoriServer` + DataStore) | Onggo | Pasang `NatsumoriKit`, `NatsumoriServer`, DataStore `Natsumori_ProductionInv_v1`, & router `ProcessReceipt` | High | Done |
 | Ekonomi (`MochiPriceConfig` + Shop) | Onggo | Pasang harga item grinding-friendly (beli bahan Biasa saja + jual hasil/Mochi via `YenService`) di `MochiIngredientShopStall` | High | Done (Ready Playtest) |
-| Recipe Book Mochi | Onggo | Porting UI Recipe Book (10 resep) ke Roblox Luau (`MochiRecipeConfig` + `MochiRecipeBookClient`) | High | Done (Ready Playtest) |
+| Recipe Book Mochi | Onggo | Porting UI Recipe Book (11 resep, termasuk Mochi Anggur) ke Roblox Luau (`MochiRecipeConfig` + `MochiRecipeBookClient`) | High | Done (Ready Playtest) |
 | Minigame 1 (Tepung) | Rafi | Integrasi `PenggilinganServer`/`Client` ke `NatsumoriServer` & `NatsumoriKit` + restyle HUD `PenggilinganGui` (tema kayu hangat HTML) di `Workspace.AlatPenggiling` | High | Done (Ready Playtest) |
 | Minigame 2 (Selai Buah) | Onggo | Pasang `SelaiServer`/`SelaiClient` (`NatsumoriKit`, placeholder `MejaSelai` siap playtest) | High | Done (Ready Playtest) |
 | Minigame 3 (Red Bean) | Akmal | Integrasi `RedBeanServer`/`Client` (`NatsumoriKit`) & stasiun `MejaRedBean` 8 langkah di Gedung 2 (placeholder 3D siap, playtest lolos) | High | Done (Ready Playtest) |
