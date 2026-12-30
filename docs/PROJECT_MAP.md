@@ -23,6 +23,7 @@
 | **BERGAULMaintenance** | Onggo (Lead) | Lead-Only | `BERGAULMaintenance.*` (`Service`, `Server`, `ResetFishing`) | `BERGAULMaintenance.{Request, Control}` | `BERGAULMaintenanceClient` |
 | **Metaspace** | TBD | Active | `Metaspace.ServerCode` | `Metaspace.*` (`SettingsModule`, `GraphicsQuality`, `overheadUI`, `overheadEvents`) | `Metaspace.PlayerScript`, `StarterCharacterScripts.Metaspace.CharacterScript` |
 | **DayNight & Audio** | TBD | Active | `TugasDayNight.DayNightController` | — | `NATSUMORIMusicClient`, `ResponsiveGUI`, `SimpleWalkAnimation`, `AvatarContextMenu`, `SyncNotify` |
+| **AntiAFKSystem** | Onggo (Lead) | Active | `AntiAFKSystem.AntiAFKServer` | `AntiAFKSystem.{AntiAFKConfig, Remotes.*}` | `AntiAFKClient` |
 | **TopbarPlus (Icon)** | Library | Active | — | `Icon.*` (Library TopbarPlus) | — |
 
 ---

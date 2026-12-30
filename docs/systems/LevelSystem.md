@@ -101,5 +101,6 @@ Workspace
 ## 6. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-30 | UI/FEAT | `Metaspace.ServerCode`, `StarterPlayerScripts.LevelClient` | Hapus angka `Lv. XX - ` dari `Head.OverheadUI.TeamLabel` (hanya tampilkan gelar/rank berwarna tier), serta jadikan panel HUD `Lv.` bisa diklik untuk membuka modal **Daftar Title** (`LevelTitleModalGui`, tema Putih-Krem + Biru-Navy, `setHudUtama(false/true)`, support Console `ButtonB`). |
 | 2026-12-27 | UI/FIX | `StarterPlayerScripts.LevelClient` | Pindahkan posisi `LevelPanel` khusus **Mobile (`TouchEnabled`)** ke **pojok kanan atas** (baris topbar di atas `ExtraMenu` dengan `IgnoreGuiInset = true` + `DeviceSafeInsets` + `GuiService.TopbarInset`) agar tidak menabrak tombol `ADMIN` (`BERGAULAdminClient` @ `0,14,0,105`), serta arahkan pop chip `+XX XP` ke kiri panel agar tidak terpotong di tepi kanan layar. |
 | 2026-12-27 | FEAT | `LevelSystem`, `LevelClient`, `Metaspace.ServerCode`, `LevelBoard`, 8 Server Hooks | Implementasi penuh sistem Level Karakter (`Lv 1..999`, kurva 3-fase Lv 1–50 ~1–2 jam), DataStore `Natsumori_Level_v1` RTBF, papan fisik `TOP LEVEL` (`GlobalLevel_v1`), integrasi `Head.OverheadUI`, HUD `LevelGui` (`DisplayOrder 22` + `setHudUtama`), dan hook XP di Mancing, Harvest, Tepung, Selai, Anko, Mochi, Jual Mochi, serta Klaim Quest. |

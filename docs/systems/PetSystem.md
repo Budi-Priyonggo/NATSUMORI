@@ -51,5 +51,6 @@ StarterPlayer.StarterPlayerScripts
 ## 5. Changelog
 | Tanggal | Tipe | Target | Deskripsi Singkat |
 |---|---|---|---|
+| 2026-12-30 | UI | `ReplicatedStorage.PetSystem.PetUI` | Restyle seluruh panel Pet (header, tab Koleksi/Telur, kartu pet, detail, kartu telur, popup reveal) ke tema resmi Putih-Krem + Biru-Navy + Biru Cerah selaras UI Backpack, plus `Selectable = true` untuk Console. |
 | 2026-12-27 | FIX | `ServerScriptService.PetFollower` | Perbaiki race condition `[Pet] karakter belum siap`: tambahkan antrean `pending` + retry otomatis via `CharacterAdded` & polling ringan saat karakter/root/humanoid belum siap, plus cleanup koneksi saat `PlayerRemoving`. |
 | 2026-12-21 | FEAT | `PetSystem.md` | Pemetaan awal struktur, DataStore, Attributes, dan kontrak API dari Roblox Studio via MCP. |
